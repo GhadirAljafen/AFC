@@ -1,13 +1,13 @@
 {
-  "exported": "2026-10-10",
+  "exported": "2026-10-18",
   "purpose": "Auditable record of every live search query and its results. Exported because .cache/search/ is gitignored and the live run cannot be reproduced without re-spending Google CSE quota, on a web whose results change over time.",
   "provider_note": "Google Custom Search JSON API \u2014 closed to new customers, sunsets 2027-01-01.",
-  "n_queries": 345,
-  "n_results": 1695,
+  "n_queries": 389,
+  "n_results": 1905,
   "result_classification": {
-    "other": 1565,
-    "fact_check": 97,
-    "research_venue": 33
+    "other": 1763,
+    "fact_check": 108,
+    "research_venue": 34
   },
   "classification_note": "'research_venue' means the result is a paper or shared-task site about fact-checking rather than evidence about the claim \u2014 see RESULTS.md 11.3.",
   "queries": [
@@ -26,6 +26,13 @@
       "results": []
     },
     {
+      "query": "\"U.S. Census Bureau median household wealth by race 2023\"",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 0,
+      "results": []
+    },
+    {
       "query": "\"U.S. Customs and Border Protection statistics on illegal crossings before and after barrier deployment 2010-2023\"",
       "provider": "google_cse",
       "k": 5,
@@ -34,6 +41,13 @@
     },
     {
       "query": "\"historical medical evidence bacterial pneumonia caused by face masks 1918 flu\"",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 0,
+      "results": []
+    },
+    {
+      "query": "\"median white household wealth compared to black household wealth ratio official data 2023\"",
       "provider": "google_cse",
       "k": 5,
       "n_results": 0,
@@ -184,6 +198,54 @@
       ]
     },
     {
+      "query": "18-year-old man killed West Bengal political violence Trinamool Congress BJP",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.bbc.com/news/articles/ce8pjz7dv7ro",
+          "domain": "bbc.com",
+          "title": "Top BJP leader's aide shot dead in violence after Indian state ... - BBC",
+          "snippet": "May 7, 2026 ... ... year-rule by Mamata Banerjee's Trinamool Congress (TMC) party. Tensions have been high in West Bengal for weeks, with the elections having\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.instagram.com/p/DYhTHBAD8h-/?hl=en",
+          "domain": "instagram.com",
+          "title": "A 21-year-old man in Kolkata died on May 18, nearly two weeks ...",
+          "snippet": "May 19, 2026 ... ... West Bengal, was targeted by BJP ... The numbers have started a fresh political fight, with the Trinamool Congress attacking the BJP government\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.bbc.com/news/articles/cgrwxll8z8lo",
+          "domain": "bbc.com",
+          "title": "West Bengal - the bombs killing and maiming Indian children - BBC",
+          "snippet": "Dec 17, 2024 ... So what are these deadly devices and how are they linked to political violence in West Bengal? ... year-old Gopal Biswas died of their injuries.",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://en.wikipedia.org/wiki/2021_West_Bengal_post-poll_violence",
+          "domain": "en.wikipedia.org",
+          "title": "2021 West Bengal post-poll violence - Wikipedia",
+          "snippet": "Political rivalry between All India Trinamool Congress (AITC) and Bharatiya Janata Party (BJP) \u00b7 Alleged electoral fraud and post-election retribution.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.facebook.com/upscwithshabaz/posts/-bengal-violence-8-arrested-after-man-beten-to-detha-51-year-old-man-in-bankura-/122265888530165773/",
+          "domain": "facebook.com",
+          "title": "Cjp Volunteer's Father Dies After Attack In Bankura - Facebook",
+          "snippet": "Aug 17, 2026 ... Bengal Violence: 8 Arrested After Man Be@ten to De@th A 51-year-old man in Bankura, West Bengal, died after allegedly being brutally\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "18-year-old man killed by Trinamool Congress workers West Bengal BJP supporter",
       "provider": "google_cse",
       "k": 5,
@@ -275,6 +337,54 @@
           "domain": "insecurityinsight.org",
           "title": "May 2024 Reporting Sexual Violence Monthly News Brief",
           "snippet": "May 7, 2024 ... ... Trinamool Congress (TMC) worker after entering their ... and her 12-year-old daughter were sexually abused and killed by two armed men.",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "18-year-old man killed by Trinamool Congress workers West Bengal date of death",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.bbc.com/news/articles/ce8pjz7dv7ro",
+          "domain": "bbc.com",
+          "title": "Top BJP leader's aide shot dead in violence after Indian state ... - BBC",
+          "snippet": "May 7, 2026 ... ... year-rule by Mamata Banerjee's Trinamool Congress (TMC) party. Tensions have been high in West Bengal for weeks, with the elections having\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/2021_West_Bengal_post-poll_violence",
+          "domain": "en.wikipedia.org",
+          "title": "2021 West Bengal post-poll violence - Wikipedia",
+          "snippet": "Many BJP workers were killed by the perpetuators linked to the ruling TMC party, though some TMC workers also died. The violence also led to deaths and rapes of\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.facebook.com/YeniSafakEnglish/posts/a-71-year-old-muslim-man-sheikh-shah-alam-was-murdered-after-being-brutally-atta/1029811249435695/",
+          "domain": "facebook.com",
+          "title": "A 71-year-old Muslim man, Sheikh Shah Alam, was murdered after ...",
+          "snippet": "Jun 17, 2026 ... A 71-year-old Muslim man died after an alleged assault by BJP supporters in West Bengal's Hooghly district, with his family accusing BJP workers\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://en.wikipedia.org/wiki/Mamata_Banerjee",
+          "domain": "en.wikipedia.org",
+          "title": "Mamata Banerjee - Wikipedia",
+          "snippet": "Mamata Banerjee is an Indian politician and lawyer who served as the eighth chief minister of West Bengal from 2011 to 2026. She was the first and only\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.facebook.com/maktoobmediaenglish/posts/a-71-year-old-muslim-man-died-after-an-alleged-assault-by-bjp-supporters-in-west/1451733910311607/",
+          "domain": "facebook.com",
+          "title": "A 71-year-old Muslim man died after an alleged assault by BJP ...",
+          "snippet": "Jun 16, 2026 ... The wife of one of the men killed in clashes between BJP and Trinamool Congress ... BJP workers murdered in West Bengal amid elections. The Tatva.",
           "classification": "other"
         }
       ]
@@ -1864,6 +1974,102 @@
       ]
     },
     {
+      "query": "Arab citizens support normalization with Israel false",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://dayan.org/content/arab-minority-israel-and-normalization-agreements-arab-countries",
+          "domain": "dayan.org",
+          "title": "The Arab Minority in Israel and the Normalization Agreements with ...",
+          "snippet": "May 2, 2021 ... The role of Israeli Arab citizens in peace relations between Israel and the Arab world has undergone several transformations. Until the 1967 Six\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.camera.org/article/emirati-israeli-jewish-media-outlets-correct-inflated-figures-of-arab-support-for-normalisation/",
+          "domain": "camera.org",
+          "title": "Emirati, Israeli, Jewish Media Outlets Correct Inflated Figures of Arab ...",
+          "snippet": "Oct 25, 2020 ... ... Arab Citizens Support Peace with Israel.\u201d Sky News Arabia is partly ... support normalization with Israel, while 61% of Palestinians oppose it.",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://warontherocks.com/wrong-audience-wrong-ask-why-trumps-abraham-accords-gambit-falls-on-deaf-ears/",
+          "domain": "warontherocks.com",
+          "title": "Wrong Audience, Wrong Ask: Why Trump's Abraham Accords ...",
+          "snippet": "Jun 4, 2026 ... ... Arab-Israeli normalization as a. ... Even within the United States, where support for Israel has\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.atlanticcouncil.org/blogs/menasource/israel-gaza-war-netanyahu-polling/",
+          "domain": "atlanticcouncil.org",
+          "title": "Netanyahu might be losing ground, but his politics still resonate with ...",
+          "snippet": "Mar 6, 2024 ... ... normalization between Israel and Saudi ... In contrast, most of Israel's Arab citizens (73 percent) support such an agreement in principle.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.cfr.org/backgrounders/what-us-policy-israeli-palestinian-conflict",
+          "domain": "cfr.org",
+          "title": "What Is U.S. Policy on the Israeli-Palestinian Conflict?",
+          "snippet": "Although most of Israel's 9.7 million residents are Jewish, there are around two million Arab citizens. ... normalization with Israel. It has maintained\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Arab public opinion on normalization with Israel 2024",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.arabbarometer.org/media-news/press-release-foreign-affairs-article-how-arab-public-opinion-constrains-normalization-with-israel/",
+          "domain": "arabbarometer.org",
+          "title": "Arab Public Opinion Constrains Normalization with Israel",
+          "snippet": "Jun 23, 2025 ... In none of the seven countries surveyed by Arab Barometer in 2023-2024 did support exceed 13%. In most countries, this marks a small decline\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.washingtoninstitute.org/policy-analysis/arab-public-opinion-arab-israeli-normalization-and-abraham-accords",
+          "domain": "washingtoninstitute.org",
+          "title": "Arab Public Opinion on Arab-Israeli Normalization and Abraham ...",
+          "snippet": "Jul 15, 2022 ... David Pollock was the Bernstein Fellow at The Washington Institute from 2007 until his death in 2024, focusing on regional political dynamics\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://arabcenterdc.org/resource/arab-public-opinion-about-israels-war-on-gaza/",
+          "domain": "arabcenterdc.org",
+          "title": "Arab Public Opinion about Israel's War on Gaza",
+          "snippet": "Feb 8, 2024 ... The survey is based on telephone interviews conducted between December 12, 2023, and January 5, 2024, with a representative sample of 8,000\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.foreignaffairs.com/israel/hidden-force-middle-east",
+          "domain": "foreignaffairs.com",
+          "title": "A Hidden Force in the Middle East: How Arab Public ... - Foreign Affairs",
+          "snippet": "Jun 12, 2025 ... How Arab public opinion constrains normalization with Israel ... In response to Iran's missile and drone attack on Israel in April 2024\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://arabcenterdc.org/resource/arab-opinion-index-2025/",
+          "domain": "arabcenterdc.org",
+          "title": "Arab Opinion Index 2025",
+          "snippet": "The results showed near-unanimous public opinion, with 84 percent agreeing that Israeli policies threaten the security and stability of the Arab region. A\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "Are ballots arriving after Election Day thrown out in the USA?",
       "provider": "google_cse",
       "k": 5,
@@ -2003,6 +2209,102 @@
           "domain": "issuu.com",
           "title": "The Parliamentarian: 2019 Issue Four - 64th CPC Conference Issue",
           "snippet": "Nov 14, 2019 ... STATEMENT OF PURPOSE The Commonwealth Parliamentary Association (CPA) exists to connect, develop, promote and support Parliamentarians and their\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "BLM antifa activist shooting Denver October 2020 fact check",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.reuters.com/business/media-telecom/security-guard-held-suspicion-murder-shooting-denver-political-rallies-2020-10-12/",
+          "domain": "reuters.com",
+          "title": "Security guard held on suspicion of murder in shooting at Denver ...",
+          "snippet": "Oct 12, 2020 ... A security guard hired to protect a Denver television news crew covering opposing rallies of right-wing and left-wing political activists is\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/Black_Lives_Matter",
+          "domain": "en.wikipedia.org",
+          "title": "Black Lives Matter - Wikipedia",
+          "snippet": "The vast majority of BLM demonstrations in 2020 were peaceful, but BLM protests from late May to early June 2020 escalated into riots and looting in most major\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://politifact.com/factchecks/2020/sep/13/facebook-posts/fact-checking-misinformation-about-firefighters-an/",
+          "domain": "politifact.com",
+          "title": "Fact-checking misinformation about firefighters, antifa in Portland",
+          "snippet": "Sep 13, 2020 ... ... shot at by suspected Antifa and BLM members.\u201d ... activists involved with antifa and Black Lives Matter attacked firefighters with gunfire.",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 4,
+          "url": "https://en.wikipedia.org/wiki/George_Floyd_protests",
+          "domain": "en.wikipedia.org",
+          "title": "George Floyd protests - Wikipedia",
+          "snippet": "Protests, riots, and demonstrations against police brutality began in Minneapolis in the United States on May 26, 2020 as reactions to the murder of George\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.theguardian.com/world/2020/oct/31/americans-killed-protests-political-unrest-acled",
+          "domain": "theguardian.com",
+          "title": "At least 25 Americans were killed during protests and political unrest ...",
+          "snippet": "Oct 31, 2020 ... , a navy veteran who made custom western hats, was shot after a \u201cpatriot rally\u201d in Denver on 10 October. ... 23 Oct 2020. Biden will visit\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "BLM or antifa activist shot patriot protest Denver October 10 2020",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://abcnews.com/US/security-guard-face-2nd-degree-murder-charges-denver/story?id=73641503",
+          "domain": "abcnews.com",
+          "title": "Security guard to face 2nd-degree murder charges in Denver protest ...",
+          "snippet": "Oct 15, 2020 ... ... BLM-Antifa Soup Drive.\" The shooting occurred in a courtyard near ... Oct. 10, 2020. The shooting happened as opposing rallies by far\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.reuters.com/business/media-telecom/security-guard-held-suspicion-murder-shooting-denver-political-rallies-2020-10-12/",
+          "domain": "reuters.com",
+          "title": "Security guard held on suspicion of murder in shooting at Denver ...",
+          "snippet": "Oct 12, 2020 ... A security guard hired to protect a Denver television news crew covering opposing rallies of right-wing and left-wing political activists is\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.cbsnews.com/colorado/news/prosecutors-dropping-charges-against-matthew-dolloff-shooting-death-protester-lee-keltner/",
+          "domain": "cbsnews.com",
+          "title": "Prosecutors Dropping Charges Against Matthew Dolloff In Shooting ...",
+          "snippet": "Mar 10, 2022 ... ... Denver on October 10, 2020 in Denver, Colorado. The confrontation ... The shooting happened as a \"Patriot Muster\" demonstration and a \"BLM-Antifa\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://denverite.com/2020/10/10/person-shot-in-downtown-denver-amid-dueling-anti-fascist-and-patriot-rallies/",
+          "domain": "denverite.com",
+          "title": "Man killed in downtown Denver amid dueling 'anti-fascist' and ...",
+          "snippet": "Oct 10, 2020 ... ... protest clashed with pro-police \"patriot\" protestors, ending in one person being shot on October 10, 2020 at Civic Center Park. (Eli Imadali\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.cbsnews.com/colorado/news/denver-revokes-pinkerton-license-shooting-unlicensed-security-guard-matthew-dolloff/",
+          "domain": "cbsnews.com",
+          "title": "Denver Revokes Pinkerton's License After Shooting Involving ...",
+          "snippet": "Jun 7, 2021 ... ... BLM-Antifa Soup Drive\" counter-protest on Oct. 10. Matthew Dolloff Booking Photo from DPD Matthew Dolloff (credit: Denver Police). The City\u00a0...",
           "classification": "other"
         }
       ]
@@ -2896,6 +3198,54 @@
       ]
     },
     {
+      "query": "Claim 18-year-old man killed by Trinamool Congress workers false debunked",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.bbc.com/news/world-asia-india-65481927",
+          "domain": "bbc.com",
+          "title": "The Kerala Story: Why an Indian film on Islamic State is so ... - BBC",
+          "snippet": "May 10, 2023 ... A new film that claims to tell the story of Hindu and Christian women who were lured into joining the Islamic State (IS) group has stirred a\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/Mother_Teresa",
+          "domain": "en.wikipedia.org",
+          "title": "Mother Teresa - Wikipedia",
+          "snippet": "On 4 September 2016, she was canonised by the Catholic Church as Saint Teresa of Calcutta. The anniversary of her death, 5 September, is now observed as her\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.bbc.com/news/articles/cy51qg00dezo",
+          "domain": "bbc.com",
+          "title": "How exclusion of nine million voters could shape state politics - BBC",
+          "snippet": "Apr 12, 2026 ... ... year. It has become particularly contentious in West Bengal, where the ruling Trinamool Congress party (TMC) is locked in a bitter standoff\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://en.wikipedia.org/wiki/2016_Indian_banknote_demonetisation",
+          "domain": "en.wikipedia.org",
+          "title": "2016 Indian banknote demonetisation - Wikipedia",
+          "snippet": "People seeking to exchange their banknotes had to stand in lengthy queues, and several deaths were linked to the rush to exchange cash. According to a 2018\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.reuters.com/article/opinion/short-skirts-bad-stars-chow-mein-why-rape-happens-in-india-idUS491713845/",
+          "domain": "reuters.com",
+          "title": "Short skirts, bad stars, chow mein: why rape happens in India | Reuters",
+          "snippet": "Apr 13, 2016 ... ... year-old swami said. He also reportedly said that women should stop ... Tapas Pal, lawmaker from Trinamool Congress:The popular Bengali\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "Claim America flu deaths 2020 almost zero debunked",
       "provider": "google_cse",
       "k": 5,
@@ -3040,6 +3390,54 @@
       ]
     },
     {
+      "query": "Claim NASA always receives blessings from the Pope debunked",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.reddit.com/r/DebateACatholic/comments/16rqqot/the_more_you_learn_about_fatima_the_less/",
+          "domain": "reddit.com",
+          "title": "The more you learn about Fatima, the less impressive it seems.",
+          "snippet": "Sep 25, 2023 ... And then regarding the claim that the Pope saw the miracle of the ... Let me know though if I am looking in the wrong spot, I always\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/Our_Lady_of_F%C3%A1tima",
+          "domain": "en.wikipedia.org",
+          "title": "Our Lady of F\u00e1tima - Wikipedia",
+          "snippet": "Our Lady of F\u00e1tima is a Catholic title of Mary, mother of Jesus, based on the Marian apparitions reported in 1917 by three shepherd children at the Cova da\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.reddit.com/r/Christianity/comments/185zuqe/everything_paul_says_directly_contradicts/",
+          "domain": "reddit.com",
+          "title": "Everything Paul says directly contradicts something Jesus said. Can ...",
+          "snippet": "Nov 28, 2023 ... He's like the mouthpieces who always pop up whenever the pope says ... gets wrong fast. Jesus was telling his followers that if you\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://en.wikipedia.org/wiki/Mark_Kelly",
+          "domain": "en.wikipedia.org",
+          "title": "Mark Kelly - Wikipedia",
+          "snippet": "Mark Edward Kelly (born February 21, 1964) is an American politician and a retired astronaut and naval officer. He is the senior United States senator from\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.vaticanobservatory.org/sacred-space-astronomy/shoes-shrouds-science/",
+          "domain": "vaticanobservatory.org",
+          "title": "Astronomy and Mother Teresa's Shoes: Relics of the Sacred.",
+          "snippet": "Aug 29, 2016 ... Don't get me wrong, I still affirm the importance of Sacramentals and objects of devotion. I have simply learned over time that I need to be\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "Claim U.S. surgeon general and CDC masks not effective coronavirus debunked",
       "provider": "google_cse",
       "k": 5,
@@ -3088,6 +3486,54 @@
       ]
     },
     {
+      "query": "Claim that Buhari and Osinbajo's daughters caused SARS disbandment debunked",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://en.wikipedia.org/wiki/Muhammadu_Buhari",
+          "domain": "en.wikipedia.org",
+          "title": "Muhammadu Buhari - Wikipedia",
+          "snippet": "Muhammadu Buhari ( 17 December 1942 \u2013 13 July 2025) was a Nigerian general and politician who ruled as military dictator of Nigeria from 1983 to 1985,\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.facebook.com/punchnewspaper/posts/the-vice-presidents-daughter-kiki-osinbajo-also-posted-the-same-photo-on-instagr/3645265742178228/",
+          "domain": "facebook.com",
+          "title": "The Vice-President's daughter, Kiki Osinbajo, also posted the same ...",
+          "snippet": "Oct 10, 2020 ... The police men/SARS/military men in all the viral videos of brutalities and Extortions should have been identified, arrested and put on trial to\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.congress.gov/crs-product/R47052",
+          "domain": "congress.gov",
+          "title": "Nigeria: Overview and U.S. Policy - Congress.gov",
+          "snippet": "Jul 10, 2026 ... \" He refuted claims that farmer-herder conflict specifically targeted Christians and noted efforts by Tinubu's government to improve security.",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://freedomhouse.org/country/nigeria/freedom-world/2021",
+          "domain": "freedomhouse.org",
+          "title": "Nigeria: Freedom in the World 2021 Country Report",
+          "snippet": "... Osinbajo's aides, and that Osinbajo ... While Inspector General Mohammed Adamu announced the dissolution of SARS on October 11th, widespread protests over police\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://dubawa.org/endsars-is-there-provision-for-the-un-to-intervene-if-ongoing-protests-last-30-days/",
+          "domain": "dubawa.org",
+          "title": "Is there provision for the UN to intervene if ongoing protests last 30 ...",
+          "snippet": "Oct 21, 2020 ... ... claims daughters of Buhari, Osinbajo facilitated dissolution of SARS \u00b7 NextOsogbo Post Office Not Razed Contrary to Media Reports. Submit a\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "Claim that flu vaccines made Donald Trump susceptible to COVID-19 debunked",
       "provider": "google_cse",
       "k": 5,
@@ -3131,6 +3577,54 @@
           "domain": "pmc.ncbi.nlm.nih.gov",
           "title": "Politicization and COVID-19 vaccine resistance in the U.S - PMC",
           "snippet": "President Donald Trump initially downplayed the threat posed by COVID-19 and compared it to the flu in public remarks. The President also labeled it a \u201cnew hoax\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Claim that median white household wealth is 81 times black household wealth debunked",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.urban.org/urban-wire/local-data-are-key-closing-racial-wealth-gap",
+          "domain": "urban.org",
+          "title": "Local Data Are Key to Closing the Racial Wealth Gap - Urban Institute",
+          "snippet": "Jul 1, 2024 ... Recent surveys revealed the average white household in the DC metropolitan area has 81 times the wealth of a Black household. This research\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.americanprogress.org/article/systematic-inequality/",
+          "domain": "americanprogress.org",
+          "title": "Systematic Inequality - Center for American Progress",
+          "snippet": "Feb 21, 2018 ... African Americans own approximately one-tenth of the wealth of white Americans. In 2016, the median wealth for nonretired black households 25\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://ncrc.org/the-racial-wealth-gap-1992-to-2022/",
+          "domain": "ncrc.org",
+          "title": "The Racial Wealth Gap 1992 to 2022 - NCRC",
+          "snippet": "Oct 19, 2024 ... In 2022, the median White household held $284,310 in wealth, more than six times that of the median Black household at $44,100 and 4 times that\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://en.wikipedia.org/wiki/Wealth_inequality_in_the_United_States",
+          "domain": "en.wikipedia.org",
+          "title": "Wealth inequality in the United States - Wikipedia",
+          "snippet": "... family holds a mere 1.5 percent of the median white American family's wealth. ... black house households had a median net worth of just $11,000.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://ncrc.org/racial-wealth-snapshot-series-overview-of-black-american-economic-outlook-part-1/",
+          "domain": "ncrc.org",
+          "title": "Racial Wealth Snapshot Series: Overview of Black American ...",
+          "snippet": "Feb 23, 2026 ... The racial wealth gap refers to the difference in wealth held by African Americans and White Americans. The median Black household holds $44,100\u00a0...",
           "classification": "other"
         }
       ]
@@ -3424,6 +3918,54 @@
       ]
     },
     {
+      "query": "Daughters of President Muhammadu Buhari and Vice President Yemi Osinbajo role in SARS dissolution",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://dubawa.org/misleading-newspaper-report-claims-daughters-of-buhari-osinbajo-facilitated-dissolution-of-sars/",
+          "domain": "dubawa.org",
+          "title": "Misleading newspaper report claims daughters of Buhari, Osinbajo ...",
+          "snippet": "Oct 21, 2020 ... ... daughters of President Muhammadu Buhari and the vice president, Yemi Osinbajo, brought about the dissolution of SARS. According to the\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.bbc.com/pidgin/live/tori-54492408?page=10",
+          "domain": "bbc.com",
+          "title": "End SARS protest updates: Sanwo-Olu relax restriction of ... - BBC",
+          "snippet": "Nigeria President Muhammadu Buhari daughter Zahra Buhari and di Vice President Yemi Osinbajo daughter Kiki Osinbajo don speak out about di anti-police brutality\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://en.wikipedia.org/wiki/Muhammadu_Buhari",
+          "domain": "en.wikipedia.org",
+          "title": "Muhammadu Buhari - Wikipedia",
+          "snippet": "... Muhammadu Buhari as president and Yemi Osinbajo as vice president. It ... duties of SARS. This move did not satisfy most demonstrators, who\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.facebook.com/punchnewspaper/posts/the-vice-presidents-daughter-kiki-osinbajo-also-posted-the-same-photo-on-instagr/3645265742178228/",
+          "domain": "facebook.com",
+          "title": "The Vice-President's daughter, Kiki Osinbajo, also posted the same ...",
+          "snippet": "Oct 10, 2020 ... The police men/SARS/military men in all the viral videos of brutalities and Extortions should have been identified, arrested and put on trial to\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://freedomhouse.org/country/nigeria/freedom-world/2021",
+          "domain": "freedomhouse.org",
+          "title": "Nigeria: Freedom in the World 2021 Country Report",
+          "snippet": "President Buhari of the APC was reelected in February 2019, winning 53 ... Vice President Yemi Osinbajo. That November, Nigerian media reported that\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "Definitions of controversial abortion methods in New Zealand abortion law 2020",
       "provider": "google_cse",
       "k": 5,
@@ -3467,6 +4009,150 @@
           "domain": "en.wikipedia.org",
           "title": "Abortion in the United Kingdom - Wikipedia",
           "snippet": "Abortion in the United Kingdom is regulated under the terms of the Abortion Act 1967 in Great Britain and the Abortion (Northern Ireland) (No.2) Regulations\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Denver October 10 2020 protest shooting official police report",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.denverpost.com/2020/10/12/matthew-dolloff-denver-protest-shooting/",
+          "domain": "denverpost.com",
+          "title": "Security guard suspect in fatal Denver protest shooting acted in self ...",
+          "snippet": "Oct 12, 2020 ... ... Oct. 10, 2020. The fatal shooting occurred after competing right ... Matthew Dolloff (Denver Police Department). The 30-year-old\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.cbsnews.com/colorado/news/matthew-dolloff-lee-keltner-murder-protest-shooting-denver/",
+          "domain": "cbsnews.com",
+          "title": "No Reduced Bond For TV Station Guard Matthew Dolloff Charged ...",
+          "snippet": "Oct 29, 2020 ... ... shooting of a pro-police demonstrator following opposing protests this month in Denver ... Denver on October 10, 2020 in Denver, Colorado. The man\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://abcnews.com/US/security-guard-face-2nd-degree-murder-charges-denver/story?id=73641503",
+          "domain": "abcnews.com",
+          "title": "Security guard to face 2nd-degree murder charges in Denver protest ...",
+          "snippet": "Oct 15, 2020 ... Police order a man to the ground after a shooting in Downtown Denver on Oct. 10, 2020. The shooting happened as opposing rallies by far\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.cbsnews.com/colorado/news/video-matthew-dolloff-lee-keltner-deadly-shooting-denver-protest/",
+          "domain": "cbsnews.com",
+          "title": "Cellphone Video Shows Seconds Before And After Deadly Shooting ...",
+          "snippet": "Oct 14, 2020 ... Fatal Shooting in Denver Amid Dueling Protests DENVER, COLORADO - OCTOBER 10: Police ... shooting in Downtown Denver on October 10, 2020 in Denver\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.pbs.org/newshour/politics/security-guard-jailed-in-deadly-shooting-at-denver-protests",
+          "domain": "pbs.org",
+          "title": "Security guard jailed in deadly shooting at Denver protests - PBS",
+          "snippet": "Oct 12, 2020 ... ... department and he'd been down there before rallying for the police department. ... Denver, Colorado, on October 10, 2020. Photo by Helen H.",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Denver protest October 10 2020 shooting BLM antifa patriot",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.denverpost.com/2020/10/10/denver-protests-saturday-civic-center-park/",
+          "domain": "denverpost.com",
+          "title": "One dead after gunfire at downtown Denver rallies - The Denver Post",
+          "snippet": "Oct 10, 2020 ... \u201cPatriot rally\u201d and \u201cBLM-Antifa Soup Drive\u201d both planned for Saturday ... Police try to keep dueling rallies separated from one another on Oct. 10\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.cbsnews.com/colorado/news/prosecutors-dropping-charges-against-matthew-dolloff-shooting-death-protester-lee-keltner/",
+          "domain": "cbsnews.com",
+          "title": "Prosecutors Dropping Charges Against Matthew Dolloff In Shooting ...",
+          "snippet": "Mar 10, 2022 ... ... Denver on October 10, 2020 in Denver, Colorado. The confrontation ... The shooting happened as a \"Patriot Muster\" demonstration and a \"BLM-Antifa\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://coloradonewsline.com/2020/10/10/man-shot-and-killed-after-patriot-muster-in-downtown-denver/",
+          "domain": "coloradonewsline.com",
+          "title": "Man shot and killed after 'Patriot Muster' in downtown Denver",
+          "snippet": "By Chase Woodruff - October 10, 2020 7:07 pm. One person was shot and killed following ... Organizations including the Denver Communists advertised a \u201cBLM-\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.cbsnews.com/colorado/news/matthew-dolloff-lee-keltner-murder-protest-shooting-denver/",
+          "domain": "cbsnews.com",
+          "title": "No Reduced Bond For TV Station Guard Matthew Dolloff Charged ...",
+          "snippet": "Oct 29, 2020 ... ... Denver on October 10, 2020 in Denver, Colorado. The man on the left ... 10 \"Patriot Muster\" demonstration and \"BLM-Antifa Soup Drive\"\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://denverite.com/2020/10/10/person-shot-in-downtown-denver-amid-dueling-anti-fascist-and-patriot-rallies/",
+          "domain": "denverite.com",
+          "title": "Man killed in downtown Denver amid dueling 'anti-fascist' and ...",
+          "snippet": "Oct 10, 2020 ... ... protest clashed with pro-police \"patriot\" protestors, ending in one person being shot on October 10, 2020 at Civic Center Park. (Eli Imadali\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Denver protest shooting October 10 2020 victim affiliation patriot",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.denverpost.com/2020/10/10/denver-protests-saturday-civic-center-park/",
+          "domain": "denverpost.com",
+          "title": "One dead after gunfire at downtown Denver rallies - The Denver Post",
+          "snippet": "Oct 10, 2020 ... Two men yell at each other as another tries to break it up after a rally in Civic Center Park in Denver, Colorado, on Oct. 10, 2020. Expand. Sam\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.denver7.com/news/local-news/attorneys-in-denver-protest-shooting-debate-relevance-of-victims-right-wing-affiliations",
+          "domain": "denver7.com",
+          "title": "Attorneys in Denver protest shooting debate relevance of victim's ...",
+          "snippet": "Aug 6, 2021 ... 10. Dolloff is claiming self-defense. The Denver District Attorney's Office argued in court filings that some information about Keltner's\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://denverite.com/2020/10/10/person-shot-in-downtown-denver-amid-dueling-anti-fascist-and-patriot-rallies/",
+          "domain": "denverite.com",
+          "title": "Man killed in downtown Denver amid dueling 'anti-fascist' and ...",
+          "snippet": "Oct 10, 2020 ... ... protest clashed with pro-police \"patriot\" protestors, ending in one person being shot on October 10, 2020 at Civic Center Park. (Eli Imadali\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.reuters.com/business/media-telecom/security-guard-held-suspicion-murder-shooting-denver-political-rallies-2020-10-12/",
+          "domain": "reuters.com",
+          "title": "Security guard held on suspicion of murder in shooting at Denver ...",
+          "snippet": "Oct 12, 2020 ... October 12, 20203:35 AM PDTUpdated October 12, 2020 ... affiliated with any political group but said he was not a protest participant.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://coloradonewsline.com/2020/10/10/man-shot-and-killed-after-patriot-muster-in-downtown-denver/",
+          "domain": "coloradonewsline.com",
+          "title": "Man shot and killed after 'Patriot Muster' in downtown Denver",
+          "snippet": "By Chase Woodruff - October 10, 2020 7:07 pm. One person was shot and ... affiliations of the victim and the suspect in the shooting. A verbal altercation\u00a0...",
           "classification": "other"
         }
       ]
@@ -3603,6 +4289,54 @@
           "domain": "pmc.ncbi.nlm.nih.gov",
           "title": "COVID-19 and the 5G Conspiracy Theory: Social Network Analysis ...",
           "snippet": "More specifically, the research objectives were to answer the following questions: (1) who is spreading this conspiracy theory on Twitter; (2) what online\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Does NASA require God's permission for space missions",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.bbc.com/future/article/20260401-how-the-artemis-missions-will-set-new-records",
+          "domain": "bbc.com",
+          "title": "Where no human eyes have gone before: How the Artemis Moon ...",
+          "snippet": "Apr 1, 2026 ... But how else will the Artemis missions make history? It's been more than 50 years. Now Nasa is about to return to the Moon.",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-artemis-program-grades-5-8/",
+          "domain": "nasa.gov",
+          "title": "What Is the Artemis Program? (Grades 5-8) - NASA",
+          "snippet": "Nov 21, 2022 ... What Spacecraft Will Be Used for the Artemis Program? Artemis astronauts will launch on NASA's new rocket, the Space Launch System (SLS). It is\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www3.nasa.gov/send-your-name-with-artemis/",
+          "domain": "www3.nasa.gov",
+          "title": "NASA Artemis II | Send Your Name to Space",
+          "snippet": "Four astronauts will fly around the Moon and back on Artemis II, the first crewed flight under NASA's Artemis campaign. NASA astronauts Reid Wiseman, Victor\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.reuters.com/science/nasa-counts-down-first-crewed-lunar-mission-half-century-2026-04-01/",
+          "domain": "reuters.com",
+          "title": "NASA launches four astronauts on world's first crewed lunar mission ...",
+          "snippet": "Apr 2, 2026 ... NASA's Artemis II mission to fly by the moon, lifts off from the Kennedy Space ... NASA will use to put its astronauts on the lunar surface.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.reddit.com/r/space/comments/3fr9fu/what_would_be_a_good_mission_name_for_a_manned/",
+          "domain": "reddit.com",
+          "title": "What would be a good mission name for a manned NASA Mars ...",
+          "snippet": "Aug 4, 2015 ... According to reliable future-historical documents, manned missions to Mars will be called \"Ares\".",
           "classification": "other"
         }
       ]
@@ -5448,6 +6182,54 @@
       ]
     },
     {
+      "query": "Flora and Fauna Act aboriginal people animals claim debunked",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://en.wikipedia.org/wiki/Flora_and_Fauna_Act_myth",
+          "domain": "en.wikipedia.org",
+          "title": "Flora and Fauna Act myth - Wikipedia",
+          "snippet": "The \"Flora and Fauna Act\" myth is a belief often repeated in public debate that Indigenous Australians were classified as fauna by legislation,\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.reddit.com/r/AskHistorians/comments/nbejr4/flora_and_fauna_law_for_aboriginals/",
+          "domain": "reddit.com",
+          "title": "flora and fauna law for Aboriginals : r/AskHistorians - Reddit",
+          "snippet": "May 14, 2021 ... ... aborigines; there was any law which classed aboriginal people with \"flora and fauna\" or not human then the claim is false. Also the claim\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.abc.net.au/news/2023-09-01/fact-check-1967-referendum-flora-and-fauna-voice/102798950",
+          "domain": "abc.net.au",
+          "title": "Misinformation about the 1967 referendum is spreading ... - ABC News",
+          "snippet": "Aug 31, 2023 ... ... this week, claims resurfaced online that Indigenous people were once governed by a 'flora and fauna' act. RMIT ABC Fact Check investigates.",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.facebook.com/NITVAustralia/posts/opinion-the-myth-of-a-flora-and-fauna-act-has-gained-traction-due-to-two-factors/10155457347442005/",
+          "domain": "facebook.com",
+          "title": "OPINION: The myth of a Flora and Fauna Act has gained traction ...",
+          "snippet": "Mar 21, 2018 ... Flora and Fauna Act myth or not she still made very valid points about Aboriginal people needing white Australia to stop dictating to them.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.abc.net.au/news/2018-03-20/fact-check-flora-and-fauna-1967-referendum/9550650",
+          "domain": "abc.net.au",
+          "title": "Fact check: Were Indigenous Australians classified under a flora and ...",
+          "snippet": "Mar 19, 2018 ... Ms Clanton's claim is a myth. Aboriginal people in Australia have never been covered by a flora and fauna act, either under federal or state law\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "France cancels visas 183 Pakistani citizens Imran Khan Macron controversy",
       "provider": "google_cse",
       "k": 5,
@@ -5875,6 +6657,102 @@
           "domain": "tenders.infralens.in",
           "title": "New Tenders - 21 August 2026 - BidEasy",
           "snippet": "Aug 21, 2026 ... Supply and delivery of 1000 Packets of DPD tablets for Free Chlorine ... bleaching powder, chlorine etc. at 0.65 MGD capacity of SWTP at\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Harris Lincoln Supreme Court nomination claim false",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.factcheck.org/person/abraham-lincoln/",
+          "domain": "factcheck.org",
+          "title": "Abraham Lincoln Archives - FactCheck.org",
+          "snippet": "Kamala Harris' story at the vice presidential debate about President Abraham Lincoln's 1864 Supreme Court vacancy correct? A: There's no evidence that Lincoln\u00a0...",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/2020_United_States_presidential_election",
+          "domain": "en.wikipedia.org",
+          "title": "2020 United States presidential election - Wikipedia",
+          "snippet": "Supreme Court vacancy. Further information: Amy Coney Barrett Supreme Court nomination ... false claim that the Toronto, Ontario-based firm Dominion Voting\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.presidency.ucsb.edu/documents/trump-campaign-press-release-correct-the-record-harris-makes-24-false-or-misleading-claims",
+          "domain": "presidency.ucsb.edu",
+          "title": "Correct The Record: Harris Makes 24 False Or Misleading Claims at ...",
+          "snippet": "Oct 7, 2020 ... HARRIS: \"You have Donald Trump who is in court right now trying ... FACT: Lincoln didn't nominate a Supreme Court Justice because the\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.facebook.com/KGWTV8/posts/sen-kamala-harris-claimed-that-president-lincoln-chose-not-to-nominate-a-supreme/10157518829030736/",
+          "domain": "facebook.com",
+          "title": "Sen. Kamala Harris claimed that President Lincoln chose not to ...",
+          "snippet": "Oct 11, 2020 ... It's a false claim. 5y \u00b7 1 like. Eddie Donnelly. Just say it KGW she ... Kamala Harris' claim about Lincoln and Supreme Court nominations.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.justice.gov/criminal/criminal-fraud/health-care-fraud-unit/2026-national-hcf-case-summaries",
+          "domain": "justice.gov",
+          "title": "Criminal Division | Case Summaries - Department of Justice",
+          "snippet": "Jun 24, 2026 ... ... court records allege that others at Healthy ... The alleged fraudulent claims included services billed for a beneficiary who was deceased\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Harris statement on Lincoln Supreme Court nomination fact check",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.factcheck.org/2020/10/kamala-harris-honest-abe-and-the-supreme-court/",
+          "domain": "factcheck.org",
+          "title": "Kamala Harris, Honest Abe and the Supreme Court - FactCheck.org",
+          "snippet": "Oct 9, 2020 ... Last night in the VP debate Kamala Harris notes that Abraham Lincoln chose to delay nomination of a SCOTUS until after the election, because it\u00a0...",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.kgw.com/article/news/verify/verify-live-fact-checking-the-vice-presidential-debate-mike-pence-kamala-harris-2020/507-a132a85c-e42d-418d-a5a6-57baff1298e7",
+          "domain": "kgw.com",
+          "title": "VERIFY: Fact-checking the vice presidential debate - KGW",
+          "snippet": "Oct 7, 2020 ... According to the U.S. Senate website, which lists all the supreme court nominations dating back to 1789, Abraham Lincoln nominated Salmon Chase,\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.washingtonpost.com/politics/2020/10/08/fact-checking-vice-presidential-debate-between-pence-harris/",
+          "domain": "washingtonpost.com",
+          "title": "Fact-checking the vice-presidential debate between Pence and Harris",
+          "snippet": "Oct 8, 2020 ... 26 Rose Garden event announcing Judge Amy Coney Barrett as Trump's Supreme Court nominee is believed to have turned into a superspreader event\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.usatoday.com/story/news/factcheck/2020/10/14/fact-check-amy-coney-barrett-quote-stupid-questions-fake/3645057001/",
+          "domain": "usatoday.com",
+          "title": "Fact check: Amy Coney Barrett quote about 'stupid questions' is fake",
+          "snippet": "Oct 14, 2020 ... Fact check: Harris' statement on Lincoln's Supreme Court nomination misses key details Supreme Court nominee Amy Coney Barrett holds up note\u00a0...",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 5,
+          "url": "https://apnews.com/article/trump-news-conference-fact-check-misinformation-eb899c1fc734f5ecb42b8d0902e5c004",
+          "domain": "apnews.com",
+          "title": "FACT FOCUS: A look at claims made by Trump at news conference",
+          "snippet": "Aug 8, 2024 ... In his first news conference since Vice President Kamala Harris became the Democratic nominee for president, former President Donald Trump\u00a0...",
           "classification": "other"
         }
       ]
@@ -9288,6 +10166,54 @@
       ]
     },
     {
+      "query": "Lincoln Supreme Court nominations key details",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://nebraskajudicial.gov/",
+          "domain": "nebraskajudicial.gov",
+          "title": "Nebraska Judicial Branch",
+          "snippet": "Popular Content. Nebraska Court User Survey \u00b7 Jury Service Information \u00b7 Nebraska Judicial Electronic Exhibits System \u00b7 Subscribe to Email News & Alerts\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/Thurgood_Marshall",
+          "domain": "en.wikipedia.org",
+          "title": "Thurgood Marshall - Wikipedia",
+          "snippet": "Personal details. Born, Thoroughgood Marshall (1908-07-02)July 2, 1908 ... Supreme Court nomination. Main article: Thurgood Marshall Supreme Court nomination.",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.senate.gov/legislative/nominations/SupremeCourtNominations1789present.htm",
+          "domain": "senate.gov",
+          "title": "Supreme Court Nominations (1789-Present) - Senate.gov",
+          "snippet": "Nominated to chief justice. 25. 7 nominees (see D in Result Key) were confirmed, but declined to serve. Return to top of page\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://en.wikipedia.org/wiki/Salmon_P._Chase",
+          "domain": "en.wikipedia.org",
+          "title": "Salmon P. Chase - Wikipedia",
+          "snippet": "Personal details. Born, Salmon Portland Chase ... But to placate the party's Radical wing, Lincoln mentioned Chase as a potential Supreme Court nominee.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://courts.mt.gov/",
+          "domain": "courts.mt.gov",
+          "title": "Montana Judicial Branch",
+          "snippet": "Welcome to the. Montana Judicial Branch. Making our court systems work for all Montanans by providing helpful, accessible, easy-to-use information.",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "List of Supreme Court justices confirmed by Donald Trump by October 13, 2020",
       "provider": "google_cse",
       "k": 5,
@@ -9672,6 +10598,54 @@
       ]
     },
     {
+      "query": "Median white household wealth vs black household wealth US",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.brookings.edu/articles/black-wealth-is-increasing-but-so-is-the-racial-wealth-gap/",
+          "domain": "brookings.edu",
+          "title": "Black wealth is increasing, but so is the racial wealth gap | Brookings",
+          "snippet": "Jan 9, 2024 ... In 2022, median wealth was approximately $62,000 for non-white Latino or Hispanic households; $285,000 for white households; and $536,000 for\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.pewresearch.org/race-and-ethnicity/2023/12/04/wealth-gaps-across-racial-and-ethnic-groups/",
+          "domain": "pewresearch.org",
+          "title": "2. Wealth gaps across racial and ethnic groups",
+          "snippet": "Dec 4, 2023 ... In percentage terms, Black (77%), Hispanic (42%), Asian (43%) and White (23%) households all experienced strong gains in median wealth from 2019\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.census.gov/library/stories/2024/04/wealth-by-race.html",
+          "domain": "census.gov",
+          "title": "Wealth by Race of Householder - U.S. Census Bureau",
+          "snippet": "Apr 23, 2024 ... ... and 1 in 12 households with a White householder had zero or negative wealth. ... Black householder (median amount $6,000 vs. $3,500). While\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.stlouisfed.org/open-vault/2025/june/the-state-of-us-household-wealth",
+          "domain": "stlouisfed.org",
+          "title": "The State of U.S. Household Wealth | St. Louis Fed",
+          "snippet": "Jun 23, 2025 ... The Distribution of Wealth by Race and Ethnicity. Figures and data show average wealth for Black, Hispanic and white households. The\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://ncrc.org/racial-wealth-snapshot-series-overview-of-black-american-economic-outlook-part-1/",
+          "domain": "ncrc.org",
+          "title": "Racial Wealth Snapshot Series: Overview of Black American ...",
+          "snippet": "Feb 23, 2026 ... The racial wealth gap refers to the difference in wealth held by African Americans and White Americans. The median Black household holds $44,100\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "Muahammadu Buhari daughter NNPC board membership false",
       "provider": "google_cse",
       "k": 5,
@@ -9763,6 +10737,102 @@
           "domain": "bbc.com",
           "title": "Muhammad Sanusi Barkindo: OPEC Secretary-General die in Nigeria",
           "snippet": "Jul 6, 2022 ... Mele Kyari, wey be di group managing director of di Nigerian National Petroleum Company (NNPC) Limited, announce di death of Barkindo. Di OPEC\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "NASA blessings from the Pope before space missions",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://factcheck.afp.com/facebook-posts-exaggerate-popes-involvement-nasa-space-missions",
+          "domain": "factcheck.afp.com",
+          "title": "Facebook posts exaggerate the Pope's involvement in NASA space ...",
+          "snippet": "Oct 30, 2020 ... ... before a space mission has been shared in multiple Facebook posts. The claim is misleading; the Pope has bestowed blessings on NASA missions\u00a0...",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/Mark_Kelly",
+          "domain": "en.wikipedia.org",
+          "title": "Mark Kelly - Wikipedia",
+          "snippet": "... before being selected as a NASA Space Shuttle pilot in 1996. His identical twin brother, Scott Kelly, also became a NASA astronaut that year. Mark flew his\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.reuters.com/pictures/pictures-day-october-1-2026-2026-10-01/",
+          "domain": "reuters.com",
+          "title": "Pictures of the Day | October 1, 2026 - Reuters",
+          "snippet": "Oct 1, 2026 ... NASA's Crew-13 mission to the International Space Station. French ... before being rescued in Ketapang regency, West Kalimantan province\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.nbcnews.com/id/wbna43120039",
+          "domain": "nbcnews.com",
+          "title": "Pope blesses astronauts during first papal call to space - NBC News",
+          "snippet": "May 21, 2011 ... ... flight in the 30-year shuttle program. Seated at a table before a television set tuned to NASA's live broadcast from orbit, Benedict told the\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.nasa.gov/blogs/spacestation/2017/10/26/pope-francis-and-expedition-53-crew-exchange-thoughts-about-humanitys-deepest-and-oldest-questions/",
+          "domain": "nasa.gov",
+          "title": "Pope Francis and Expedition 53 Crew Exchange Thoughts ... - NASA",
+          "snippet": "Oct 26, 2017 ... ... Space Station at the Vatican: Pope Francis phoned in. It was no ordinary ESA (European Space Agency) in-flight event. Though the Pope did\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "NASA official policy on papal blessings before space missions",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.boomlive.in/world/does-nasa-always-seek-the-popes-blessings-before-every-space-mission-10449",
+          "domain": "boomlive.in",
+          "title": "Does NASA Always Seek The Pope's Blessings Before Every Space ...",
+          "snippet": "Oct 31, 2020 ... The Pope has blessed NASA missions and astronauts, but there are no credible reports to suggest that papal approval is required before a\u00a0...",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/Mark_Kelly",
+          "domain": "en.wikipedia.org",
+          "title": "Mark Kelly - Wikipedia",
+          "snippet": "... before being selected as a NASA Space Shuttle pilot in 1996. His identical twin brother, Scott Kelly, also became a NASA astronaut that year. Mark flew his\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://factcheck.afp.com/facebook-posts-exaggerate-popes-involvement-nasa-space-missions",
+          "domain": "factcheck.afp.com",
+          "title": "Facebook posts exaggerate the Pope's involvement in NASA space ...",
+          "snippet": "Oct 30, 2020 ... NASA always receives blessings from the Pope before embarking on any space mission. ... mission to the moon, the official flag of the\u00a0...",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.space.com/31264-pope-blesses-student-cubesat.html",
+          "domain": "space.com",
+          "title": "Pope Blesses Kid-Built Satellite Bound for Space",
+          "snippet": "Dec 2, 2015 ... ... blessed by Pope Francis, NASA officials said. [Cygnus Cargo Spacecraft Ready For Return to Flight (Video)]. \"God willing \u2014 and weather\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://plus.nasa.gov/scheduled-video/nasas-artemis-ii-crew-launches-to-the-moon-official-broadcast/",
+          "domain": "plus.nasa.gov",
+          "title": "NASA's Artemis II Crew Launches to the Moon (Official Broadcast)",
+          "snippet": "Artemis II is NASA's first crewed mission under the Artemis program and will launch from the agency's Kennedy Space Center in Florida. It will send NASA.",
           "classification": "other"
         }
       ]
@@ -10483,6 +11553,150 @@
           "domain": "en.wikipedia.org",
           "title": "False advertising - Wikipedia",
           "snippet": "False advertising is the act of publishing, transmitting, distributing or otherwise publicly circulating an advertisement containing a false claim or\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Nigeria GDP 2020 decrease from 2019",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.nigerianstat.gov.ng/pdfuploads/GDP_Report_Q2_2020.pdf",
+          "domain": "nigerianstat.gov.ng",
+          "title": "Nigerian Gross Domestic Product Report - Q2 2020",
+          "snippet": "When compared with Q2 2019, which recorded a growth of 2.12%, the Q2 2020 growth rate indicates a drop of \u20138.22% points, and a fall of \u20137.97% points when\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.brookings.edu/articles/understanding-the-impact-of-the-covid-19-outbreak-on-the-nigerian-economy/",
+          "domain": "brookings.edu",
+          "title": "Understanding the impact of the COVID-19 outbreak on the Nigerian ...",
+          "snippet": "Apr 8, 2020 ... ... GDP growth tapering around 2.3 percent in 2019. In February, the IMF revised the 2020 GDP ... Nigeria's exports, the decline in the demand\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.worldbank.org/en/news/press-release/2020/06/25/nigerias-economy-faces-worst-recession-in-four-decades-says-new-world-bank-report",
+          "domain": "worldbank.org",
+          "title": "Nigeria's Economy Faces Worst Recession in Four Decades, says ...",
+          "snippet": "Jun 26, 2020 ... With the drop in oil prices, government revenues are expected to fall from an already low 8% of GDP in 2019 to a projected 5% in 2020. This\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7550085/",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "title": "Impacts of COVID-19 on food systems and poverty in Nigeria - PMC",
+          "snippet": "For Nigeria's economy, an immediate concern was the sharp drop in oil ... Projected cumulative total GDP losses during 2020 (relative to 2019). Source\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.worldbank.org/en/news/press-release/2020/10/08/world-bank-confirms-economic-downturn-in-sub-saharan-africa-outlines-key-polices-needed-for-recovery",
+          "domain": "worldbank.org",
+          "title": "World Bank Confirms Economic Downturn in Sub-Saharan Africa ...",
+          "snippet": "Oct 8, 2020 ... Among oil exporters, after expanding by 1.5 percent in 2019, real GDP ... 2020, owing to contractions in Angola and Nigeria. In contrast\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Nigeria GDP 2020 figures official statistics",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=NG",
+          "domain": "data.worldbank.org",
+          "title": "GDP (current US$) - Nigeria - World Bank Open Data",
+          "snippet": "Country official statistics, National Statistical Organizations and/or Central Banks; National Accounts data files, Organisation for Economic Co-operation\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.nigerianstat.gov.ng/",
+          "domain": "nigerianstat.gov.ng",
+          "title": "National Bureau of Statistics: Home",
+          "snippet": "Access, filter, visualise and download aggregated data. From The Office Of The Statistician-General. SG. SG's Message\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+          "domain": "data.worldbank.org",
+          "title": "GDP per capita (current US$) - World Bank Open Data",
+          "snippet": "Country official statistics, National Statistical Organizations and/or Central Banks; National Accounts data files, Organisation for Economic Co-operation\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.nigerianstat.gov.ng/elibrary/read/1229",
+          "domain": "nigerianstat.gov.ng",
+          "title": "Nigerian Gross Domestic Product Report (Q4 & FULL YEAR 2020)",
+          "snippet": "Data Release Calendar. today. monthly day week calendar. 21. Notifications. news1. NATIONAL SOCIAL PROTECTION STATISTICS DIALOGUE AND DATA COLLECTION ENGAGEMENT.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://ourworldindata.org/covid-health-economy",
+          "domain": "ourworldindata.org",
+          "title": "Which countries have protected both health and the economy in the ...",
+          "snippet": "Sep 1, 2020 ... GDP growth from previous year, 2020 Q2 -30% -20% -15% -10% -5 ... nationalstatistical offices (2020) \u2013 Learn more about this data. Note\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Nigeria GDP 2020 vs 2019 data",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=NG",
+          "domain": "data.worldbank.org",
+          "title": "GDP (current US$) - Nigeria - World Bank Open Data",
+          "snippet": "Country official statistics, National Statistical Organizations and/or Central Banks; National Accounts data files, Organisation for Economic Co-operation\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.imf.org/external/datamapper/index.php",
+          "domain": "imf.org",
+          "title": "World Economic Outlook (October 2026) - Real GDP growth",
+          "snippet": "2020. 2025. 2030. 2026. Emerging market and developing economies. 3.7 ... WEO data to: WEO Data Question. For all other questions,. go to: IMF Data page.",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+          "domain": "data.worldbank.org",
+          "title": "GDP per capita (current US$) - World Bank Open Data",
+          "snippet": "Country official statistics, National Statistical Organizations and/or Central Banks; National Accounts data files, Organisation for Economic Co-operation\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://data.who.int/countries/566",
+          "domain": "data.who.int",
+          "title": "Nigeria - WHO Data",
+          "snippet": "Health data overview for Nigeria, containing the latest population, life expectancy and mortality data from WHO.",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://data.worldbank.org/country/nigeria",
+          "domain": "data.worldbank.org",
+          "title": "Nigeria - World Bank Open Data",
+          "snippet": "... or through social networks; or take it home with a mobile app. Finances. Surveys ... Annual GDP Growth (%). 2023 2024 2025 2026 2027 3 4 5 Nigeria. Nigeria.",
           "classification": "other"
         }
       ]
@@ -11624,6 +12838,150 @@
       ]
     },
     {
+      "query": "Rahul Gandhi education ranking Forbes 2024",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://factly.in/forbes-hasnt-listed-rahul-gandhi-as-the-seventh-most-educated-leader-in-the-world/",
+          "domain": "factly.in",
+          "title": "Forbes hasn't listed Rahul Gandhi as the seventh most educated ...",
+          "snippet": "Oct 16, 2020 ... Claim: Rahul Gandhi ranked seventh in Forbes 'World's Most Educated Leaders' list. Fact: Forbes never conducted a survey on the education of\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/Sonia_Gandhi",
+          "domain": "en.wikipedia.org",
+          "title": "Sonia Gandhi - Wikipedia",
+          "snippet": "Sonia Gandhi ; Rajiv Gandhi. \u200b. \u200b. ( m. \u00b7 1968; died 1991)\u200b \u00b7 Rahul \u00b7 Priyanka \u00b7 See Nehru\u2013Gandhi family \u00b7 Bell Educational Trust.",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.ndtv.com/education/study-abroad-top-10-us-universities-based-on-forbes-rankings-2024-6462285",
+          "domain": "ndtv.com",
+          "title": "Top 10 US Universities Based On Forbes Rankings 2024 - NDTV",
+          "snippet": "Aug 31, 2024 ... ... Rahul Gandhi In 'Pushing' Case \u00b7 All India. 'Mother Died Before My Eyes': Witnesses Recount Kolkata Puja Pandal Stampede \u00b7 home Education study\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.forbes.com/profile/mukesh-ambani/",
+          "domain": "forbes.com",
+          "title": "Mukesh Ambani - Forbes",
+          "snippet": "2024. India's RichestDiversified. #1. See More. Personal Stats. Age: 69. Source of Wealth: Diversified. Residence: Mumbai, India. Citizenship: India. Marital\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.isb.edu/faculty-and-research/faculty-directory/siddharth-s-singh",
+          "domain": "isb.edu",
+          "title": "Siddharth S. Singh - ISB",
+          "snippet": "June 5, 2024: How to reform higher academia for India's economic and technological development, Forbes India. February , 2024: ISB ranking rides on higher\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Rahul Gandhi most educated political leaders list Forbes",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://factly.in/forbes-hasnt-listed-rahul-gandhi-as-the-seventh-most-educated-leader-in-the-world/",
+          "domain": "factly.in",
+          "title": "Forbes hasn't listed Rahul Gandhi as the seventh most educated ...",
+          "snippet": "Oct 16, 2020 ... Claim: Rahul Gandhi ranked seventh in Forbes 'World's Most Educated Leaders' list. Fact: Forbes never conducted a survey on the education of\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.boomlive.in/fake-news/no-forbes-did-not-name-rahul-gandhi-on-a-most-educated-leaders-list-10189",
+          "domain": "boomlive.in",
+          "title": "No, Forbes Did Not Name Rahul Gandhi On A 'Most Educated ...",
+          "snippet": "Oct 15, 2020 ... The caption of one such post read, \"Mr.Rahul Gandhi is ranked 7th in the world's most educated leader on the Forbes list. Many many\u00a0...",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 3,
+          "url": "https://en.wikipedia.org/wiki/Sonia_Gandhi",
+          "domain": "en.wikipedia.org",
+          "title": "Sonia Gandhi - Wikipedia",
+          "snippet": "Sonia Gandhi is an Indian politician. She is the longest-serving president of the Indian National Congress, a big-tent liberal political party,\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.facebook.com/ABCNewsIndiaToday/posts/in-survey-of-most-educated-leaders-in-the-world-by-forbes-rahul-gandhi-stands-at/1969861156484531/",
+          "domain": "facebook.com",
+          "title": "In Survey of Most Educated Leaders in The World by Forbes Rahul ...",
+          "snippet": "Oct 12, 2020 ... In Survey of Most Educated Leaders in The World by Forbes Rahul Gandhi Stands at No 7 .Congratulations to RG who brought good name to The\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://en.wikipedia.org/wiki/Manmohan_Singh",
+          "domain": "en.wikipedia.org",
+          "title": "Manmohan Singh - Wikipedia",
+          "snippet": "Manmohan Singh (26 September 1932 \u2013 26 December 2024) was an Indian economist, bureaucrat, academician and politician who served as the prime minister of\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Rahul Gandhi seventh most educated leader Forbes",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://factly.in/forbes-hasnt-listed-rahul-gandhi-as-the-seventh-most-educated-leader-in-the-world/",
+          "domain": "factly.in",
+          "title": "Forbes hasn't listed Rahul Gandhi as the seventh most educated ...",
+          "snippet": "Oct 16, 2020 ... Claim: Rahul Gandhi ranked seventh in Forbes 'World's Most Educated Leaders' list. Fact: Forbes never conducted a survey on the education of\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.boomlive.in/fake-news/no-forbes-did-not-name-rahul-gandhi-on-a-most-educated-leaders-list-10189",
+          "domain": "boomlive.in",
+          "title": "No, Forbes Did Not Name Rahul Gandhi On A 'Most Educated ...",
+          "snippet": "Oct 15, 2020 ... The caption of one such post read, \"Mr.Rahul Gandhi is ranked 7th in the world's most educated leader on the Forbes list. Many many\u00a0...",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 3,
+          "url": "https://aclanthology.org/2024.fever-1.14.pdf",
+          "domain": "aclanthology.org",
+          "title": "GProofT: A Multi-dimension Multi-round Fact Checking Framework ...",
+          "snippet": "Nov 15, 2024 ... It is Forbes that has listed Rahul. Gandhi as the seventh most educated leader. Ulysses S. Grant, commander of the. Union Army during the\u00a0...",
+          "classification": "research_venue"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.facebook.com/ABCNewsIndiaToday/posts/in-survey-of-most-educated-leaders-in-the-world-by-forbes-rahul-gandhi-stands-at/1969861156484531/",
+          "domain": "facebook.com",
+          "title": "In Survey of Most Educated Leaders in The World by Forbes Rahul ...",
+          "snippet": "Oct 12, 2020 ... In Survey of Most Educated Leaders in The World by Forbes Rahul Gandhi Stands at No 7 .Congratulations to RG who brought good name to The\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.reuters.com/article/world/special-report-ailing-matriarch-puts-gandhi-dynasty-at-crossroad-idUSTRE78Q0DI/",
+          "domain": "reuters.com",
+          "title": "Special report-Ailing matriarch puts Gandhi dynasty at crossroad",
+          "snippet": "Sep 26, 2011 ... \"Rahul's thinking is very good and the youth relate to that,\" said youth leader Rahul Bajpai in Sonia's constituency. ... Forbes magazine this\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "Recent news reports Donald Trump sexual assault case minor 13 years old 2024",
       "provider": "google_cse",
       "k": 5,
@@ -11667,6 +13025,246 @@
           "domain": "bbc.com",
           "title": "Central Park Five: The true story behind When They See Us - BBC",
           "snippet": "Jun 12, 2019 ... ... rape, assault and robbery, and were convicted to six to 13 years in prison. The role of Donald Trump. Getty Images Donald Trump in 1989 Getty\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Robert E. Lee Confederate Army commander slave ownership",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://acwm.org/blog/myths-misunderstandings-lee-slaveholder/",
+          "domain": "acwm.org",
+          "title": "Myths & Misunderstandings | Lee as a slaveholder Archives",
+          "snippet": "Oct 4, 2017 ... Robert E. Lee personally owned slaves that he inherited upon the death of his mother, Ann Lee, in 1829. (His son, Robert E. Lee Jr., gave the\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/Robert_E._Lee",
+          "domain": "en.wikipedia.org",
+          "title": "Robert E. Lee - Wikipedia",
+          "snippet": "Robert Edward Lee (January 19, 1807 \u2013 October 12, 1870) was a Confederate general whose early actions in the American Civil War led to his appointment as\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.nps.gov/arho/learn/historyculture/robert-e-lee-and-slavery.htm",
+          "domain": "nps.gov",
+          "title": "Robert E. Lee and Slavery - National Park Service",
+          "snippet": "Jul 1, 2024 ... There is often confusion with Lee's personal ownership ... The next month, Richmond fell and Lee surrendered his Confederate army at Appomattox\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://encyclopediavirginia.org/entries/lee-robert-e-and-slavery/",
+          "domain": "encyclopediavirginia.org",
+          "title": "Robert E. Lee and Slavery - Encyclopedia Virginia",
+          "snippet": "Robert E. Lee was the most successful Confederate military leader during the American Civil War (1861\u20131865). This also made him, by virtue of the Confederacy's\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://apnews.com/article/archive-fact-checking-9009420680",
+          "domain": "apnews.com",
+          "title": "Gen. Robert E. Lee owned slaves | AP News",
+          "snippet": "Jun 12, 2020 ... Robert E. Lee, who led the Confederate States Army in the Civil War, \u201copposed both secession and slavery.\u201d He did not own slaves. AP'S\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Robert E. Lee personal letters mentioning slaves",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.nps.gov/arho/learn/historyculture/robert-e-lee-and-slavery.htm",
+          "domain": "nps.gov",
+          "title": "Robert E. Lee and Slavery - National Park Service",
+          "snippet": "Jul 1, 2024 ... Leonard Norris was one of the enslaved people owned by the Custis estate, manumitted in 1862. NPS. In other letters he mentions an enslaved\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.masshist.org/object-of-the-month/objects/all-are-gone-who-desire-to-do-so-2007-01-01",
+          "domain": "masshist.org",
+          "title": "\"All are gone who desire to do so\": Robert E. Lee and Slavery",
+          "snippet": "... Lee who also is mentioned in the letter-and teenage Robert E. Lee, Jr. (\"Rob ... A compilation of family letters and personal information gathered by Robert E.",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://kevinmlevin.substack.com/p/revisiting-william-mack-lee-and-a",
+          "domain": "kevinmlevin.substack.com",
+          "title": "Revisiting William Mack Lee and a Lost Cause Fraud",
+          "snippet": "Nov 30, 2025 ... ... Lee claimed to be the personal body servant of General Robert E. Lee ... Lee's letters make no mention of William Mack Lee. His\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.reddit.com/r/CIVILWAR/comments/1ia09a4/personal_letter_from_robert_e_lee_to_one_of_my/",
+          "domain": "reddit.com",
+          "title": "Personal Letter from Robert E Lee to one of my ancestors ... - Reddit",
+          "snippet": "Jan 25, 2025 ... Good news is they do have a Confederate monument and small mass grave. If I lived in some tiny burg and a famous person mentioned it in\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://encyclopediavirginia.org/entries/lee-robert-e-and-slavery/",
+          "domain": "encyclopediavirginia.org",
+          "title": "Robert E. Lee and Slavery - Encyclopedia Virginia",
+          "snippet": "Yet his own personal record on both slavery and race is mottled with contradictions and ambivalence, all which were in plain view during his long career. Born\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Robert E. Lee slave owner American Civil War",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://acwm.org/blog/myths-misunderstandings-lee-slaveholder/",
+          "domain": "acwm.org",
+          "title": "Myths & Misunderstandings | Lee as a slaveholder Archives",
+          "snippet": "Oct 4, 2017 ... The claim that Robert E. Lee did not own slaves is often paired with the claim that Ulysses S. Grant did own slaves during the Civil War. Both\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.reddit.com/r/USHistory/comments/18f13qf/why_do_some_people_think_robert_e_lee_didnt_own/",
+          "domain": "reddit.com",
+          "title": "Why do some people think Robert E. Lee didn't own slaves? - Reddit",
+          "snippet": "Dec 10, 2023 ... Francis Scott Key was an ardent defender of the American Colonisation Society, which coerced and forced both enslaved African Americans and free\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://en.wikipedia.org/wiki/Robert_E._Lee",
+          "domain": "en.wikipedia.org",
+          "title": "Robert E. Lee - Wikipedia",
+          "snippet": "Robert Edward Lee (January 19, 1807 \u2013 October 12, 1870) was a Confederate general whose early actions in the American Civil War led to his appointment as\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.nps.gov/arho/learn/historyculture/robert-e-lee-and-slavery.htm",
+          "domain": "nps.gov",
+          "title": "Robert E. Lee and Slavery - National Park Service",
+          "snippet": "Jul 1, 2024 ... After the Civil War, Lee praised the ending of the institution of slavery but continued to have negative views of African Americans and believed\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://encyclopediavirginia.org/entries/lee-robert-e-and-slavery/",
+          "domain": "encyclopediavirginia.org",
+          "title": "Robert E. Lee and Slavery - Encyclopedia Virginia",
+          "snippet": "Robert E. Lee was the most successful Confederate military leader during the American Civil War (1861\u20131865). This also made him, by virtue of the\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Robert E. Lee slave owner claim debunked",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://acwm.org/blog/myths-misunderstandings-lee-slaveholder/",
+          "domain": "acwm.org",
+          "title": "Myths & Misunderstandings | Lee as a slaveholder Archives",
+          "snippet": "Oct 4, 2017 ... Both claims are false. Robert E. Lee personally owned slaves that he inherited upon the death of his mother, Ann Lee, in 1829. (His son, Robert\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://apnews.com/article/archive-fact-checking-9009420680",
+          "domain": "apnews.com",
+          "title": "Gen. Robert E. Lee owned slaves | AP News",
+          "snippet": "Jun 12, 2020 ... Claims casting Lee as an anti-slavery figure are tied to a false narrative known as the Lost Cause, which says the Confederate experience in the\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.reddit.com/r/USHistory/comments/18f13qf/why_do_some_people_think_robert_e_lee_didnt_own/",
+          "domain": "reddit.com",
+          "title": "Why do some people think Robert E. Lee didn't own slaves? - Reddit",
+          "snippet": "Dec 10, 2023 ... ... slave owner ever or an outright abolitionist, both false. Their evidence is a letter Lee wrote describing slavery as a moral evil. However\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.factcheck.org/2021/09/facebook-posts-distort-robert-e-lees-actions-and-views-on-slavery/",
+          "domain": "factcheck.org",
+          "title": "Facebook Posts Distort Robert E. Lee's Actions and Views on Slavery",
+          "snippet": "Sep 29, 2021 ... 8. Days after the statue was removed, Facebook posts about Lee misleadingly claimed he freed his slaves, and a quote from Lee referring to\u00a0...",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 5,
+          "url": "https://en.wikipedia.org/wiki/Robert_E._Lee",
+          "domain": "en.wikipedia.org",
+          "title": "Robert E. Lee - Wikipedia",
+          "snippet": "Robert Edward Lee (January 19, 1807 \u2013 October 12, 1870) was a Confederate general whose early actions in the American Civil War led to his appointment as\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Robert E. Lee slave ownership property records 1860",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://en.wikipedia.org/wiki/Robert_E._Lee",
+          "domain": "en.wikipedia.org",
+          "title": "Robert E. Lee - Wikipedia",
+          "snippet": "Robert Edward Lee (January 19, 1807 \u2013 October 12, 1870) was a Confederate general whose early actions in the American Civil War led to his appointment as\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://encyclopediavirginia.org/entries/lee-robert-e-and-slavery/",
+          "domain": "encyclopediavirginia.org",
+          "title": "Robert E. Lee and Slavery - Encyclopedia Virginia",
+          "snippet": "There is no record of Robert E. Lee owning enslaved laborers prior to that ... With his connection to enslavement being indirect in terms of ownership, Lee\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.nps.gov/arho/learn/historyculture/robert-e-lee-and-slavery.htm",
+          "domain": "nps.gov",
+          "title": "Robert E. Lee and Slavery - National Park Service",
+          "snippet": "Jul 1, 2024 ... Custis was a large slaveholder, owning more than a hundred enslaved people at three different plantations: Arlington House on the Potomac River,\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://en.wikipedia.org/wiki/Arlington_House,_The_Robert_E._Lee_Memorial",
+          "domain": "en.wikipedia.org",
+          "title": "Arlington House, The Robert E. Lee Memorial - Wikipedia",
+          "snippet": "The government had confiscated Arlington Estate claiming that its rightful owner, Mary Anna Randolph Custis Lee, did not pay her property taxes on time in\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://briscoecenter.org/about/news/briscoe-center-acquires-three-robert-e-lee-letters/",
+          "domain": "briscoecenter.org",
+          "title": "Briscoe Center Acquires Three Robert E. Lee Letters",
+          "snippet": "... slavery.\u201d The 1860 letter is written from San Antonio, where the future Confederate general was stationed as a U.S. Army officer. Between 1856 and 1860, Lee\u00a0...",
           "classification": "other"
         }
       ]
@@ -12248,6 +13846,54 @@
       ]
     },
     {
+      "query": "Special Anti-Robbery Squad (SARS) dissolution reasons Nigeria 2020",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.bbc.com/news/world-africa-54499497",
+          "domain": "bbc.com",
+          "title": "SARS ban: Nigeria abolishes loathed federal special police unit - BBC",
+          "snippet": "Oct 11, 2020 ... The government said a special presidential directive had ordered the immediate dissolution of the Special Anti-Robbery Squad (Sars).",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.reuters.com/world/nigerias-police-disbands-controversial-anti-robbery-squad-after-protests-2020-10-11/",
+          "domain": "reuters.com",
+          "title": "Nigeria's police disbands controversial anti-robbery Squad ... - Reuters",
+          "snippet": "Oct 12, 2020 ... The head of Nigeria's police dissolved its Special Anti-Robbery Squad ... Robbery Squad (SARS), in Lagos, Nigeria October 11, 2020. REUTERS\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://en.wikipedia.org/wiki/End_SARS",
+          "domain": "en.wikipedia.org",
+          "title": "End SARS - Wikipedia",
+          "snippet": "The movement's slogan called for the disbandment of the Special Anti-Robbery Squad (SARS), a notorious unit of the Nigerian Police known for its long record of\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.bbc.com/pidgin/tori-54500751",
+          "domain": "bbc.com",
+          "title": "Nigeria Police don dissolve Special Anti-Robbery Squad [SARS]",
+          "snippet": "Oct 11, 2020 ... ... 2020, dissolve di Special Anti-Robbery Squad (SARS) across di 36 State Police Commands and di Federal Capital Territory (FCT) wia dem dey. \".",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://en.wikipedia.org/wiki/Special_Anti-Robbery_Squad",
+          "domain": "en.wikipedia.org",
+          "title": "Special Anti-Robbery Squad - Wikipedia",
+          "snippet": "The Special Anti-Robbery Squad (SARS) was a unit of the Nigeria Police Force created in late 1992 to deal with crimes associated with robbery, motor vehicle\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "Tanishq Gandhidham store attack advertisement controversy Gujarat",
       "provider": "google_cse",
       "k": 5,
@@ -12435,6 +14081,102 @@
           "domain": "sebi.gov.in",
           "title": "kabra jewels limited - SEBI",
           "snippet": "Jan 3, 2025 ... ... April 15, 2024 and a resolution of our shareholders dated May 11 ... Tanishq, Shivranjani Cross Road, Satellite, Ahmedabad, Gujarat\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "The Flora and Fauna Act Australia 1960s aboriginal people classification",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://en.wikipedia.org/wiki/Flora_and_Fauna_Act_myth",
+          "domain": "en.wikipedia.org",
+          "title": "Flora and Fauna Act myth - Wikipedia",
+          "snippet": "The \"Flora and Fauna Act\" myth is a belief often repeated in public debate that Indigenous Australians were classified as fauna by legislation,\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.reddit.com/r/pics/comments/3wf4hi/australia_until_60s_aborigines_came_under_the/",
+          "domain": "reddit.com",
+          "title": "Australia, until 60s, Aborigines came under the Flora And Fauna Act ...",
+          "snippet": "Dec 11, 2015 ... The title is completely false. Aboriginal people were never classified as animals, andto suggest so is offensive as fuck.",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.reuters.com/article/world/aborigines-recall-when-australia-called-them-wildlife-idUSSYD219142/",
+          "domain": "reuters.com",
+          "title": "Aborigines recall when Australia called them wildlife - Reuters",
+          "snippet": "May 26, 2007 ... SYDNEY (Reuters) - Aborigine Jackie Huggins remembers when she was regarded as part of Australia's native wildlife. The Misinformation Monitor\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://apo.org.au/node/305732",
+          "domain": "apo.org.au",
+          "title": "Were Indigenous Australians classified under a flora and fauna act ...",
+          "snippet": "Mar 20, 2018 ... RMIT ABC Fact Check found her claim is a myth. Aboriginal people in Australia have never been covered by a flora and fauna act, either under\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.abc.net.au/news/2018-03-20/fact-check-flora-and-fauna-1967-referendum/9550650",
+          "domain": "abc.net.au",
+          "title": "Fact check: Were Indigenous Australians classified under a flora and ...",
+          "snippet": "Mar 19, 2018 ... Aboriginal people in Australia have never been covered by a flora and fauna act, either under federal or state law. But despite several attempts\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "The Flora and Fauna Act classification of aboriginal people as animals",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://en.wikipedia.org/wiki/Flora_and_Fauna_Act_myth",
+          "domain": "en.wikipedia.org",
+          "title": "Flora and Fauna Act myth - Wikipedia",
+          "snippet": "The \"Flora and Fauna Act\" myth is a belief often repeated in public debate that Indigenous Australians were classified as fauna by legislation,\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.reuters.com/article/world/aborigines-recall-when-australia-called-them-wildlife-idUSSYD219142/",
+          "domain": "reuters.com",
+          "title": "Aborigines recall when Australia called them wildlife - Reuters",
+          "snippet": "May 26, 2007 ... As a young girl, Huggins was not counted as part of the Australian population. Back then Aborigines existed only under the country's flora and\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.reddit.com/r/pics/comments/3wf4hi/australia_until_60s_aborigines_came_under_the/",
+          "domain": "reddit.com",
+          "title": "Australia, until 60s, Aborigines came under the Flora And Fauna Act ...",
+          "snippet": "Dec 11, 2015 ... The title is completely false. Aboriginal people were never classified as animals, andto suggest so is offensive as fuck. 1 more reply. 1\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://apo.org.au/node/305732",
+          "domain": "apo.org.au",
+          "title": "Were Indigenous Australians classified under a flora and fauna act ...",
+          "snippet": "Mar 20, 2018 ... RMIT ABC Fact Check found her claim is a myth. Aboriginal people in Australia have never been covered by a flora and fauna act, either under\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.reddit.com/r/AskHistorians/comments/nbejr4/flora_and_fauna_law_for_aboriginals/",
+          "domain": "reddit.com",
+          "title": "flora and fauna law for Aboriginals : r/AskHistorians - Reddit",
+          "snippet": "May 14, 2021 ... What is the basis for the myth of Aboriginal people in Australia being counted under the Fauna and Flora Act (essentially as animals)? Was\u00a0...",
           "classification": "other"
         }
       ]
@@ -13496,6 +15238,54 @@
       ]
     },
     {
+      "query": "US median household wealth by race statistics 2023",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.census.gov/library/stories/2024/04/wealth-by-race.html",
+          "domain": "census.gov",
+          "title": "Wealth by Race of Householder - U.S. Census Bureau",
+          "snippet": "Apr 23, 2024 ... And their median wealth ($24,520) was about one-tenth the median wealth of households with a White householder ($250,400). Wealth is the value\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.pewresearch.org/race-and-ethnicity/2023/12/04/wealth-gaps-across-racial-and-ethnic-groups/",
+          "domain": "pewresearch.org",
+          "title": "2. Wealth gaps across racial and ethnic groups",
+          "snippet": "Dec 4, 2023 ... In percentage terms, Black (77%), Hispanic (42%), Asian (43%) and White (23%) households all experienced strong gains in median wealth from 2019\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.federalreserve.gov/econres/notes/feds-notes/greater-wealth-greater-uncertainty-changes-in-racial-inequality-in-the-survey-of-consumer-finances-20231018.html",
+          "domain": "federalreserve.gov",
+          "title": "Changes in Racial Inequality in the Survey of Consumer Finances",
+          "snippet": "Oct 18, 2023 ... Median wealth (the amount held by a typical family, shown in ... race family had as a percent of the wealth of the typical White family.",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.brookings.edu/articles/black-wealth-is-increasing-but-so-is-the-racial-wealth-gap/",
+          "domain": "brookings.edu",
+          "title": "Black wealth is increasing, but so is the racial wealth gap | Brookings",
+          "snippet": "Jan 9, 2024 ... (Asian American household wealth data was only provided for 2022 ... Percentage increases in average total wealth by asset class, race, and\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www2.census.gov/library/publications/2025/demo/p70br-211.pdf",
+          "domain": "www2.census.gov",
+          "title": "Wealth of Households: 2023 - https: // www2 . census . gov.",
+          "snippet": "use data.1 It highlights differences in asset ownership and debt-holding rates and demonstrates significant variation in median household wealth by demographic.",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "USA ballots arriving after Election Day policy",
       "provider": "google_cse",
       "k": 5,
@@ -13539,6 +15329,54 @@
           "domain": "scotusblog.com",
           "title": "Justices uphold state law allowing for late-arriving mail-in ballots",
           "snippet": "Jun 29, 2026 ... ... after the first Monday in November as the \u201celection day.\u201d Senior U.S. District Judge Louis Guirola, Jr., upheld the Mississippi law. In his\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Vatican statements on blessing NASA space missions",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://factcheck.afp.com/facebook-posts-exaggerate-popes-involvement-nasa-space-missions",
+          "domain": "factcheck.afp.com",
+          "title": "Facebook posts exaggerate the Pope's involvement in NASA space ...",
+          "snippet": "Oct 30, 2020 ... ... papal approval is required before a mission ... NASA always receives blessings from the Pope before embarking on any space mission.",
+          "classification": "fact_check"
+        },
+        {
+          "rank": 2,
+          "url": "https://en.wikipedia.org/wiki/Religion_in_space",
+          "domain": "en.wikipedia.org",
+          "title": "Religion in space - Wikipedia",
+          "snippet": "... mission for NASA, was an active member of the Grace Community Church choir. Catholicism. edit. A signed message from Pope Paul VI was included among statements\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.facebook.com/gehlencatholicschool/posts/did-you-know-that-our-6th-grade-teacher-mrs-meredith-clymer-is-a-nasa-nebraska-s/3502806716618700/",
+          "domain": "facebook.com",
+          "title": "Gehlen Catholic School teacher Mrs. Meredith Clymer shares her ...",
+          "snippet": "Nov 16, 2022 ... gov/public/documents/challenger-doc-06a---nasa- teacher-in ... space science theme supported by NASA missions. Teacher participants\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://catholicphilly.com/2018/06/news/world-news/out-of-this-world-vaticans-care-for-creation-includes-final-frontier/",
+          "domain": "catholicphilly.com",
+          "title": "Out of this world: Vatican's care for creation includes final frontier",
+          "snippet": "Jun 20, 2018 ... It seems only fitting that Blessed Paul VI, the first pope to travel by airplane, would have a special place in his heart for the emerging space\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.usccb.org/news/2025/pope-celebrates-apollo-11-anniversary-peek-heavens-call-astronaut",
+          "domain": "usccb.org",
+          "title": "Pope celebrates Apollo 11 anniversary with peek at the heavens ...",
+          "snippet": "Jul 21, 2025 ... Marking the 56th anniversary of the Apollo 11 space mission, Pope ... The Vatican press office said Pope Leo blessed the astronaut, his\u00a0...",
           "classification": "other"
         }
       ]
@@ -13731,6 +15569,54 @@
           "domain": "worldbank.org",
           "title": "The World Bank Group and the International Monetary Fund (IMF)",
           "snippet": "Jan 18, 2019 ... Founded at the Bretton Woods conference in 1944, the two institutions have complementary missions. The World Bank Group works with\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "Yemi Osinbajo's daughters involvement in SARS disbandment official sources",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://en.wikipedia.org/wiki/Muhammadu_Buhari",
+          "domain": "en.wikipedia.org",
+          "title": "Muhammadu Buhari - Wikipedia",
+          "snippet": "Official portrait, 2015. 7th & 15th President of Nigeria. In office 29 May 2015 \u2013 29 May 2023. Vice President \u00b7 Yemi Osinbajo. Preceded by, Goodluck Jonathan.",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.state.gov/reports/2019-country-reports-on-human-rights-practices/nigeria",
+          "domain": "state.gov",
+          "title": "2019 Country Reports on Human Rights Practices: Nigeria",
+          "snippet": "... SARS officers and demanded SARS units be disbanded. In December 2017 the IGP ... In August 2018 then acting president Yemi Osinbajo ordered the IGP to\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.hrw.org/world-report/2019/country-chapters/nigeria",
+          "domain": "hrw.org",
+          "title": "World Report 2019: Nigeria | Human Rights Watch",
+          "snippet": "... (SARS). Abuses by Boko Haram. Although Boko Haram's territorial control ... In August, Vice President Yemi Osinbajo dismissed DSS Director General Lawal\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.facebook.com/punchnewspaper/posts/the-vice-presidents-daughter-kiki-osinbajo-also-posted-the-same-photo-on-instagr/3645265742178228/",
+          "domain": "facebook.com",
+          "title": "The Vice-President's daughter, Kiki Osinbajo, also posted the same ...",
+          "snippet": "Oct 10, 2020 ... The police men/SARS/military men in all the viral videos of brutalities and Extortions should have been identified, arrested and put on trial to\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://abcnews.com/International/senior-us-delegation-meets-nigerias-vice-president-killing/story?id=73782243",
+          "domain": "abcnews.com",
+          "title": "Senior US delegation meets with Nigeria's vice president, after ...",
+          "snippet": "Oct 23, 2020 ... For weeks, Nigeria has been gripped by widespread protests over a now-disbanded police unit known as SARS, which has been accused of human\u00a0...",
           "classification": "other"
         }
       ]
@@ -15656,6 +17542,102 @@
       ]
     },
     {
+      "query": "official statement on 18-year-old man's death West Bengal political violence 2024",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx",
+          "domain": "publicsafety.gc.ca",
+          "title": "Currently listed entities - Public Safety Canada",
+          "snippet": "Elements of the network have increasingly focused on encouraging offline acts of violence. In February 2024, a 14-year-old 764 member from Alberta was charged\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.bbc.com/news/articles/c89wgzkdw1vo",
+          "domain": "bbc.com",
+          "title": "India: National strike held over doctor's rape and murder - BBC",
+          "snippet": "Aug 18, 2024 ... The TMC has refuted the allegation and has blamed \"political outsiders\" for stoking the violence. Tens of thousands of women across West Bengal\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://en.wikipedia.org/wiki/2021_West_Bengal_post-poll_violence",
+          "domain": "en.wikipedia.org",
+          "title": "2021 West Bengal post-poll violence - Wikipedia",
+          "snippet": "Large scale post-poll violence erupted after the declaration of results of 2021 West Bengal Legislative Assembly election, where the Trinamool Congress,\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.bbc.com/news/articles/cj3vve6v17xo",
+          "domain": "bbc.com",
+          "title": "The lynching of a Hindu man in Bangladesh that shocked the world",
+          "snippet": "Feb 16, 2026 ... The morning before he died, Dipu Chandra Das left home at first light, stepping out of his tin-sheet house in Bangladesh's Mymensingh city,\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://en.wikipedia.org/wiki/Israeli_settler_violence",
+          "domain": "en.wikipedia.org",
+          "title": "Israeli settler violence - Wikipedia",
+          "snippet": "Israeli settlers have carried out acts of violence, intimidation, property damage, and other reported attacks mainly in the West Bank against Palestinians.",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "official statements linking Buhari's daughters to SARS dissolution",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://en.wikipedia.org/wiki/End_SARS",
+          "domain": "en.wikipedia.org",
+          "title": "End SARS - Wikipedia",
+          "snippet": "End SARS, widely written as EndSARS or #EndSARS, was a decentralised social movement and series of mass protests against police brutality in Nigeria that\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://freedomhouse.org/country/nigeria/freedom-world/2021",
+          "domain": "freedomhouse.org",
+          "title": "Nigeria: Freedom in the World 2021 Country Report",
+          "snippet": "Widespread protests were held in October, after a recording of Special Anti-Robbery Squad (SARS) officers killing an individual in Delta State was made public.",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://en.wikipedia.org/wiki/Muhammadu_Buhari",
+          "domain": "en.wikipedia.org",
+          "title": "Muhammadu Buhari - Wikipedia",
+          "snippet": "... public officials linked with corruption and constitute a military tribunal to try such persons. ... In November 2012, Buhari's first daughter died from\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.state.gov/reports/2020-country-reports-on-human-rights-practices/nigeria",
+          "domain": "state.gov",
+          "title": "2020 Country Reports on Human Rights Practices: Nigeria",
+          "snippet": "President Buhari disbanded SARS units in October following nationwide #EndSARS protests against police brutality. ... statement public. The Open Treasury\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.aljazeera.com/news/2020/10/25/endsars-how-nigerians-use-social-media-against-police-brutality",
+          "domain": "aljazeera.com",
+          "title": "EndSARS: How Nigerians harness social media against police abuse",
+          "snippet": "Oct 25, 2020 ... ... dissolution of Special Anti-Robbery Squad (SARS), an infamous police unit accused of extortion, extrajudicial killings, rape and torture.",
+          "classification": "other"
+        }
+      ]
+    },
+    {
       "query": "optimal timing for umbilical cord clamping newborn health",
       "provider": "google_cse",
       "k": 5,
@@ -16179,6 +18161,54 @@
           "domain": "aamc.org",
           "title": "The Complexities of Physician Supply and Demand: Projections ...",
           "snippet": "Nov 17, 2021 ... While some of the data used in this study were collected pre-COVID-19 (most notably health care utilization data from the 2015-2019 Medical\u00a0...",
+          "classification": "other"
+        }
+      ]
+    },
+    {
+      "query": "support for normalization with Israel among Arab citizens",
+      "provider": "google_cse",
+      "k": 5,
+      "n_results": 5,
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://dayan.org/content/integration-and-influence-survey-arab-citizens-israel",
+          "domain": "dayan.org",
+          "title": "Integration and Influence: Survey of Arab Citizens in Israel",
+          "snippet": "May 14, 2026 ... 77.2% of the respondents support the inclusion of an Arab party in the coalition to be formed after the next Knesset elections, and 63.7%\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.wilsoncenter.org/article/can-abraham-accords-succeed-exploring-arab-support-normalization-israel",
+          "domain": "wilsoncenter.org",
+          "title": "Can the Abraham Accords Succeed? Exploring Arab Support for ...",
+          "snippet": "Aug 1, 2022 ... Exploring Arab Support for Normalization with Israel. Posted date ... in peacebuilding, they should be supported by Arab and Israeli publics.",
+          "classification": "other"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.arabbarometer.org/2022/09/how-do-mena-citizens-view-normalization-with-israel/",
+          "domain": "arabbarometer.org",
+          "title": "How Do MENA Citizens View Normalization With Israel?",
+          "snippet": "Sep 12, 2022 ... In the former, 39 percent favor normalization with Israel compared with 31 percent in the latter. ... Arabs' support for the peace deals. More\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 4,
+          "url": "https://dayan.org/content/arab-minority-israel-and-normalization-agreements-arab-countries",
+          "domain": "dayan.org",
+          "title": "The Arab Minority in Israel and the Normalization Agreements with ...",
+          "snippet": "May 2, 2021 ... The role of Israeli Arab citizens in peace relations between Israel and the Arab world has undergone several transformations. Until the 1967 Six\u00a0...",
+          "classification": "other"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.arabbarometer.org/media-news/press-release-foreign-affairs-article-how-arab-public-opinion-constrains-normalization-with-israel/",
+          "domain": "arabbarometer.org",
+          "title": "Arab Public Opinion Constrains Normalization with Israel",
+          "snippet": "Jun 23, 2025 ... Public support for the Palestinian cause has deepened. Ordinary citizens in the Middle East and North Africa have long supported Palestinian\u00a0...",
           "classification": "other"
         }
       ]

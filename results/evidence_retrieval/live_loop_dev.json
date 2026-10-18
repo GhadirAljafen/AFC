@@ -2,7 +2,7 @@
   "split": "dev",
   "condition": "LIVE open-web search via Google CSE",
   "design": "one run per claim at rounds=2; both conditions derived from the same run, so round-1 queries are identical by construction",
-  "accumulation": "Collected incrementally over 4 run(s) against a 100 queries/day free tier. Claims are never re-run: query generation is stochastic, so replaying a finished claim would miss the cache and spend quota for no new data. Summary statistics cover all claims listed here.",
+  "accumulation": "Collected incrementally over 5 run(s) against a 100 queries/day free tier. Claims are never re-run: query generation is stochastic, so replaying a finished claim would miss the cache and spend quota for no new data. Summary statistics cover all claims listed here.",
   "target": 100,
   "not_measured": "verdict accuracy \u2014 measured separately in results/verdict/live_evidence_verdict.py, which replays these recorded queries from cache at zero quota",
   "runs": [
@@ -131,18 +131,39 @@
         "av-00105",
         "av-00106"
       ]
+    },
+    {
+      "date": "2026-10-18",
+      "claims_added": 11,
+      "live_searches": 44,
+      "cache_hits": 1,
+      "budget": 95,
+      "failed": [],
+      "claim_ids": [
+        "av-00109",
+        "av-00110",
+        "av-00111",
+        "av-00112",
+        "av-00113",
+        "av-00117",
+        "av-00118",
+        "av-00120",
+        "av-00121",
+        "av-00122",
+        "av-00125"
+      ]
     }
   ],
   "summary": {
-    "claims": 89,
-    "live_searches": 331,
-    "ran_second_round": 35,
-    "new_domain_rate": 0.9428571428571428,
-    "mean_new_domains": 3.085714285714286,
-    "gold_domain_recall_r1": 0.0852059925093633,
-    "gold_domain_recall_r1r2": 0.09831460674157304,
-    "fact_check_round1": 45,
-    "fact_check_round2": 3
+    "claims": 100,
+    "live_searches": 375,
+    "ran_second_round": 41,
+    "new_domain_rate": 0.926829268292683,
+    "mean_new_domains": 3.024390243902439,
+    "gold_domain_recall_r1": 0.11416666666666667,
+    "gold_domain_recall_r1r2": 0.12583333333333332,
+    "fact_check_round1": 49,
+    "fact_check_round2": 4
   },
   "per_claim": [
     {
@@ -3482,6 +3503,446 @@
       },
       "gold_hit_r1": 1,
       "gold_hit_r1r2": 1,
+      "n_gold_domains": 2
+    },
+    {
+      "claim_id": "av-00109",
+      "claim": "18-year-old man was recently killed by Trinamool Congress workers in West Bengal for supporting BJP",
+      "gold_label": "Refuted",
+      "gold_domains": [
+        "dnaindia.com",
+        "indiatoday.in",
+        "newsmobile.in",
+        "twitter.com"
+      ],
+      "searches_spent": 4,
+      "ran_second_round": true,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "bbc.com",
+          "en.wikipedia.org",
+          "facebook.com",
+          "instagram.com"
+        ],
+        "queries": [
+          "18-year-old man killed by Trinamool Congress workers West Bengal BJP supporter",
+          "18-year-old man killed West Bengal political violence Trinamool Congress BJP",
+          "Claim 18-year-old man killed by Trinamool Congress workers false debunked"
+        ],
+        "fact_check": 0
+      },
+      "round2": {
+        "n_urls": 5,
+        "domains": [
+          "bbc.com",
+          "en.wikipedia.org",
+          "facebook.com",
+          "publicsafety.gc.ca"
+        ],
+        "new_domains": [
+          "publicsafety.gc.ca"
+        ],
+        "queries": [
+          "18-year-old man killed by Trinamool Congress workers West Bengal date of death",
+          "official statement on 18-year-old man's death West Bengal political violence 2024"
+        ],
+        "fact_check": 0
+      },
+      "gold_hit_r1": 0,
+      "gold_hit_r1r2": 0,
+      "n_gold_domains": 4
+    },
+    {
+      "claim_id": "av-00110",
+      "claim": "Fact check: Harris' statement on Lincoln's Supreme Court nomination misses key details",
+      "gold_label": "Supported",
+      "gold_domains": [
+        "twitter.com",
+        "usatoday.com",
+        "washingtonpost.com"
+      ],
+      "searches_spent": 3,
+      "ran_second_round": false,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "en.wikipedia.org",
+          "facebook.com",
+          "factcheck.org",
+          "presidency.ucsb.edu",
+          "usatoday.com"
+        ],
+        "queries": [
+          "Harris statement on Lincoln Supreme Court nomination fact check",
+          "Harris Lincoln Supreme Court nomination claim false",
+          "Lincoln Supreme Court nominations key details"
+        ],
+        "fact_check": 2
+      },
+      "round2": null,
+      "gold_hit_r1": 1,
+      "gold_hit_r1r2": 1,
+      "n_gold_domains": 3
+    },
+    {
+      "claim_id": "av-00111",
+      "claim": "Daughters of President Muhammadu Buhari and Vice President Yemi Osinbajo brought about the dissolution of Special Anti-R",
+      "gold_label": "Refuted",
+      "gold_domains": [
+        "bbc.com"
+      ],
+      "searches_spent": 5,
+      "ran_second_round": true,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "bbc.com",
+          "dubawa.org",
+          "en.wikipedia.org",
+          "facebook.com",
+          "freedomhouse.org"
+        ],
+        "queries": [
+          "Daughters of President Muhammadu Buhari and Vice President Yemi Osinbajo role in SARS dissolution",
+          "Claim that Buhari and Osinbajo's daughters caused SARS disbandment debunked",
+          "Special Anti-Robbery Squad (SARS) dissolution reasons Nigeria 2020"
+        ],
+        "fact_check": 0
+      },
+      "round2": {
+        "n_urls": 5,
+        "domains": [
+          "abcnews.com",
+          "aljazeera.com",
+          "hrw.org",
+          "state.gov"
+        ],
+        "new_domains": [
+          "abcnews.com",
+          "aljazeera.com",
+          "hrw.org",
+          "state.gov"
+        ],
+        "queries": [
+          "official statements linking Buhari's daughters to SARS dissolution",
+          "Yemi Osinbajo's daughters involvement in SARS disbandment official sources"
+        ],
+        "fact_check": 0
+      },
+      "gold_hit_r1": 1,
+      "gold_hit_r1r2": 1,
+      "n_gold_domains": 1
+    },
+    {
+      "claim_id": "av-00112",
+      "claim": "The Median White Household Wealth In The US Is 81 Times that of The Black Median Household Wealth",
+      "gold_label": "Refuted",
+      "gold_domains": [
+        "brookings.edu",
+        "dcfpi.org"
+      ],
+      "searches_spent": 5,
+      "ran_second_round": true,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "brookings.edu",
+          "census.gov",
+          "ncrc.org",
+          "pewresearch.org"
+        ],
+        "queries": [
+          "Median white household wealth vs black household wealth US",
+          "Claim that median white household wealth is 81 times black household wealth debunked",
+          "US median household wealth by race statistics 2023"
+        ],
+        "fact_check": 0
+      },
+      "round2": {
+        "n_urls": 0,
+        "domains": [],
+        "new_domains": [],
+        "queries": [
+          "\"median white household wealth compared to black household wealth ratio official data 2023\"",
+          "\"U.S. Census Bureau median household wealth by race 2023\""
+        ],
+        "fact_check": 0
+      },
+      "gold_hit_r1": 1,
+      "gold_hit_r1r2": 1,
+      "n_gold_domains": 2
+    },
+    {
+      "claim_id": "av-00113",
+      "claim": "Congress MP Rahul Gandhi has been listed as the seventh most educated leader by Forbes.",
+      "gold_label": "Supported",
+      "gold_domains": [
+        "facebook.com"
+      ],
+      "searches_spent": 3,
+      "ran_second_round": false,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "aclanthology.org",
+          "boomlive.in",
+          "en.wikipedia.org",
+          "facebook.com",
+          "factly.in"
+        ],
+        "queries": [
+          "Rahul Gandhi seventh most educated leader Forbes",
+          "Rahul Gandhi education ranking Forbes 2024",
+          "Rahul Gandhi most educated political leaders list Forbes"
+        ],
+        "fact_check": 1
+      },
+      "round2": null,
+      "gold_hit_r1": 1,
+      "gold_hit_r1r2": 1,
+      "n_gold_domains": 1
+    },
+    {
+      "claim_id": "av-00117",
+      "claim": "NASA always receives blessings from the Pope and that God\u2019s permission must be sought before a space mission.",
+      "gold_label": "Refuted",
+      "gold_domains": [
+        "cruxnow.com",
+        "facebook.com",
+        "history.com"
+      ],
+      "searches_spent": 5,
+      "ran_second_round": true,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "en.wikipedia.org",
+          "factcheck.afp.com",
+          "reddit.com",
+          "vaticanobservatory.org"
+        ],
+        "queries": [
+          "NASA blessings from the Pope before space missions",
+          "Does NASA require God's permission for space missions",
+          "Claim NASA always receives blessings from the Pope debunked"
+        ],
+        "fact_check": 1
+      },
+      "round2": {
+        "n_urls": 5,
+        "domains": [
+          "boomlive.in",
+          "catholicphilly.com",
+          "en.wikipedia.org",
+          "plus.nasa.gov",
+          "space.com"
+        ],
+        "new_domains": [
+          "boomlive.in",
+          "catholicphilly.com",
+          "plus.nasa.gov",
+          "space.com"
+        ],
+        "queries": [
+          "NASA official policy on papal blessings before space missions",
+          "Vatican statements on blessing NASA space missions"
+        ],
+        "fact_check": 1
+      },
+      "gold_hit_r1": 0,
+      "gold_hit_r1r2": 0,
+      "n_gold_domains": 3
+    },
+    {
+      "claim_id": "av-00118",
+      "claim": "Most Arab citizens support normalization with Israel.",
+      "gold_label": "Refuted",
+      "gold_domains": [
+        "dohainstitute.org",
+        "trtworld.com"
+      ],
+      "searches_spent": 3,
+      "ran_second_round": false,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "arabbarometer.org",
+          "atlanticcouncil.org",
+          "camera.org",
+          "cfr.org",
+          "dayan.org"
+        ],
+        "queries": [
+          "support for normalization with Israel among Arab citizens",
+          "Arab citizens support normalization with Israel false",
+          "Arab public opinion on normalization with Israel 2024"
+        ],
+        "fact_check": 0
+      },
+      "round2": null,
+      "gold_hit_r1": 0,
+      "gold_hit_r1r2": 0,
+      "n_gold_domains": 2
+    },
+    {
+      "claim_id": "av-00120",
+      "claim": "A law called The Flora and Fauna Act classified aboriginal people as animals until Australian voters overturned it in th",
+      "gold_label": "Refuted",
+      "gold_domains": [
+        "blogs.usyd.edu.au",
+        "ergo.slv.vic.gov.au",
+        "forestsandreserves.vic.gov.au",
+        "researchgate.net"
+      ],
+      "searches_spent": 3,
+      "ran_second_round": false,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "abc.net.au",
+          "apo.org.au",
+          "en.wikipedia.org",
+          "reddit.com"
+        ],
+        "queries": [
+          "The Flora and Fauna Act classification of aboriginal people as animals",
+          "The Flora and Fauna Act Australia 1960s aboriginal people classification",
+          "Flora and Fauna Act aboriginal people animals claim debunked"
+        ],
+        "fact_check": 0
+      },
+      "round2": null,
+      "gold_hit_r1": 0,
+      "gold_hit_r1r2": 0,
+      "n_gold_domains": 4
+    },
+    {
+      "claim_id": "av-00121",
+      "claim": "Robert E. Lee, commander of the Confederate States Army during the American Civil War, was not a slave owner.",
+      "gold_label": "Refuted",
+      "gold_domains": [
+        "acwm.org"
+      ],
+      "searches_spent": 5,
+      "ran_second_round": true,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "acwm.org",
+          "apnews.com",
+          "en.wikipedia.org",
+          "encyclopediavirginia.org",
+          "reddit.com"
+        ],
+        "queries": [
+          "Robert E. Lee slave owner American Civil War",
+          "Robert E. Lee Confederate Army commander slave ownership",
+          "Robert E. Lee slave owner claim debunked"
+        ],
+        "fact_check": 0
+      },
+      "round2": {
+        "n_urls": 5,
+        "domains": [
+          "briscoecenter.org",
+          "en.wikipedia.org",
+          "kevinmlevin.substack.com",
+          "masshist.org",
+          "nps.gov"
+        ],
+        "new_domains": [
+          "briscoecenter.org",
+          "kevinmlevin.substack.com",
+          "masshist.org",
+          "nps.gov"
+        ],
+        "queries": [
+          "Robert E. Lee slave ownership property records 1860",
+          "Robert E. Lee personal letters mentioning slaves"
+        ],
+        "fact_check": 0
+      },
+      "gold_hit_r1": 1,
+      "gold_hit_r1r2": 1,
+      "n_gold_domains": 1
+    },
+    {
+      "claim_id": "av-00122",
+      "claim": "A BLM or antifa activist shot and killed a patriot at a protest in Denver, Colorado on October 10, 2020.",
+      "gold_label": "Refuted",
+      "gold_domains": [
+        "denver7.com",
+        "twitter.com"
+      ],
+      "searches_spent": 5,
+      "ran_second_round": true,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "cbsnews.com",
+          "coloradonewsline.com",
+          "denverite.com",
+          "reuters.com"
+        ],
+        "queries": [
+          "BLM or antifa activist shot patriot protest Denver October 10 2020",
+          "Denver protest October 10 2020 shooting BLM antifa patriot",
+          "BLM antifa activist shooting Denver October 2020 fact check"
+        ],
+        "fact_check": 0
+      },
+      "round2": {
+        "n_urls": 5,
+        "domains": [
+          "abcnews.com",
+          "cbsnews.com",
+          "denverpost.com",
+          "pbs.org"
+        ],
+        "new_domains": [
+          "abcnews.com",
+          "denverpost.com",
+          "pbs.org"
+        ],
+        "queries": [
+          "Denver October 10 2020 protest shooting official police report",
+          "Denver protest shooting October 10 2020 victim affiliation patriot"
+        ],
+        "fact_check": 0
+      },
+      "gold_hit_r1": 0,
+      "gold_hit_r1r2": 0,
+      "n_gold_domains": 2
+    },
+    {
+      "claim_id": "av-00125",
+      "claim": "The gross domestic product  (GDP) figure in Nigeria for 2020 has decreased from the figure for 2019.",
+      "gold_label": "Supported",
+      "gold_domains": [
+        "qz.com",
+        "vanguardngr.com"
+      ],
+      "searches_spent": 3,
+      "ran_second_round": false,
+      "round1": {
+        "n_urls": 5,
+        "domains": [
+          "data.worldbank.org",
+          "nigerianstat.gov.ng",
+          "pmc.ncbi.nlm.nih.gov",
+          "worldbank.org"
+        ],
+        "queries": [
+          "Nigeria GDP 2020 vs 2019 data",
+          "Nigeria GDP 2020 decrease from 2019",
+          "Nigeria GDP 2020 figures official statistics"
+        ],
+        "fact_check": 0
+      },
+      "round2": null,
+      "gold_hit_r1": 0,
+      "gold_hit_r1r2": 0,
       "n_gold_domains": 2
     }
   ]
