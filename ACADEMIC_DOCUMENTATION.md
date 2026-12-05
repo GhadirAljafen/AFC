@@ -10,14 +10,15 @@
 > Sections describing the confidence-threshold rules have been corrected: those
 > rules were unreachable and have been removed.
 >
-> **Revision 2026-10-10.** §6.5 reports the live open-web evaluation at **89 claims**
-> (76 scorable), superseding the 65-, 41- and 15-claim versions. Live full-text evidence
-> beats the majority-class baseline and **reaches gold-evidence quality**; the closed
-> corpus is now established as understating live performance over four samples.
+> **Revision 2026-10-19 — live evaluation complete.** §6.5 reports the live open-web
+> evaluation at its collection target: **100 claims, 87 scorable**, superseding the 89-,
+> 65-, 41- and 15-claim versions. Live full-text evidence beats the majority-class
+> baseline (0.828 vs 0.747) and **reaches gold-evidence quality**; the closed corpus is
+> established as understating live performance over five samples (p<0.001).
 >
-> This section's conclusions reversed twice as the sample grew (n=13 → 35 → 55 → 76)
-> without the system changing. §6.5 records the reversals and their cause: small samples
-> combined with an uncached temperature-0.2 verdict call. Measurement now uses 3-run
+> This section's conclusions reversed twice as the sample grew (n=13 → 35 → 55 → 76 →
+> 87) without the system changing. §6.5 records the reversals and their cause: small
+> samples combined with an uncached temperature-0.2 verdict call. Measurement uses 3-run
 > majority-vote labels throughout, and §6.6 quantifies the residual variance per
 > condition. Earlier figures are left in place rather than deleted.
 >
@@ -567,8 +568,8 @@ easier than live open-web search and are not comparable to it.**
   fetched article passages raised verdict accuracy **0.559 → 0.640** (McNemar p=0.043)
   and cut abstention 45.6% → 34.6%. Widening the candidate pool instead produced the
   *best retrieval recall of any condition* while making verdicts **worse**. This
-  **replicates on live web evidence and more strongly there** (§6.5: +0.132 accuracy,
-  p=0.041 at n=76), making it the largest measured improvement in the system.
+  **replicates on live web evidence and roughly doubles there** (§6.5: +0.150 accuracy,
+  p=0.0072 at n=87), making it the largest measured improvement in the system.
 * **Enrichment saturates at ~3 documents**; `FULL_TEXT_TOP_K=3` is validated
   rather than assumed.
 * **Reachability.** 70.7% of real evidence URLs are fetchable, yielding ~17×
@@ -633,47 +634,52 @@ bucket. Nothing downstream reads it.
 All figures above use one of two proxies: an AVeriTeC-derived closed corpus, or gold
 answers supplied directly. Neither is what the deployed system retrieves. A live
 evaluation was run against Google CSE, accumulated in daily batches within a
-100-queries/day free tier: **41 claims, 148 searches, 35 scorable**
+100-queries/day free tier over five batches between 2026-09-26 and 2026-10-18:
+**100 claims, 375 searches, 87 scorable**
 (`results/evidence_retrieval/RESULTS.md` §11; `results/verdict/FINDINGS.md` §L).
-Queries and results are exported to `query_trail.json` because the run cannot be
-reproduced without re-spending quota on a web whose contents change.
+Queries and results are exported to `query_trail.json` — 389 queries, 1,905 results —
+because the run cannot be reproduced without re-spending quota on a web whose contents
+change.
 
 **Retrieval (Stage 2).** The iterative loop, which the closed corpus found
-indistinguishable from a larger single pass, is vindicated live: **94% of second rounds
-reach a domain the first round did not** (mean 3.09 new domains), replicated across
-**four independent batches**, and round 2 retrieves fact-checking pages far less often
-than round 1 (3 against 45), reaching government, primary and wire sources instead. The
+indistinguishable from a larger single pass, is vindicated live: **93% of second rounds
+reach a domain the first round did not** (mean 3.02 new domains), replicated across
+**five independent batches**, and round 2 retrieves fact-checking pages far less often
+than round 1 (4 against 49), reaching government, primary and wire sources instead. The
 binding constraint is not the loop but the sufficiency gate that triggers it: only
-**39% of claims** get a second round at all (31–46% by batch).
+**41% of claims** get a second round at all, with an unexplained 33→55% upward trend
+across batches.
 
-**Verdict (Stage 3).** Scored on 76 claims using the majority-vote label over three
-scoring runs per condition:
+**Verdict (Stage 3).** Scored on **87 claims of the 100 collected** using the
+majority-vote label over three scoring runs per condition:
 
 | condition | accuracy | macro-F1 | abstention |
 |---|---|---|---|
-| closed corpus | 0.592 | 0.552 | — |
-| live snippets | 0.684 | 0.552 | 23.7% |
-| majority-class baseline | **0.750** | — | — |
-| oracle gold evidence | 0.763 | **0.649** | — |
-| **live web + full text** | **0.816** | 0.607 | **10.5%** |
+| closed corpus | 0.621 | 0.537 | — |
+| live snippets | 0.678 | 0.550 | 24.1% |
+| oracle gold evidence | 0.747 | **0.641** | — |
+| majority-class baseline | **0.747** | — | — |
+| **live web + full text** | **0.828** | 0.620 | **9.2%** |
 
-**Live evidence with full text beats the majority-class baseline** by +0.066, and the
-margin survives the leakage control: on the 43 claims where no fact-checking page was
-retrieved it scores **0.837 against their 0.744 baseline**. Full-text enrichment is
-worth **+0.132 accuracy and +0.055 macro-F1** over snippets (paired McNemar p=0.041),
-cutting abstention from 23.7% to 10.5%.
+**Live evidence with full text beats the majority-class baseline** by +0.081, and the
+margin is *larger* once leakage is controlled: on the 51 claims where no fact-checking
+page was retrieved it scores **0.863 against their 0.765 baseline**. Full-text
+enrichment is worth **+0.150 accuracy and +0.070 macro-F1** over snippets (paired
+McNemar 17:4, p=0.0072), cutting abstention from 24.1% to 9.2%.
 
-**The closed corpus understates live verdict quality**, now established over four
-independent samples with a stable 3–6:1 discordant ratio (22:5, p=0.0015 at n=76).
-Every closed-corpus figure in this document is therefore a lower bound.
+**The closed corpus understates live verdict quality**, established over five
+independent samples with a stable 3–6:1 discordant ratio (23:5, **p=0.00091**). Every
+closed-corpus figure in this document is therefore a lower bound.
 
-**Live full-text retrieval reaches gold-evidence quality.** The oracle condition scores
-0.763 against live full text's 0.816, and the paired test cannot separate them (14:10,
-p=0.54). The system does not need the benchmark's annotated answers to reach
-benchmark-level verdict quality — a stronger result than the retrieval-side pessimism in
-§6.4 anticipated.
+**Live full-text retrieval reaches gold-evidence quality, and gold evidence is not a
+useful ceiling.** The oracle **ties the majority baseline exactly** (0.747 vs 0.747), so
+the benchmark's annotated answers buy nothing over always predicting `REFUTES` on
+accuracy, although they lead on macro-F1 (0.641). Live full text scores 0.828, above the
+oracle but not separably (17:10, p=0.248). The system does not need the benchmark's
+annotations to reach benchmark-level verdict quality — a stronger result than the
+retrieval-side pessimism in §6.4 anticipated.
 
-**What the gain cannot yet be attributed to.** Live full text is **9.7× longer** than a
+**What the gain cannot yet be attributed to.** Live full text is **9.8× longer** than a
 snippet *and* differently sourced, so "more text" and "better text" are confounded.
 Truncating full text to the oracle's ~246 characters would separate them; this is
 untested and is the sharpest open question in the evaluation.
@@ -688,8 +694,9 @@ untested and is the sharpest open question in the evaluation.
    run carrying an unquantified ±0.02–0.04 band.
 2. **This section's conclusions reversed twice before settling, and the reversals were
    caused by sample size, not by the system changing.** Live-vs-closed-corpus discordant
-   pairs ran 6:0, 7:2, 13:4, 22:5 across n=13/35/55/76 — a stable 3–6:1 ratio — while the
-   p-value crossed 0.05 twice (0.031, 0.180, 0.049, 0.0015). The n=35 reading declared
+   pairs ran 6:0, 7:2, 13:4, 22:5, 23:5 across n=13/35/55/76/87 — a stable 3–6:1 ratio —
+   while the p-value crossed 0.05 twice before settling (0.031, 0.180, 0.049, 0.0015,
+   0.00091). The n=35 reading declared
    enrichment not to replicate (p=1.000) and Stage 3 to beat no baseline; both were
    3:2-discordant-pair artifacts and are withdrawn. **The practice that eventually got
    this right was reporting the direction and declining to claim significance until the
@@ -697,21 +704,29 @@ untested and is the sharpest open question in the evaluation.
 
 **The resulting research question** is no longer whether live retrieval suffices — it
 reaches gold-evidence quality — but **what makes it suffice**. Full text beats snippets
-by +0.132 while being 9.7× longer and differently sourced, so volume and quality are
+by +0.150 while being 9.8× longer and differently sourced, so volume and quality are
 confounded; truncating to the oracle's length would separate them. The secondary
 question is the sufficiency gate in §6.5: the retrieval loop demonstrably improves
-sources but fires on only 39% of claims, and nothing has measured the decision that
-gates it.
+sources but fires on only 41% of claims, with an unexplained upward trend across
+batches, and nothing has measured the decision that gates it.
 
 ### 6.6 Threats to validity
 
-* Closed-corpus retrieval results are a lower bound and not comparable to live
-  search. Live comparison (§6.5) leans the same way in all three samples collected
-  (6:0, 7:2, 13:4 discordant), but the p-value has oscillated across 0.05 (0.031,
-  0.180, 0.049), so the magnitude is unresolved.
-* The live sample (n=89) is **somewhat easier than the benchmark average**: the closed
-  corpus scores 0.592 on it against 0.544 on n=136, though the bullet below puts ±0.05
+* Closed-corpus retrieval results are a **lower bound** and not comparable to live
+  search. The live comparison (§6.5) leaned the same way in all five samples collected
+  (6:0, 7:2, 13:4, 22:5, 23:5 discordant) and the p-value settled below 0.001 (0.031,
+  0.180, 0.049, 0.0015, 0.00091). The *direction* is established; the n=13 estimate of
+  its magnitude (0.462 vs 0.923) was about twice the final figure (0.621 vs 0.828).
+* The live sample (n=100) is **somewhat easier than the benchmark average**: the closed
+  corpus scores 0.621 on it against 0.544 on n=136, though the bullet below puts ±0.05
   on both. Cross-sample comparisons with the n=136 figures are indicative only.
+* **The search engine's configured scope is not recorded in this repository.**
+  `GoogleCSEClient` sends only `key`, `cx`, `q` and `num` — no `siteSearch`,
+  `dateRestrict`, `lr`, `gl` or `cr` — so scope lives entirely in the Programmable
+  Search Engine console, outside version control. Whole-web scope is strongly indicated
+  by the retrieved domain distribution (455 distinct domains across 389 queries, 260
+  appearing exactly once) but was never directly verified. If that engine were
+  site-restricted, every live finding would be silently scoped to those sites.
 * The **majority-class baseline drifts between samples** (0.692 → 0.800 → 0.782 → 0.750
   across the four batches) as the label mix changes. An accuracy from one sample must
   not be compared against a baseline from another; that error produced the n=13

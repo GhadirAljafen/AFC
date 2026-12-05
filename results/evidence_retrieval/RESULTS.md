@@ -530,15 +530,15 @@ candidate pool made verdicts *worse* (§8.1). Depth is the lever; breadth is not
 
 > **~~Scope limit added 2026-10-04 — this result is closed-corpus-specific.~~
 > Withdrawn 2026-10-08.** That note said enrichment "does not replicate on live
-> evidence," citing p=1.000 at n=35. At n=55 the same paired test gives **10 claims
-> right only with full text to 1 the other way, p=0.012**, stable across six scoring
-> runs (`../verdict/FINDINGS.md` §L.4).
+> evidence," citing p=1.000 at n=35. At the final sample the same paired test gives
+> **17 claims right only with full text to 4 the other way, p=0.0072**
+> (`../verdict/FINDINGS.md` §L.4).
 >
-> **§10 generalises, and generalises more strongly live**: +0.132 accuracy on live
-> evidence against +0.081 here, with abstention cut 23.7% → 10.5%. The n=35 null was
-> an underpowered sample (3:2 discordant) compounded by run-to-run variance in the
-> verdict call, which is not cached and runs at temperature 0.2 — see §L.5. **I
-> reported p=1.000 as evidence of no effect; it was evidence of no power.**
+> **§10 generalises, and generalises roughly twice as strongly live**: +0.150 accuracy
+> on live evidence against +0.081 here, with abstention cut 24.1% → 9.2%. The n=35
+> null was an underpowered sample (3:2 discordant) compounded by run-to-run variance
+> in the verdict call, which is not cached and runs at temperature 0.2 — see §L.5.
+> **I reported p=1.000 as evidence of no effect; it was evidence of no power.**
 >
 > Enrichment is now the largest improvement measured anywhere in this project.
 
