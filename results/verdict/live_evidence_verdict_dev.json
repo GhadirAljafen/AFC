@@ -1,34 +1,34 @@
 {
   "split": "dev",
-  "claims_scored": 76,
+  "claims_scored": 87,
   "condition": "LIVE web evidence, replayed from cache using the exact queries recorded in live_loop_dev.json (0 search quota)",
-  "caveat": "n=76. adequately powered for moderate paired effects.",
+  "caveat": "n=87. adequately powered for moderate paired effects.",
   "reference_baselines": {
     "closed_corpus_retrieved": 0.544,
     "oracle_gold": 0.728
   },
-  "majority_baseline": 0.75,
+  "majority_baseline": 0.7471264367816092,
   "run_to_run_variance": {
     "runs": 3,
     "per_run_accuracy": {
       "snippet": [
-        0.6842,
-        0.6842,
-        0.6842
+        0.6782,
+        0.6782,
+        0.6782
       ],
       "fulltext": [
-        0.8158,
-        0.8158,
-        0.8158
+        0.8161,
+        0.8276,
+        0.8276
       ]
     },
     "spread": {
       "snippet": 0.0,
-      "fulltext": 0.0
+      "fulltext": 0.0115
     },
     "majority_vote_accuracy": {
-      "snippet": 0.6842,
-      "fulltext": 0.8158
+      "snippet": 0.6782,
+      "fulltext": 0.8276
     },
     "unstable_claims": {
       "snippet": 0,
@@ -38,24 +38,24 @@
   "summaries": [
     {
       "condition": "snippet",
-      "n": 76,
-      "accuracy": 0.6842105263157895,
-      "macro_f1": 0.5524612421458116,
-      "abstention": 0.23684210526315788,
-      "mean_chars": 156.83947368421053,
+      "n": 87,
+      "accuracy": 0.6781609195402298,
+      "macro_f1": 0.5496242263483643,
+      "abstention": 0.2413793103448276,
+      "mean_chars": 157.15862068965518,
       "pred_distribution": {
-        "REFUTES": 45,
-        "SUPPORTS": 13,
-        "NOT_ENOUGH_INFO": 18
+        "REFUTES": 51,
+        "SUPPORTS": 15,
+        "NOT_ENOUGH_INFO": 21
       },
       "per_class_recall": {
         "SUPPORTS": {
-          "n": 14,
-          "recall": 0.571
+          "n": 17,
+          "recall": 0.588
         },
         "REFUTES": {
-          "n": 57,
-          "recall": 0.719
+          "n": 65,
+          "recall": 0.708
         },
         "NOT_ENOUGH_INFO": {
           "n": 5,
@@ -65,23 +65,23 @@
     },
     {
       "condition": "fulltext",
-      "n": 76,
-      "accuracy": 0.8157894736842105,
-      "macro_f1": 0.6071859175307451,
-      "abstention": 0.10526315789473684,
-      "mean_chars": 1522.507894736842,
+      "n": 87,
+      "accuracy": 0.8275862068965517,
+      "macro_f1": 0.6195360195360196,
+      "abstention": 0.09195402298850575,
+      "mean_chars": 1535.064367816092,
       "pred_distribution": {
-        "REFUTES": 53,
-        "NOT_ENOUGH_INFO": 8,
-        "SUPPORTS": 15
+        "REFUTES": 61,
+        "SUPPORTS": 18,
+        "NOT_ENOUGH_INFO": 8
       },
       "per_class_recall": {
         "SUPPORTS": {
-          "n": 14,
-          "recall": 0.786
+          "n": 17,
+          "recall": 0.824
         },
         "REFUTES": {
-          "n": 57,
+          "n": 65,
           "recall": 0.877
         },
         "NOT_ENOUGH_INFO": {
@@ -93,14 +93,14 @@
   ],
   "fact_check_split": {
     "fact-check retrieved": {
-      "n": 33,
-      "snippet_accuracy": 0.7272727272727273,
-      "fulltext_accuracy": 0.7878787878787878
+      "n": 36,
+      "snippet_accuracy": 0.7222222222222222,
+      "fulltext_accuracy": 0.7777777777777778
     },
     "no fact-check": {
-      "n": 43,
-      "snippet_accuracy": 0.6511627906976745,
-      "fulltext_accuracy": 0.8372093023255814
+      "n": 51,
+      "snippet_accuracy": 0.6470588235294118,
+      "fulltext_accuracy": 0.8627450980392157
     }
   },
   "per_claim": [
@@ -189,7 +189,7 @@
         "chars": 152.4
       },
       "fulltext": {
-        "pred": "NOT_ENOUGH_INFO",
+        "pred": "SUPPORTS",
         "chars": 2293.4,
         "enriched": 3
       }
@@ -384,7 +384,7 @@
         "chars": 160
       },
       "fulltext": {
-        "pred": "NOT_ENOUGH_INFO",
+        "pred": "REFUTES",
         "chars": 615.8,
         "enriched": 2
       }
@@ -725,7 +725,7 @@
       "n_evidence": 5,
       "retrieved_fact_check": false,
       "snippet": {
-        "pred": "REFUTES",
+        "pred": "NOT_ENOUGH_INFO",
         "chars": 160.6
       },
       "fulltext": {
@@ -955,8 +955,8 @@
       },
       "fulltext": {
         "pred": "SUPPORTS",
-        "chars": 1694.6,
-        "enriched": 2
+        "chars": 2459.2,
+        "enriched": 3
       }
     },
     {
@@ -965,7 +965,7 @@
       "n_evidence": 5,
       "retrieved_fact_check": false,
       "snippet": {
-        "pred": "NOT_ENOUGH_INFO",
+        "pred": "REFUTES",
         "chars": 157.4
       },
       "fulltext": {
@@ -1242,6 +1242,171 @@
         "pred": "NOT_ENOUGH_INFO",
         "chars": 191.6,
         "enriched": 2
+      }
+    },
+    {
+      "claim_id": "av-00109",
+      "gold": "REFUTES",
+      "n_evidence": 5,
+      "retrieved_fact_check": false,
+      "snippet": {
+        "pred": "NOT_ENOUGH_INFO",
+        "chars": 163.8
+      },
+      "fulltext": {
+        "pred": "NOT_ENOUGH_INFO",
+        "chars": 1561.2,
+        "enriched": 2
+      }
+    },
+    {
+      "claim_id": "av-00110",
+      "gold": "SUPPORTS",
+      "n_evidence": 5,
+      "retrieved_fact_check": true,
+      "snippet": {
+        "pred": "SUPPORTS",
+        "chars": 158.2
+      },
+      "fulltext": {
+        "pred": "SUPPORTS",
+        "chars": 960,
+        "enriched": 2
+      }
+    },
+    {
+      "claim_id": "av-00111",
+      "gold": "REFUTES",
+      "n_evidence": 5,
+      "retrieved_fact_check": false,
+      "snippet": {
+        "pred": "NOT_ENOUGH_INFO",
+        "chars": 160.2
+      },
+      "fulltext": {
+        "pred": "NOT_ENOUGH_INFO",
+        "chars": 1676.6,
+        "enriched": 2
+      }
+    },
+    {
+      "claim_id": "av-00112",
+      "gold": "REFUTES",
+      "n_evidence": 5,
+      "retrieved_fact_check": false,
+      "snippet": {
+        "pred": "REFUTES",
+        "chars": 163.4
+      },
+      "fulltext": {
+        "pred": "REFUTES",
+        "chars": 2437.4,
+        "enriched": 3
+      }
+    },
+    {
+      "claim_id": "av-00113",
+      "gold": "SUPPORTS",
+      "n_evidence": 5,
+      "retrieved_fact_check": true,
+      "snippet": {
+        "pred": "REFUTES",
+        "chars": 151.8
+      },
+      "fulltext": {
+        "pred": "REFUTES",
+        "chars": 640.2,
+        "enriched": 2
+      }
+    },
+    {
+      "claim_id": "av-00117",
+      "gold": "REFUTES",
+      "n_evidence": 5,
+      "retrieved_fact_check": true,
+      "snippet": {
+        "pred": "REFUTES",
+        "chars": 158
+      },
+      "fulltext": {
+        "pred": "REFUTES",
+        "chars": 2062.2,
+        "enriched": 3
+      }
+    },
+    {
+      "claim_id": "av-00118",
+      "gold": "REFUTES",
+      "n_evidence": 5,
+      "retrieved_fact_check": false,
+      "snippet": {
+        "pred": "REFUTES",
+        "chars": 160.8
+      },
+      "fulltext": {
+        "pred": "REFUTES",
+        "chars": 2459.4,
+        "enriched": 3
+      }
+    },
+    {
+      "claim_id": "av-00120",
+      "gold": "REFUTES",
+      "n_evidence": 5,
+      "retrieved_fact_check": false,
+      "snippet": {
+        "pred": "REFUTES",
+        "chars": 154.6
+      },
+      "fulltext": {
+        "pred": "REFUTES",
+        "chars": 913.2,
+        "enriched": 1
+      }
+    },
+    {
+      "claim_id": "av-00121",
+      "gold": "REFUTES",
+      "n_evidence": 5,
+      "retrieved_fact_check": false,
+      "snippet": {
+        "pred": "REFUTES",
+        "chars": 160.4
+      },
+      "fulltext": {
+        "pred": "REFUTES",
+        "chars": 2399.8,
+        "enriched": 3
+      }
+    },
+    {
+      "claim_id": "av-00122",
+      "gold": "REFUTES",
+      "n_evidence": 5,
+      "retrieved_fact_check": false,
+      "snippet": {
+        "pred": "NOT_ENOUGH_INFO",
+        "chars": 164.4
+      },
+      "fulltext": {
+        "pred": "REFUTES",
+        "chars": 1808,
+        "enriched": 3
+      }
+    },
+    {
+      "claim_id": "av-00125",
+      "gold": "SUPPORTS",
+      "n_evidence": 5,
+      "retrieved_fact_check": false,
+      "snippet": {
+        "pred": "SUPPORTS",
+        "chars": 157.4
+      },
+      "fulltext": {
+        "pred": "SUPPORTS",
+        "chars": 157.4,
+        "enriched": 0
       }
     }
   ]

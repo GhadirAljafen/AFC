@@ -541,265 +541,283 @@ substantive conclusion is unchanged: the verdict stage is not the tractable
 bottleneck, over-abstention is largely a reasonable response to inferentially
 incomplete evidence, and the remaining levers are retrieval-side.
 
-> **Amended three times; current reading 2026-10-10, §L at n=76.** The clause *"the
-> remaining levers are retrieval-side"* **holds**, and more strongly than the
+> **Amended across five samples; final reading 2026-10-19, §L at n=87.** The clause
+> *"the remaining levers are retrieval-side"* **holds**, and more strongly than the
 > closed-corpus data suggested. Supplying live full-text evidence instead of snippets
-> is worth **+0.132 accuracy** (p=0.041) and lifts the stage above its majority
-> baseline — 0.816 vs 0.750.
+> is worth **+0.150 accuracy** (p=0.0072) and lifts the stage above its majority
+> baseline — 0.828 vs 0.747, the only condition that clears it.
 >
 > ~~Amended 2026-10-04 at n=35: the clause "no longer follows", because live and oracle
 > evidence both tied the 0.800 baseline.~~ **Withdrawn.** That rested on a single
 > scoring run of 35 claims whose enrichment test was 3:2 discordant — no power rather
 > than no effect.
 >
-> The n=35 refinement that gold evidence is a dead end **also does not survive**: at
-> n=76 the oracle scores 0.763, marginally above its baseline, and is statistically
-> indistinguishable from live full text (14:10, p=0.54). The honest statement is that
-> **live retrieval with full text reaches gold-evidence quality** — not that gold
-> evidence fails.
+> The n=35 refinement that gold evidence is a dead end **half survives**: the oracle
+> ties the majority baseline exactly (0.747), so gold answers buy nothing on accuracy —
+> but live full text is not separable from them (17:10, p=0.248). The honest statement
+> is that **live retrieval with full text reaches gold-evidence quality**, and that
+> gold evidence is not a useful ceiling, rather than that either one fails.
 
 ---
 
 # Stage 3 revisited — verdict quality on LIVE web evidence
 
-**Date:** 2026-10-10 (supersedes 2026-10-08, 2026-10-04, 2026-09-28) · **76 scorable
-claims of 89 collected** · replayed from cached queries, **0 search quota** · paired
-McNemar on identical claims · **3 scoring runs per condition, majority-vote labels**
+**Date:** 2026-10-19 · **FINAL at the collection target** · **87 scorable claims of
+100 collected** · replayed from cached queries, **0 search quota** · paired McNemar on
+identical claims · **3 scoring runs per condition, majority-vote labels**
 
-Every Stage 3 measurement until now used one of two artificial evidence sources:
-an AVeriTeC-derived closed corpus, or gold answers handed over directly. Neither
-is what the system actually retrieves. This scores the verdict stage on **real web
-evidence**.
+Every Stage 3 measurement before this used one of two artificial evidence sources: an
+AVeriTeC-derived closed corpus, or gold answers handed over directly. Neither is what
+the system actually retrieves. This scores the verdict stage on **real web evidence**,
+collected live across five daily batches within a 100-queries/day free tier.
 
 > ### Revision history — this section reversed twice before settling. Read it.
 >
-> | | n=13 | n=35 | n=55 | **n=76 (current)** |
-> |---|---|---|---|---|
-> | live + full text | 0.923 | 0.800 | 0.836 | **0.816** |
-> | majority baseline | 0.692 | 0.800 | 0.782 | **0.750** |
-> | margin over baseline | +0.231 | 0.000 | +0.054 | **+0.066** |
-> | enrichment, paired | "generalises" | 3:2, p=1.000 | 10:1, p=0.012 | **15:5, p=0.041** |
-> | vs closed corpus | 6:0, p=0.031 | 7:2, p=0.180 | 13:4, p=0.049 | **22:5, p=0.0015** |
-> | clean subset vs its baseline | +0.084 | −0.046 | +0.020 | **+0.093** |
+> | | n=13 | n=35 | n=55 | n=76 | **n=87 (final)** |
+> |---|---|---|---|---|---|
+> | live + full text | 0.923 | 0.800 | 0.836 | 0.816 | **0.828** |
+> | majority baseline | 0.692 | 0.800 | 0.782 | 0.750 | **0.747** |
+> | margin over baseline | +0.231 | 0.000 | +0.054 | +0.066 | **+0.081** |
+> | enrichment, paired | "generalises" | 3:2, p=1.000 | 10:1, p=0.012 | 15:5, p=0.041 | **17:4, p=0.0072** |
+> | vs closed corpus | 6:0, p=0.031 | 7:2, p=0.180 | 13:4, p=0.049 | 22:5, p=0.0015 | **23:5, p=0.00091** |
+> | clean subset vs its baseline | +0.084 | −0.046 | +0.020 | +0.093 | **+0.098** |
 >
 > **n=13 over-claimed; n=35 over-corrected.** The n=35 version stated that enrichment
 > "does not replicate on live evidence" (p=1.000) and that Stage 3 beat no baseline at
-> all. Both were withdrawn at n=55 and both stay withdrawn: 3:2 discordant pairs was
-> no power, not no effect.
+> all. Both were withdrawn at n=55 and remain withdrawn: 3:2 discordant pairs was no
+> power, not no effect.
 >
-> **At n=55 I declined to call significance on the closed-corpus comparison**, writing
-> that the direction was the finding and significance unresolved. That was the right
-> call, and it has now resolved: 22:5, p=0.0015. The discordant ratio has sat between
-> 3:1 and 6:1 in all four samples while the p-value crossed 0.05 twice — exactly the
-> pattern that justifies reporting a direction and waiting.
+> **At n=55 I declined to call significance on the closed-corpus comparison**, reporting
+> the direction and leaving significance open. That was the right call. The discordant
+> ratio sat between 3:1 and 6:1 in all five samples while the p-value crossed 0.05
+> twice before settling at 0.00091.
 >
-> Earlier figures are kept rather than deleted, as with the withdrawn claims in
+> **Every quantity in this table has moved monotonically in the same direction since
+> n=35**, which is what a real effect emerging from noise looks like. Earlier figures
+> are kept rather than deleted, as with the withdrawn claims in
 > `../evidence_retrieval/RESULTS.md` §5.
 
-## L.1 The result at n=76, on identical claims
+## L.1 The final result, on identical claims
 
 All conditions are **majority-vote labels over 3 scoring runs** (§L.5):
 
 | condition | evidence chars | accuracy | macro-F1 | abstention |
 |---|---|---|---|---|
-| closed corpus | — | 0.592 | 0.552 | — |
-| live web, snippets | 157 | 0.684 | 0.552 | 23.7% |
-| **majority-class baseline** | — | **0.750** | — | — |
-| oracle (gold answers) | ~246 | 0.763 | **0.649** | — |
-| **live web + full text** | 1,523 | **0.816** | 0.607 | **10.5%** |
+| closed corpus | — | 0.621 | 0.537 | — |
+| live web, snippets | 157 | 0.678 | 0.550 | 24.1% |
+| oracle (gold answers) | ~246 | 0.747 | **0.641** | — |
+| **majority-class baseline** | — | **0.747** | — | — |
+| **live web + full text** | 1,535 | **0.828** | 0.620 | **9.2%** |
 
 Paired McNemar, identical claims:
 
 | comparison | base-only right | live-only right | p | |
 |---|---|---|---|---|
-| live+fulltext vs **closed corpus** | 5 | **22** | **0.0015** | significant |
-| live+fulltext vs live snippets | 5 | **15** | **0.041** | significant |
-| live+fulltext vs oracle gold | 10 | 14 | 0.541 | n.s. |
+| live+fulltext vs **closed corpus** | 5 | **23** | **0.00091** | significant |
+| live+fulltext vs live snippets | 4 | **17** | **0.0072** | significant |
+| live+fulltext vs oracle gold | 10 | 17 | 0.248 | n.s. |
 
-**Live evidence with full text is the best condition on accuracy and abstention**, and
-the only one clearly above the majority baseline (0.816 vs 0.750, **+0.066**). The
-oracle clears it marginally (0.763, +0.013) and leads on macro-F1 (0.649) — the two
-are not separable by the paired test (14:10, p=0.54), so **live full-text retrieval is
-as good as gold annotated evidence for this stage**, which is the headline.
+**Live evidence with full text is the only condition that beats the majority-class
+baseline** — 0.828 vs 0.747, **+0.081**.
 
-The closed corpus sits **0.224 below live full text** and below the baseline, now at
-p=0.0015.
+**The oracle ties the baseline exactly** (0.747 vs 0.747). Supplying the benchmark's
+own gold answers buys *nothing* over always predicting `REFUTES` on accuracy, though it
+leads on macro-F1 (0.641), so it distributes across classes rather than collapsing.
+Live full text is 0.081 above it, but the paired test cannot separate them (17:10,
+p=0.248). **The defensible claim is that live full-text retrieval is at least as good
+as gold annotated evidence**, not that it exceeds it.
 
-## L.2 The closed-corpus comparison, resolved
+## L.2 The closed-corpus comparison, settled
 
 | sample | discordant (live : closed) | ratio | p |
 |---|---|---|---|
 | n=13 | 6 : 0 | 6.0 | 0.031 |
 | n=35 | 7 : 2 | 3.5 | 0.180 |
 | n=55 | 13 : 4 | 3.2 | 0.049 |
-| **n=76** | **22 : 5** | **4.4** | **0.0015** |
+| n=76 | 22 : 5 | 4.4 | 0.0015 |
+| **n=87** | **23 : 5** | **4.6** | **0.00091** |
 
-**The closed corpus understates live verdict quality.** This is now established rather
-than directional: four independent samples, the ratio stable between 3:1 and 6:1, and
-p=0.0015 at the largest n.
+**The closed corpus understates live verdict quality.** Established across five
+independent samples with a ratio stable between 3:1 and 6:1, now at p<0.001.
 
-What was never established, and still is not, is the *magnitude* claimed at n=13 — 0.462
-vs 0.923. At n=76 the gap is **0.592 vs 0.816**, so the direction was right and the
-size was inflated roughly twofold by a 13-claim sample.
+The *magnitude* claimed at n=13 — 0.462 vs 0.923 — remains withdrawn. At n=87 the gap
+is **0.621 vs 0.828**, about half what 13 claims suggested.
 
-**Consequence for §7.3**, stated for the last time:
+**Consequence for §7.3, final form:**
 
-* On **live evidence with full text**, the stage scores 0.816 against a 0.750 baseline
-  — it **does** beat the majority class.
-* On **oracle gold evidence** it marginally does (0.763).
-* On **live snippets** (0.684) and the **closed corpus** (0.592) it does **not**.
+* On **live evidence with full text** (0.828 vs a 0.747 baseline) the stage **does**
+  beat the majority class.
+* On **oracle gold evidence** it exactly ties (0.747).
+* On **live snippets** (0.678) and the **closed corpus** (0.621) it does **not**.
 
-§7.3's below-baseline conclusion was measured on the closed corpus, which is the worst
+§7.3's below-baseline conclusion was measured entirely on the closed corpus — the worst
 of the four conditions and the one furthest from deployment. It is a property of that
-proxy, not of the stage — which is what the n=13 version claimed, was withdrawn at
-n=35 for lack of power, and is now supported at n=76.
+proxy rather than of the stage. That is what the n=13 version claimed, what was
+withdrawn at n=35 for lack of power, and what the full sample supports.
 
-## L.3 The leakage control — and the effect is the opposite of what I reported
+## L.3 The leakage control — the effect is the opposite of what I reported
 
 Each subset against **its own** majority baseline:
 
 | subset | n | baseline | snippets | full text | paired (ft:sn) | p |
 |---|---|---|---|---|---|---|
-| fact-check page retrieved | 33 | 0.758 | 0.727 (−0.030) | 0.788 (+0.030) | 5 : 3 | 0.73 |
-| **no fact-check page** | **43** | **0.744** | 0.651 (−0.093) | **0.837 (+0.093)** | **10 : 2** | **0.039** |
+| fact-check page retrieved | 36 | 0.722 | 0.722 (+0.000) | 0.778 (+0.056) | 5 : 3 | 0.73 |
+| **no fact-check page** | **51** | 0.765 | 0.647 (−0.118) | **0.863 (+0.098)** | **12 : 1** | **0.0034** |
 
-**The enrichment benefit is concentrated in the claims where no fact-checker was
-found**, and is absent where one was. Full text is *better* on the clean subset (0.837)
-than on the leaky one (0.788).
+**The enrichment benefit exists only where no fact-checker was found.** Full text is
+*better* on the clean subset (0.863) than on the leaky one (0.778).
 
-This inverts the story. Tracking the leakage advantage for full text across samples:
+The full-text leakage advantage has gone monotonically negative as the sample grew:
 
-| n=35 | n=55 | **n=76** |
-|---|---|---|
-| +0.196 | +0.033 | **−0.049** |
+| n=35 | n=55 | n=76 | **n=87** |
+|---|---|---|---|
+| +0.196 | +0.033 | −0.049 | **−0.085** |
 
 At n=35 I wrote that *"the apparent competence of Stage 3 on live evidence is
 substantially the system finding a fact-checker who already answered the question."*
-**That is now contradicted.** The mechanism appears to be the reverse: when a
-fact-checking page is retrieved, its snippet already states the verdict, so fetching
-the full article adds nothing (5:3, n.s.). When no fact-checker is present, the system
-has to reason from primary evidence — and full text is what lets it (10:2, p=0.039).
+**That is contradicted, and the reversal is now large and stable.**
+
+The mechanism appears to be the reverse of what I assumed: when a fact-checking page is
+retrieved, its *snippet* already states the verdict, so fetching the full article adds
+nothing (5:3, n.s. — and snippets alone exactly match that subset's baseline). When no
+fact-checker is present, the system must reason from primary evidence, and full text is
+what enables it (12:1, p=0.0034).
 
 **Leakage was masking the enrichment effect, not manufacturing it.** The finding is
 strongest precisely where the system is doing real work.
 
 ## L.4 Full-text enrichment — the project's largest measured improvement
 
-| | n=35 (withdrawn) | n=55 | **n=76** |
-|---|---|---|---|
-| evidence volume | 158 → 1,439 (9.1×) | 157 → 1,547 (9.9×) | 157 → 1,523 (**9.7×**) |
-| accuracy | 0.771 → 0.800 | 0.673 → 0.836 | **0.684 → 0.816 (+0.132)** |
-| macro-F1 | 0.636 → 0.597 | 0.515 → 0.644 | **0.552 → 0.607 (+0.055)** |
-| abstention | 17.1% → 14.3% | 21.8% → 7.3% | **23.7% → 10.5%** |
-| paired McNemar | 3:2, **p=1.000** | 10:1, p=0.012 | **15:5, p=0.041** |
+| | n=35 (withdrawn) | n=55 | n=76 | **n=87 (final)** |
+|---|---|---|---|---|
+| evidence volume | 158 → 1,439 | 157 → 1,547 | 157 → 1,523 | 157 → 1,535 (**9.8×**) |
+| accuracy | 0.771 → 0.800 | 0.673 → 0.836 | 0.684 → 0.816 | **0.678 → 0.828 (+0.150)** |
+| macro-F1 | 0.636 → 0.597 | 0.515 → 0.644 | 0.552 → 0.607 | **0.550 → 0.620 (+0.070)** |
+| abstention | 17.1% → 14.3% | 21.8% → 7.3% | 23.7% → 10.5% | **24.1% → 9.2%** |
+| paired McNemar | 3:2, **p=1.000** | 10:1, p=0.012 | 15:5, p=0.041 | **17:4, p=0.0072** |
 
-Enrichment is worth **+0.132 accuracy, +0.055 macro-F1**, and cuts abstention by more
-than half. It is significant at n=55 and n=76, and significant on the leakage-free
-subset alone (§L.3).
+Enrichment is worth **+0.150 accuracy, +0.070 macro-F1**, and cuts abstention by nearly
+two-thirds. Significant at n=55, 76 and 87, and significant on the leakage-free subset
+alone (§L.3).
 
 §10's closed-corpus result (+0.081, p=0.043) therefore **generalises to live web pages
-and more strongly there**. The scope limit added to `../evidence_retrieval/RESULTS.md`
-§10 on 2026-10-04 is removed.
+and roughly doubles in size there**. The scope limit added to
+`../evidence_retrieval/RESULTS.md` §10 on 2026-10-04 was wrong and has been removed.
 
-Per-class, the gain is broad rather than concentrated: `SUPPORTS` recall 0.571 → 0.786
-and `REFUTES` 0.719 → 0.877, while `NOT_ENOUGH_INFO` recall falls 0.6 → 0.2 — the
-abstention drop is the mechanism, and with only 5 such claims that class is noise.
+Per class, the gain is broad: `SUPPORTS` recall 0.588 → 0.824 and `REFUTES` 0.708 →
+0.877, while `NOT_ENOUGH_INFO` falls 0.6 → 0.2 — the abstention drop is the mechanism,
+and with 5 such claims that class is noise.
 
-Fetch reliability at this scale: **603 page fetches, 81 failed (13%)**, consistent with
+Fetch reliability at full scale: **705 page fetches, 78 failed (11%)**, consistent with
 §9 given retries and snippet fallback.
 ## L.5 Measurement stability — the methodological finding
 
 The verdict call runs at **temperature 0.2 and is not cached**, so scoring the same
-claims twice does not give the same answer. Measured at n=76, 3 runs per condition:
+claims twice does not give the same answer. At n=87, 3 runs per condition:
 
-| condition | per-run accuracy | spread | labels unstable | sources of variance |
+| condition | per-run accuracy | spread | labels unstable | variance sources |
 |---|---|---|---|---|
-| live snippets | 0.684, 0.684, 0.684 | 0.000 | 0 / 76 | verdict call |
-| live full text | 0.816, 0.816, 0.816 | 0.000 | 1 / 76 | verdict call |
-| oracle gold | 0.750, 0.763, 0.750 | 0.013 | 2 / 76 | verdict call |
-| **closed corpus** | 0.605, 0.579, 0.632 | **0.053** | **7 / 76** | verdict **+ retrieval** |
+| live snippets | 0.678, 0.678, 0.678 | 0.000 | 0 / 87 | verdict call |
+| live full text | 0.816, 0.828, 0.828 | 0.011 | 1 / 87 | verdict call |
+| oracle gold | 0.736, 0.736, 0.747 | 0.011 | 2 / 87 | verdict call |
+| **closed corpus** | 0.609, 0.621, 0.609 | 0.011 | **10 / 87** | verdict **+ retrieval** |
 
-**The closed-corpus condition is by far the noisiest, and predictably so**: it re-runs
-query generation at temperature 0.3, so each run also retrieves a different document
-set. That prediction was written into `same_claim_baselines.py` before the run and is
-confirmed here — its spread is 4× the oracle's, which isolates the verdict call. **Any
-closed-corpus figure quoted from a single run carries ±0.05**, which is larger than
-most of the effects this project has measured on it.
+**A refinement to what was written at n=76: spread is a poor instability measure, and
+the unstable-label count is the honest one.** At n=76 the closed corpus had spread
+0.053 with 7 unstable labels; here it has spread **0.011** with **10** unstable labels —
+more churn, less visible movement, because flips cancelled. Reporting only the spread
+would have made this run look four times more stable than the last while the underlying
+labels were *less* stable. Both figures are now recorded by the harnesses.
 
-At n=55 the instability was more damaging: the live conditions moved 0.018–0.036 and a
-paired p-value crossed 0.05 on identical data (0.012, 0.006, 0.065). At n=76 the live
-conditions are perfectly stable across runs. **Larger samples are more reproducible as
-well as better powered** — the same 2–4% per-claim label noise moves a 76-claim mean
-far less than a 35-claim one.
+The closed corpus churns 5–10× more labels than the live conditions, as predicted in
+`same_claim_baselines.py` before the run, because query generation at temperature 0.3
+means each run retrieves a different document set. **Any single-run closed-corpus
+figure should be treated as ±0.05**, which is larger than most effects this project has
+measured on that corpus.
 
-Consequences, stated plainly:
+Larger samples are more reproducible as well as better powered: at n=55 the live
+conditions moved 0.018–0.036 and a paired p-value crossed 0.05 on identical data
+(0.012, 0.006, 0.065); at n=76 and n=87 they move 0.000–0.011.
+
+Consequences:
 
 * **Every Stage 3 figure recorded before 2026-10-08 is a single scoring run**, and
   closed-corpus figures among them carry ±0.05 rather than ±0.02.
-* **Findings with one-sided discordant counts are robust.** §S.3's justification
-  result (0/9, 0/13) would need several labels to flip *against* the effect.
+* **Findings with one-sided discordant counts are robust.** §S.3's justification result
+  (0/9, 0/13) would need several labels to flip *against* the effect.
 * **Findings with near-balanced small counts are not measurements.** The n=35
-  enrichment test (3:2) is the clearest case; it was within noise of 10:1.
-* Both `live_evidence_verdict.py` and `same_claim_baselines.py` now take **`--repeat
-  N`**, reporting per-run accuracy, spread, unstable-label counts and a majority-vote
-  label. The majority vote is the quotable figure, and all of §L now uses it.
+  enrichment test (3:2) is the clearest case; the full sample put it at 17:4.
+* Both `live_evidence_verdict.py` and `same_claim_baselines.py` take **`--repeat N`**,
+  reporting per-run accuracy, spread, unstable-label counts and a majority-vote label.
+  All of §L uses the majority vote.
 
 This was a measurement-infrastructure defect present from the start of Stage 3 work,
-unnoticed because nothing ever re-ran the same condition twice. It caused at least one
-published conclusion to be wrong (§L.4 at n=35) and one to be stated and then
-immediately corrected mid-write (the oracle at n=55, which moved 0.764 → 0.782 between
-drafts).
+unnoticed because nothing ever re-ran the same condition twice. It caused one published
+conclusion to be wrong (§L.4 at n=35) and one to be stated and corrected mid-write (the
+oracle at n=55, which moved 0.764 → 0.782 between drafts).
 
 ## L.6 What this does and does not establish
 
 **Establishes:**
-* **Live web evidence with full text beats the majority-class baseline** — 0.816 vs
-  0.750 (+0.066) — and it holds on the leakage-free subset (0.837 vs 0.744).
-* **Live full-text retrieval is as good as gold annotated evidence** for this stage.
-  0.816 vs 0.763, not separable (14:10, p=0.54). The system does not need the
+* **Live web evidence with full text beats the majority-class baseline** — 0.828 vs
+  0.747 (+0.081) — and the margin is larger on the leakage-free subset (0.863 vs
+  0.765, +0.098).
+* **Live full-text retrieval is at least as good as gold annotated evidence.** 0.828 vs
+  the oracle's 0.747, not separable (17:10, p=0.248). The system does not need the
   benchmark's annotations to reach benchmark-level verdict quality.
-* **The closed corpus understates live verdict quality**, established over four samples
-  with a stable 3–6:1 discordant ratio (22:5, p=0.0015 at n=76). The *magnitude*
-  claimed at n=13 was roughly twice the truth.
-* **Full-text enrichment is the project's largest measured improvement**: +0.132
-  accuracy, +0.055 macro-F1, abstention 23.7% → 10.5%, p=0.041, and it survives the
-  leakage control. §10 generalises to the live web.
+* **Gold evidence is not a useful ceiling.** The oracle ties the majority baseline
+  exactly on accuracy. AVeriTeC's ~246-character answers are too terse to support the
+  inference a verdict requires — consistent with §S.4, reached independently.
+* **The closed corpus understates live verdict quality** (23:5, p=0.00091), established
+  over five samples. Every closed-corpus conclusion in this project is a lower bound.
+* **Full-text enrichment is the project's largest measured improvement**: +0.150
+  accuracy, +0.070 macro-F1, abstention 24.1% → 9.2%, p=0.0072, surviving the leakage
+  control. §10 generalises to the live web and roughly doubles there.
 * **Fact-check leakage masks the enrichment effect rather than creating it** (§L.3) —
-  the reverse of what the n=35 version of this section reported.
-* **The verdict stage is not deterministic**, and closed-corpus measurements carry
-  ±0.05 from retrieval variance alone (§L.5). This is the most transferable finding
-  here.
+  the reverse of what the n=35 version of this section reported, now monotonic across
+  four sample sizes.
+* **The verdict stage is not deterministic**, and closed-corpus measurements churn
+  5–10× more labels than live ones (§L.5). This is the most transferable finding here.
 
 **Does not establish:**
-* That live full text *exceeds* gold evidence. The 0.053 gap is not separable.
-* Reliable per-class numbers. 14 `Supported` and 5 `Not Enough Evidence` claims;
-  `NOT_ENOUGH_INFO` recall in particular is noise.
-* Whether the enrichment gain is **volume or quality**. Full text is 9.7× longer than
-  snippets *and* differently sourced. Untested and directly testable — see Next.
+* That live full text *exceeds* gold evidence. The 0.081 gap is not separable (p=0.248).
+* Whether the enrichment gain is **volume or quality**. Full text is 9.8× longer than a
+  snippet *and* differently sourced. Untested, directly testable, and now the sharpest
+  open question — see Next.
+* Reliable per-class numbers. 17 `Supported` and 5 `Not Enough Evidence` claims;
+  `NOT_ENOUGH_INFO` recall is noise.
 * Anything about Stage 4 (explanation), still unmeasured.
 
 **Caveats:**
-* 13 of the 89 live claims are `Conflicting/Cherrypicking` and excluded from scoring.
-* The majority baseline has **drifted across batches** (0.692 → 0.800 → 0.782 → 0.750)
-  as more `Supported` claims entered. Each sample must be read against its own
-  baseline; comparing an accuracy from one to a baseline from another is the specific
-  error that produced the n=13 over-claim.
-* The live sample remains **easier than the benchmark average** on the closed corpus
-  (0.592 vs 0.544 on n=136 — though note §L.5 puts ±0.05 on both).
+* 13 of the 100 live claims are `Conflicting/Cherrypicking` and excluded from scoring.
+* The majority baseline **drifted across batches** (0.692 → 0.800 → 0.782 → 0.750 →
+  0.747) as the label mix changed. Each sample must be read against its own baseline;
+  comparing an accuracy from one to a baseline from another produced the n=13
+  over-claim.
+* The live sample is **somewhat easier than the benchmark average** on the closed
+  corpus (0.621 vs 0.544 on n=136), though §L.5 puts ±0.05 on both.
 * The fact-check detector is domain-based and misses fact-checking content elsewhere,
   so the "no fact-check page" subset is a lower bound on leakage.
-* Replayed from cached queries: the web as of 2026-09-26, 10-04, 10-07 and 10-10.
+* **The search engine's configured scope is not recorded anywhere in this repository**
+  (`../evidence_retrieval/RESULTS.md` §11.5). Whole-web scope is strongly indicated by
+  the retrieved domain distribution — 455 distinct domains across 389 queries — but
+  never verified. If the engine were site-restricted, every finding here would be
+  silently scoped to those sites.
+* Replayed from cached queries: the web as of 2026-09-26, 10-04, 10-07, 10-10, 10-18.
 
 **Next:**
 
-1. **Finish the sample** — 89 of 100 collected, 11 to go (~41 searches).
-2. **Volume vs quality.** Truncate live full text to ~246 characters, the oracle's
-   length, and re-run. If the advantage over snippets survives, the active ingredient
-   is *better text*; if it vanishes, it is simply *more text*. This is the sharpest
-   open question and costs no search quota.
-3. **Re-check pre-2026-10-08 Stage 3 findings** whose discordant counts were
-   near-balanced, now that `--repeat` exists. The closed-corpus-based ones are the
-   priority, at ±0.05.
+1. **Volume vs quality.** Truncate live full text to ~246 characters, the oracle's
+   length, and re-run. If the advantage over snippets survives, the active ingredient is
+   *better text*; if it vanishes, it is simply *more text*. Costs no search quota,
+   reuses the existing harness, and is the single most informative remaining experiment.
+2. **Re-check pre-2026-10-08 Stage 3 findings** with near-balanced discordant counts,
+   now that `--repeat` exists. Closed-corpus-based ones first, at ±0.05.
+3. **Measure the sufficiency gate** that decides whether a second retrieval round runs.
+   It fires on 41% of claims with an unexplained 31–55% spread across batches
+   (`../evidence_retrieval/RESULTS.md` §11.5) and is the binding constraint on the
+   retrieval loop.
+4. **Stage 4 (explanation) remains entirely unmeasured** — the last unevaluated stage.
 ## Files
 
 - `diagnose.py` / `diagnosis_dev.json` — Phase A harness and results

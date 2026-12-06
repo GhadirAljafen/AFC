@@ -124,47 +124,49 @@ Never evaluated.
 The closed corpus could not expose sources a reformulated query would newly reach,
 which is the loop's entire rationale. Measured live on 41 claims
 (`results/evidence_retrieval/RESULTS.md` §11): the loop **does** reach new domains —
-**94% of second rounds add at least one, replicated across four batches** (n=89) — and
-it retrieves fact-checking pages far less often than round 1 (3 against 45).
+**93% of second rounds add at least one, replicated across five batches** (n=100) — and
+it retrieves fact-checking pages far less often than round 1 (4 against 49).
 **Keep it enabled.**
 
 Two consequences, both of which outrank the items above:
 
 ### P5a — Raise the second-round trigger rate *(new top retrieval priority)*
-The loop fires on only **39% of claims** (31–46% by batch; 33, 31, 46, 46 across the
-four). When it fires it reaches better sources 94% of the time. So the binding constraint is not the loop
+The loop fires on only **41% of claims** (33, 31, 46, 46, 55 across the five batches —
+an unexplained upward trend). When it fires it reaches better sources 93% of the time. So the binding constraint is not the loop
 but the **evidence evaluator's sufficiency gate**, which decides whether round 1 was
 enough — and nothing has ever measured that gate. This is the cheapest remaining
 retrieval lever and needs no new benchmark.
 
 ### P5b — Full-text enrichment on live evidence is the biggest measured win
-`results/verdict/FINDINGS.md` §L at n=76, majority vote over 3 scoring runs:
+`results/verdict/FINDINGS.md` §L — **final, n=87 scorable of 100 collected**, majority
+vote over 3 scoring runs:
 
 | condition | accuracy | macro-F1 | abstention |
 |---|---|---|---|
-| closed corpus | 0.592 | 0.552 | — |
-| live snippets | 0.684 | 0.552 | 23.7% |
-| majority-class baseline | **0.750** | — | — |
-| oracle gold evidence | 0.763 | **0.649** | — |
-| **live + full text** | **0.816** | 0.607 | **10.5%** |
+| closed corpus | 0.621 | 0.537 | — |
+| live snippets | 0.678 | 0.550 | 24.1% |
+| oracle gold evidence | 0.747 | **0.641** | — |
+| majority-class baseline | **0.747** | — | — |
+| **live + full text** | **0.828** | 0.620 | **9.2%** |
 
-Enrichment is worth **+0.132 accuracy, +0.055 macro-F1** (paired p=0.041), cuts
-abstention by more than half, and **survives the leakage control**. **`FULL_TEXT_TOP_K=3`
-should stay on.**
+Enrichment is worth **+0.150 accuracy, +0.070 macro-F1** (paired 17:4, p=0.0072), cuts
+abstention by nearly two-thirds, and is **strongest where leakage is absent**.
+**`FULL_TEXT_TOP_K=3` should stay on.**
 
 Three results that reframe the project's priorities:
 
-* **Live full-text retrieval reaches gold-evidence quality.** 0.816 vs the oracle's
-  0.763, not separable (14:10, p=0.54). The system does not need the benchmark's
-  annotations to reach benchmark-level verdict quality — so retrieval is not the
-  bottleneck it appeared to be on the closed corpus.
-* **The closed corpus understates live quality**, now established across four samples
-  (22:5, p=0.0015). Every closed-corpus-based conclusion in this project is a lower
+* **Live full-text retrieval reaches gold-evidence quality**, and gold evidence is not
+  a useful ceiling. The oracle **ties the majority baseline exactly** (0.747); live full
+  text is 0.081 above it but not separably so (17:10, p=0.248). The system does not need
+  the benchmark's annotations to reach benchmark-level verdict quality.
+* **The closed corpus understates live quality**, established across five samples
+  (23:5, **p=0.00091**). Every closed-corpus-based conclusion in this project is a lower
   bound, and §L.5 puts **±0.05** on any single-run closed-corpus figure.
 * **Fact-check leakage masks the enrichment effect rather than creating it.** The gain
-  is significant on the 43 claims with *no* fact-checker retrieved (10:2, p=0.039) and
-  absent on the 33 with one (5:3, p=0.73). An n=35 reading of this said the opposite,
-  and it is withdrawn.
+  is significant on the 51 claims with *no* fact-checker retrieved (12:1, p=0.0034) and
+  absent on the 36 with one (5:3, p=0.73). The full-text leakage advantage has gone
+  monotonically negative across samples: +0.196 → +0.033 → −0.049 → **−0.085**. An n=35
+  reading said the opposite and is withdrawn.
 
 For the record, this priority reversed twice as the sample grew: an n=35 reading had
 enrichment "not replicating live" (p=1.000) and Stage 3 beating no baseline at all.
@@ -176,16 +178,22 @@ claims changes 2–4% of labels. At n=76, three runs per condition:
 
 | condition | spread | unstable labels | variance sources |
 |---|---|---|---|
-| live snippets / full text | 0.000 | 0–1 / 76 | verdict call |
-| oracle gold | 0.013 | 2 / 76 | verdict call |
-| **closed corpus** | **0.053** | **7 / 76** | verdict **+ retrieval** |
+| live snippets / full text | 0.000–0.011 | 0–1 / 87 | verdict call |
+| oracle gold | 0.011 | 2 / 87 | verdict call |
+| **closed corpus** | 0.011 | **10 / 87** | verdict **+ retrieval** |
 
-**The closed corpus is 4× noisier than the oracle**, because query generation at
-temperature 0.3 means each run retrieves a different document set — a prediction written
-into the harness before the run and confirmed by it. At n=55 this instability moved a
-paired p-value across 0.05 on identical data (0.012, 0.006, 0.065); at n=76 the live
-conditions are perfectly stable, so **larger samples buy reproducibility as well as
-power**.
+**The closed corpus churns 5–10× more labels than the live conditions**, because query
+generation at temperature 0.3 means each run retrieves a different document set — a
+prediction written into the harness before the run and confirmed by it.
+
+**Report the unstable-label count, not the spread.** At n=76 the closed corpus had
+spread 0.053 with 7 unstable labels; at n=87 it has spread 0.011 with **10** — more
+churn, less visible movement, because flips cancelled. Spread alone would have made the
+larger run look four times more stable while its labels were less so.
+
+At n=55 this instability moved a paired p-value across 0.05 on identical data (0.012,
+0.006, 0.065); at n=76 and n=87 the live conditions barely move, so **larger samples buy
+reproducibility as well as power**.
 
 Both `live_evidence_verdict.py` and `same_claim_baselines.py` now take `--repeat N` and
 report per-run accuracy, spread, unstable-label counts and a majority-vote label.
@@ -195,11 +203,12 @@ counts, closed-corpus-based ones first. One-sided results such as §S.3 (0/9, 0/
 robust.
 
 ### P5d — Volume or quality? *(the sharpest open question)*
-Live full text beats snippets by +0.132 and matches gold evidence, but it is **9.7×
+Live full text beats snippets by +0.150 and matches gold evidence, but it is **9.8×
 longer** *and* differently sourced, so the active ingredient is unidentified. Truncating
 live full text to ~246 characters — the oracle's length — separates the two: if the
 advantage survives, it is better text; if it vanishes, it is simply more text. Costs no
-search quota and reuses the existing harness.
+search quota, reuses the existing harness, and is **the single most informative
+remaining experiment**.
 
 ---
 

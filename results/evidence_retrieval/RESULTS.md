@@ -530,15 +530,15 @@ candidate pool made verdicts *worse* (§8.1). Depth is the lever; breadth is not
 
 > **~~Scope limit added 2026-10-04 — this result is closed-corpus-specific.~~
 > Withdrawn 2026-10-08.** That note said enrichment "does not replicate on live
-> evidence," citing p=1.000 at n=35. At n=55 the same paired test gives **10 claims
-> right only with full text to 1 the other way, p=0.012**, stable across six scoring
-> runs (`../verdict/FINDINGS.md` §L.4).
+> evidence," citing p=1.000 at n=35. At the final sample the same paired test gives
+> **17 claims right only with full text to 4 the other way, p=0.0072**
+> (`../verdict/FINDINGS.md` §L.4).
 >
-> **§10 generalises, and generalises more strongly live**: +0.132 accuracy on live
-> evidence against +0.081 here, with abstention cut 23.7% → 10.5%. The n=35 null was
-> an underpowered sample (3:2 discordant) compounded by run-to-run variance in the
-> verdict call, which is not cached and runs at temperature 0.2 — see §L.5. **I
-> reported p=1.000 as evidence of no effect; it was evidence of no power.**
+> **§10 generalises, and generalises roughly twice as strongly live**: +0.150 accuracy
+> on live evidence against +0.081 here, with abstention cut 24.1% → 9.2%. The n=35
+> null was an underpowered sample (3:2 discordant) compounded by run-to-run variance
+> in the verdict call, which is not cached and runs at temperature 0.2 — see §L.5.
+> **I reported p=1.000 as evidence of no effect; it was evidence of no power.**
 >
 > Enrichment is now the largest improvement measured anywhere in this project.
 
@@ -599,44 +599,48 @@ identical by construction rather than merely matched. Domain-level matching, per
 **Sample, collected incrementally.** The Google CSE free tier is 100 queries/day,
 so the sample is accumulated in daily batches by `live_loop.py`, which skips
 claims already done and merges new ones into `live_loop_dev.json` (a `runs` list in
-that file records each batch). **89 claims, 331 live searches, 4 batches** as of
-2026-10-10; target 100 — 11 claims short, ~41 searches.
+that file records each batch). **100 claims, 375 live searches, 5 batches** collected
+2026-09-26 to 2026-10-18. **Target reached**; this section is final unless the sample
+is extended further.
 
 Claims are never re-run: query generation is stochastic (temperature 0.3), so
 replaying a finished claim would emit different queries, miss the cache and spend
 quota for no new data.
 
-### 11.1 Round 2 does reach sources round 1 could not — replicated three times
+### 11.1 Round 2 does reach sources round 1 could not — replicated across five batches
 
 Each batch is an independent sample of fresh claims, not a pooled re-estimate:
 
-| | batch 1 (n=15) | batch 2 (n=26) | batch 3 (n=24) | batch 4 (n=24) | **all (n=89)** |
-|---|---|---|---|---|---|
-| claims that triggered a second round | 5 (33%) | 8 (31%) | 11 (46%) | 11 (46%) | **35 (39%)** |
-| second rounds that added a **new domain** | 4 / 5 (80%) | 8 / 8 (100%) | 11 / 11 (100%) | 10 / 11 (91%) | **33 / 35 (94%)** |
-| new domains per second round | mean 3.60 | mean 2.75 | mean 3.36 | mean 2.82 | **mean 3.09**, max 5 |
-| round-1 domains per claim | 4.53 | 4.38 | 4.25 | 4.54 | **4.43** |
-| fact-check results retrieved in round 2 | 0 | 0 | 1 | 2 | **3** |
+| | b1 (15) | b2 (26) | b3 (24) | b4 (24) | b5 (11) | **all (n=100)** |
+|---|---|---|---|---|---|---|
+| claims that triggered a second round | 5 (33%) | 8 (31%) | 11 (46%) | 11 (46%) | 6 (55%) | **41 (41%)** |
+| second rounds that added a **new domain** | 4/5 (80%) | 8/8 (100%) | 11/11 (100%) | 10/11 (91%) | 5/6 (83%) | **38 / 41 (93%)** |
+| new domains per second round | 3.60 | 2.75 | 3.36 | 2.82 | 2.67 | **mean 3.02**, max 5 |
+| round-1 domains per claim | 4.53 | 4.38 | 4.25 | 4.54 | 4.36 | **4.41** |
+| fact-check results in round 2 | 0 | 0 | 1 | 2 | 1 | **4** |
 
 So a gap-driven second round adds roughly three-quarters as many distinct domains
 again as the first round found. **This directly contradicts the closed-corpus
 result**, and the contradiction is explained by the setting rather than by either
 measurement being wrong: reformulation needs somewhere new to reach.
 
-**The new-domain rate is the solid finding** — **94% across 35 second rounds**, at or
-above 80% in all four batches. This is the most replicated result in the project.
+**The new-domain rate is the headline finding — 93% across 41 second rounds**, at or
+above 80% in every one of five batches. This is the most replicated result in the
+project and the one worth quoting.
 
-Two claims made at n=41 were corrected at n=65 and the corrections hold at n=89:
+Two claims made at n=41 were corrected and the corrections hold at n=100:
 
-* ~~The trigger rate is "stable across batches."~~ **It is not, but it has structure.**
-  Batches run 33%, 31%, 46%, 46% — the two later batches agree with each other as
-  closely as the two earlier ones do, around a pooled 39%. Two matching batches were
-  never enough to call it settled; four suggest something closer to a drift between
-  claim slices than pure noise, and nothing has characterised it.
-* ~~Round 2 retrieves "zero" fact-checking pages.~~ **Rising slowly: 0, 0, 1, 2.** The
-  asymmetry remains large — **3 in round 2 against 45 in round 1** across 89 claims,
-  a 15:1 ratio — but "zero" was over-claimed on 13 second rounds, and the gap is
-  narrowing as n grows (29:1 at n=65).
+* ~~The trigger rate is "stable across batches."~~ **It is not, and it trends upward.**
+  Batches run 33%, 31%, 46%, 46%, **55%** — a 24-point spread, monotonically
+  non-decreasing after batch 2, pooling to 41%. At n=65 I read the 33/31/46/46 pattern
+  as "a difference between claim slices"; batch 5 is consistent with that but the
+  sample is too small (6 second rounds) to distinguish a slice effect from drift.
+  **This remains uncharacterised and is the main loose end in §11.**
+* ~~Round 2 retrieves "zero" fact-checking pages.~~ **0, 0, 1, 2, 1.** The asymmetry
+  remains large — **4 in round 2 against 49 in round 1** across 100 claims, a 12:1
+  ratio — but "zero" was over-claimed on 13 second rounds, and the ratio has narrowed
+  steadily as n grew (29:1 at n=65, 15:1 at n=89, 12:1 now). The *direction* is solid;
+  the absolute claim never was.
 
 ### 11.2 The new sources are qualitatively better, and the gap queries are sensible
 
@@ -649,9 +653,10 @@ The second-round queries are doing what they were designed to do:
 | COVID preventable deaths | *"study estimating preventable COVID-19 deaths"* | `pmc.ncbi.nlm.nih.gov`, `jec.senate.gov`, `aamc.org` |
 
 Round 2 systematically reaches **government, primary and wire sources**. Across all
-35 second rounds it retrieved **3 fact-checking results, against 45 in round 1** — a
-15:1 asymmetry that held in direction across all four batches, though not as the
-absolute zero claimed at n=41, and the ratio has narrowed with n (29:1 at n=65).
+41 second rounds it retrieved **4 fact-checking results, against 49 in round 1** — a
+12:1 asymmetry that held in direction across all five batches, though not as the
+absolute zero claimed at n=41, and the ratio narrowed steadily with n (29:1 → 15:1 →
+12:1).
 
 ### 11.3 A round-1 query-quality problem this exposed
 
@@ -675,41 +680,43 @@ Round 1's top sources are reference, broadcast, wire and biomedical — reasonab
 evidence sources. Two problems sit in the tail, both traceable to the
 refutation-style queries:
 
-1. **Fact-check leakage** — 5.7% of all retrieved results; **36 of 89 claims (40%)**
+1. **Fact-check leakage** — 5.7% of all retrieved results; **39 of 100 claims (39%)**
    retrieve at least one. The known risk from §8.1 of `IMPROVEMENT_PLAN`, now
    observed live, and the reason the Stage 3 results in `FINDINGS.md` §L are split
-   on this variable. The rate has crept up across batches (4.3 → 4.2 → 4.6 → 5.7%)
-   rather than being flat as reported at n=65.
+   on this variable. The rate rose from 4.3% to 5.7% between n=41 and n=89 and has
+   now flattened (5.7% at both n=89 and n=100). Note `FINDINGS.md` §L.3 finds this
+   leakage *masks* the full-text enrichment effect rather than creating it.
 2. **Benchmark-methodology leakage** — queries like *"{claim} debunked"* surface
    academic work *about fact-checking* rather than evidence about the claim. A
    different failure from citing a fact-checker's verdict: the system retrieves
    papers about the task. But see the correction below — it is far smaller and far
    more localised than first reported.
 
-> **Correction, now settled: 10% (n=15) → 4.2% (n=41) → 2.6% (n=65) → 1.9% (n=89).**
+> **Correction, settled: 10% (n=15) → 4.2% (n=41) → 2.6% (n=65) → 1.9% (n=89) →
+> 1.8% (n=100).**
 >
 > This section originally reported **10% of round-1 results** as research venues, from
-> a 60-query trail. On the full 345-query, 1,695-result trail the figure is **1.9%**,
-> and the absolute count is essentially frozen: **32 research-venue results at n=41,
-> 32 at n=65, 33 at n=89.** Batches 3 and 4 — 190 queries between them — added
-> **one** between them.
+> a 60-query trail. On the full 389-query, 1,905-result trail the figure is **1.8%**,
+> and the absolute count is nearly frozen: **32 research-venue results at n=41, 32 at
+> n=65, 33 at n=89, 34 at n=100.** The 329 queries issued after batch 1 added **two**
+> between them.
 >
 > Per batch, claims retrieving at least one research venue in round 1:
 >
-> | batch 1 (n=15) | batch 2 (n=26) | batch 3 (n=24) | batch 4 (n=24) | all (n=89) |
-> |---|---|---|---|---|
-> | **5 (33%)** | 2 (8%) | **0** | **0** | 7 (8%) |
+> | b1 (15) | b2 (26) | b3 (24) | b4 (24) | b5 (11) | all (n=100) |
+> |---|---|---|---|---|---|
+> | **5 (33%)** | 2 (8%) | **0** | **0** | 1 (9%) | 8 (8%) |
 >
 > **The phenomenon is confined to the claims the sample happened to start with.**
 > Claims are processed in dataset order, so batch 1 is the first 15 evaluable AVeriTeC
 > dev claims — and essentially all of the contamination lives there. This is a
 > property of that slice, not of the system: `fever.ai`, cited originally as evidence
-> that the benchmark's own shared-task site was being retrieved, never recurs in 285
+> that the benchmark's own shared-task site was being retrieved, never recurs in 329
 > subsequent queries.
 >
 > **The original finding was a sampling artifact of where the sample began**, reported
-> as a system-wide retrieval defect on the strength of 60 queries. Three further
-> batches have now failed to reproduce it. The §11.5 recommendation that called it
+> as a system-wide retrieval defect on the strength of 60 queries. Four further batches
+> failed to reproduce it. The §11.5 recommendation that called it
 > "the more promising target" is withdrawn — see the revision there.
 
 Round 2 exhibits neither problem. The mechanism is consistent: round 1's
@@ -720,13 +727,15 @@ gap-driven queries ask for specific missing facts and reach primary evidence.
 
 | | round 1 | rounds 1+2 |
 |---|---|---|
-| gold-domain recall (n=89) | 0.085 | 0.098 |
-| claims finding ≥1 gold domain | 15 / 89 | 18 / 89 |
+| **gold-domain recall (n=100)** | **0.114** | **0.126** |
+| claims finding ≥1 gold domain | 20 / 100 | 23 / 100 |
 | *at n=15* | *0.033* | *0.067* |
 | *at n=41* | *0.069* | *0.089* |
 | *at n=65* | *0.060* | *0.078* |
+| *at n=89* | *0.085* | *0.098* |
 
-Six-fold growth in the sample left recall between 6% and 10%, drifting without trend. At this
+Growing the sample nearly seven-fold left recall between 3% and 13%, drifting upward
+late but never approaching a usable level. At this
 level the metric carries no signal: live search returns equally-good alternative
 sources, and AVeriTeC's gold URLs suffer link rot (§9 measured 29% unreachable).
 **Benchmark-gold matching is not a usable metric for live retrieval**, which is why
@@ -748,40 +757,51 @@ measured, in `../verdict/FINDINGS.md` §L, which replays these recorded queries 
 cache at zero quota.
 
 **Caveats:**
-* n=89 claims, 35 second rounds. The §11.1 new-domain rate has replicated across
-  four independent batches; the trigger rate has not settled (33/31/46/46%), and the
-  §11.4 recall figures remain uninformative at any n tried.
-* Only **about 2 claims in 5 trigger a second round** (39% pooled, 31–46% by batch)
+* n=100 claims, 41 second rounds. The §11.1 new-domain rate replicated across five
+  independent batches; the trigger rate never settled (33/31/46/46/55%), and the
+  §11.4 recall figures remain uninformative at every n tried.
+* Only **about 2 claims in 5 trigger a second round** (41% pooled, 31–55% by batch)
   — the evidence evaluator judges round 1 sufficient most of the time, so the loop's
   reach is limited by that gate regardless of how well it performs when it fires.
-  **This gate, not the loop's effectiveness, is the binding constraint**, and it is
-  the one quantity here that nothing has yet tried to improve or even measure
-  directly. The batch pattern (33, 31, 46, 46) looks less like noise than like a
-  difference between claim slices, which nothing has characterised.
-* The accumulated sample's label mix is **57 Refuted / 14 Supported / 5 Not Enough
+  **This gate, not the loop's effectiveness, is the binding constraint**, and nothing
+  has yet tried to improve or even measure it directly. The upward batch trend is
+  unexplained and is the main loose end left in §11.
+* The accumulated sample's label mix is **65 Refuted / 17 Supported / 5 Not Enough
   Evidence** (plus 13 Conflicting, excluded from scoring). The majority-class
-  baseline on the 76 scorable claims is **0.750** — it has drifted down as more
-  `Supported` claims entered (0.692 → 0.800 → 0.782 → 0.750), so **any Stage 3
-  accuracy must be read against the baseline for its own sample**, not a remembered
-  one.
-* Quota-bound: 331 searches for 89 claims (~3.7/claim), and the API sunsets
-  2027-01-01 — **~83 days' notice as of 2026-10-10**.
+  baseline on the 87 scorable claims is **0.747** — it drifted down as more
+  `Supported` claims entered (0.692 → 0.800 → 0.782 → 0.750 → 0.747), so **any
+  Stage 3 accuracy must be read against the baseline for its own sample**, not a
+  remembered one. This is the specific error behind the n=13 over-claim in §L.
+* **The scope of the underlying search engine is not recorded anywhere in this
+  repository.** `GoogleCSEClient` sends only `key`, `cx`, `q` and `num` — no
+  `siteSearch`, `dateRestrict`, `lr`, `gl` or `cr` — so every scope decision lives in
+  the Programmable Search Engine's own configuration, outside version control.
+  `setup_guide.md` instructs the reader to use `*` for whole-web search, but that is
+  an instruction rather than a record of what the engine used here was set to.
+  Indirect evidence is strong — **455 distinct domains across 389 queries, 260 of them
+  appearing exactly once**, spanning reference, broadcast, wire, biomedical,
+  government and social sources, with 337/345 early queries returning the full 5
+  results — which is hard to produce from a site-restricted engine. **But this is
+  inference from outputs, not verified provenance**, and if the engine were
+  restricted, every live finding here would be silently scoped to those sites.
+* Quota-bound: 375 searches for 100 claims (~3.8/claim), and the API sunsets
+  2027-01-01 — **~75 days' notice as of 2026-10-18**.
 
 **Recommendation:** keep the loop enabled. Its measured benefit is better source
 quality on the open web, which the closed corpus could not see, and that is now
-measured on 35 second rounds rather than 5.
+measured on 41 second rounds rather than 5.
 
 ~~The round-1 query-quality problem in §11.3 is now the more promising target.~~
-**Withdrawn.** Research-venue contamination is 1.9% and its absolute count barely
-moved across 285 further queries — it is confined to the first 15 claims in dataset
-order, so it was never the system-wide defect this section claimed. **The ~61% of
+**Withdrawn.** Research-venue contamination is 1.8% and its absolute count moved by
+two across 329 further queries — it is confined to the first 15 claims in dataset
+order, so it was never the system-wide defect this section claimed. **The ~59% of
 claims that never trigger a second round is the larger lever**, since §11.1 shows the
-loop reaches materially better sources 94% of the time it fires.
+loop reaches materially better sources 93% of the time it fires.
 
-Fact-check leakage is the one round-1 problem that has grown rather than shrunk with
-n — 40% of claims, 5.7% of results, up from 4.3% at n=41. It matters for *validity*
-more than accuracy: it contaminates measurement, which is why §L splits on it, and
-`FINDINGS.md` §L.3 shows the Stage 3 result survives the split.
+Fact-check leakage affects 39% of claims and 5.7% of results, up from 4.3% at n=41 and
+now flat. It matters for *validity* rather than accuracy — and `FINDINGS.md` §L.3
+found it **masks** the full-text enrichment effect rather than creating it, which is
+the opposite of what an earlier reading of this section assumed.
 
 ---
 
@@ -800,12 +820,16 @@ more than accuracy: it contaminates measurement, which is why §L splits on it, 
    conclusion.
 6. **Try a dense retriever** before concluding reformulation adds nothing.
 7. **Raise the second-round trigger rate.** §11.5 identifies this as the binding
-   constraint: the loop reaches better sources 94% of the time it fires, but it
-   fires on only 39% of claims, and that rate swings 31–46% between batches for
-   reasons nothing has characterised. Nothing has yet measured the evidence
-   evaluator's sufficiency gate, which makes that decision.
-8. **Continue the live sample toward n=100** — 89 collected, **11 to go (~41
-   searches, well inside one day's free tier)**.
+   constraint: the loop reaches better sources 93% of the time it fires, but it
+   fires on only 41% of claims, and that rate ran 31–55% across batches for reasons
+   nothing has characterised. Nothing has yet measured the evidence evaluator's
+   sufficiency gate, which makes that decision. **This is the top remaining
+   retrieval item.**
+8. ~~**Continue the live sample toward n=100**~~ — **done, 2026-10-18**: 100 claims,
+   375 searches, 5 batches.
+9. **Verify the search engine's configured scope** (§11.5) and record it, or migrate
+   to a provider whose scope is set in code. Currently inferred from the retrieved
+   domain distribution, never confirmed.
    Re-run `live_loop.py --target 100`, then `export_query_trail.py`,
    `../verdict/live_evidence_verdict.py` and `../verdict/same_claim_baselines.py`
    after each batch, in that order (the baselines script reads the verdict output).
