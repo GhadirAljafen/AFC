@@ -751,6 +751,21 @@ Consequences:
   reporting per-run accuracy, spread, unstable-label counts and a majority-vote label.
   All of §L uses the majority vote.
 
+**Majority voting reduces this but does not remove it — added from §L.7.** The `full`
+condition has now been measured twice under the identical 3-run majority-vote protocol on
+identical claims: **0.828** in §L.1 and **0.805** in §L.7. Within-triple spread was only
+0.011 both times, so the ±0.02 band survives the vote.
+
+Read every §L figure as **±0.02 even where it carries a majority vote** — three decimals
+overstate the precision, and §L.1's "+0.081 over baseline" is more honestly +0.06 to
++0.08. No conclusion changes (`full` remains the only condition clearing 0.747), but the
+quoted margins are tighter than the measurement supports.
+
+§L.7 also found the **short conditions are the noisy ones**: snippet and head250 gave 3
+unstable labels each (spread 0.023 and 0.035) against zero for sel600. Thin evidence
+leaves the verdict underdetermined, so instability is itself a function of how much
+evidence the stage is given.
+
 This was a measurement-infrastructure defect present from the start of Stage 3 work,
 unnoticed because nothing ever re-ran the same condition twice. It caused one published
 conclusion to be wrong (§L.4 at n=35) and one to be stated and corrected mid-write (the
@@ -762,9 +777,12 @@ oracle at n=55, which moved 0.764 → 0.782 between drafts).
 * **Live web evidence with full text beats the majority-class baseline** — 0.828 vs
   0.747 (+0.081) — and the margin is larger on the leakage-free subset (0.863 vs
   0.765, +0.098).
-* **Live full-text retrieval is at least as good as gold annotated evidence.** 0.828 vs
-  the oracle's 0.747, not separable (17:10, p=0.248). The system does not need the
-  benchmark's annotations to reach benchmark-level verdict quality.
+* **Live full-text retrieval is at least as good as gold annotated evidence — at ~6×
+  the volume.** 0.828 vs the oracle's 0.747, not separable (17:10, p=0.248). The system
+  does not need the benchmark's annotations to reach benchmark-level verdict quality.
+  **Qualified by §L.7:** at the oracle's own ~246 characters, live article prose scores
+  only 0.678. Per character gold answers are the better evidence; live retrieval wins by
+  supplying far more text, not better text.
 * **Gold evidence is not a useful ceiling.** The oracle ties the majority baseline
   exactly on accuracy. AVeriTeC's ~246-character answers are too terse to support the
   inference a verdict requires — consistent with §S.4, reached independently.
@@ -781,9 +799,11 @@ oracle at n=55, which moved 0.764 → 0.782 between drafts).
 
 **Does not establish:**
 * That live full text *exceeds* gold evidence. The 0.081 gap is not separable (p=0.248).
-* Whether the enrichment gain is **volume or quality**. Full text is 9.8× longer than a
-  snippet *and* differently sourced. Untested, directly testable, and now the sharpest
-  open question — see Next.
+* ~~Whether the enrichment gain is **volume or quality**.~~ **Resolved by §L.7: volume.**
+  199 characters of real article prose is statistically indistinguishable from a
+  157-character snippet (7:6, p=1.000), while volume is significant (full vs sel250,
+  14:3, p=0.0127). Relevance selection also adds nothing at a tight budget (6:6,
+  p=1.000).
 * Reliable per-class numbers. 17 `Supported` and 5 `Not Enough Evidence` claims;
   `NOT_ENOUGH_INFO` recall is noise.
 * Anything about Stage 4 (explanation), still unmeasured.
@@ -807,10 +827,11 @@ oracle at n=55, which moved 0.764 → 0.782 between drafts).
 
 **Next:**
 
-1. **Volume vs quality.** Truncate live full text to ~246 characters, the oracle's
-   length, and re-run. If the advantage over snippets survives, the active ingredient is
-   *better text*; if it vanishes, it is simply *more text*. Costs no search quota,
-   reuses the existing harness, and is the single most informative remaining experiment.
+1. ~~**Volume vs quality.**~~ **Done — §L.7.** The answer is volume. Two follow-ups it
+   opened: macro-F1 saturates at ~330 characters while accuracy does not, so the right
+   `MAX_SOURCE_CHARS` depends on which metric the system is optimised for; and the
+   oracle comparison in §L.7 is descriptive only, because `same_claim_baselines.py`
+   saves aggregates rather than per-claim predictions.
 2. **Re-check pre-2026-10-08 Stage 3 findings** with near-balanced discordant counts,
    now that `--repeat` exists. Closed-corpus-based ones first, at ±0.05.
 3. **Measure the sufficiency gate** that decides whether a second retrieval round runs.
@@ -818,6 +839,106 @@ oracle at n=55, which moved 0.764 → 0.782 between drafts).
    (`../evidence_retrieval/RESULTS.md` §11.5) and is the binding constraint on the
    retrieval loop.
 4. **Stage 4 (explanation) remains entirely unmeasured** — the last unevaluated stage.
+## L.7 Volume or quality? It is volume — and that reframes §L.1
+
+**Date:** 2026-12-06 · n=87, same claims · 5 conditions × 3 scoring runs, 1,305 verdict
+calls, **0 llm_errors, 0 parse_failures** · 0 search quota
+· `volume_vs_quality.py` / `volume_vs_quality_dev.json`
+
+§L.4 found enrichment worth +0.150 accuracy but could not say why: snippet and full text
+differ in volume (157 vs 1,535 chars) *and* in kind (a Google-written summary vs
+claim-relevant article prose). §L.6 named separating them as the most informative
+remaining experiment. This holds retrieval, document choice and the selection mechanism
+constant and varies only the character budget given to `select_passages`.
+
+| condition | chars | enriched | accuracy | macro-F1 | abstention | SUPP / REFU / NEI recall |
+|---|---|---|---|---|---|---|
+| snippet | 157 | 0.00 / 3 | 0.667 | 0.543 | 25.3% | 0.588 / 0.692 / 0.60 |
+| sel250 | 184 | 2.11 / 3 | 0.678 | 0.564 | 25.3% | 0.647 / 0.692 / 0.60 |
+| head250 | 199 | 2.30 / 3 | 0.678 | 0.546 | 26.4% | 0.529 / 0.723 / 0.60 |
+| sel600 | 332 | 2.30 / 3 | 0.736 | **0.600** | 21.8% | 0.647 / 0.769 / 0.60 |
+| **full** | 1,535 | 2.30 / 3 | **0.805** | 0.598 | **11.5%** | 0.765 / 0.862 / 0.20 |
+| majority baseline | — | — | 0.747 | — | — | — |
+| *oracle, gold answers (§L.1)* | *~246* | — | *0.747* | *0.641* | — | — |
+
+| paired comparison | discordant | p | |
+|---|---|---|---|
+| sel250 vs snippet | 7 : 6 | 1.000 | n.s. |
+| sel250 vs head250 | 6 : 6 | 1.000 | n.s. |
+| sel600 vs sel250 | 8 : 3 | 0.227 | n.s. |
+| **full vs sel250** | **14 : 3** | **0.0127** | significant |
+| **full vs snippet** | **17 : 5** | **0.0169** | significant |
+
+### The answer is MORE TEXT
+
+`head250` — 199 characters, every document carrying real article prose — **recovers only
++8% of the snippet→full gain at 13% of full's volume**, and is statistically
+indistinguishable from the 157-character Google snippet (7:6, p=1.000). What *is*
+significant is volume: full vs sel250 is 14:3, p=0.0127.
+
+So the §L.4 effect is not article prose being better evidence than a search snippet. At
+comparable length it is not better at all. **It is having more of it.**
+
+**Relevance selection also earns nothing at a tight budget.** `sel250` (claim-relevant
+paragraph scoring) and `head250` (blind head truncation) tie exactly, 6:6, p=1.000.
+`select_passages` pays off only when there is budget to choose *within* — which is
+consistent with §10.3's finding that enrichment saturates at ~3 documents rather than
+being about which passages are picked.
+
+The dose-response is clean and roughly linear in log characters:
+**0.667 → 0.678 → 0.736 → 0.805** across 157 → 184 → 332 → 1,535 chars.
+
+### The mechanism is abstention, and it is not merely prior-matching
+
+Abstention falls **25.3% → 11.5%**, and the obvious worry is that on a 65/87 `REFUTES`
+sample, any reduction in abstention raises accuracy mechanically. The per-class recalls
+say it is more than that: `SUPPORTS` recall rises **0.588 → 0.765** and `REFUTES`
+**0.692 → 0.862**, by roughly the same margin. Volume converts abstentions into correct
+verdicts in *both* substantive classes, not just the majority one.
+
+The cost lands on the abstain class: `NOT_ENOUGH_INFO` recall falls 0.60 → 0.20, i.e.
+3 of 5 such claims to 1 of 5. That is why **macro-F1 saturates at ~332 characters**
+(0.600 at sel600 vs 0.598 at full) while accuracy keeps climbing. Two operating points
+follow, and they differ:
+
+* **maximise accuracy** → more text; the curve had not flattened at 1,535 chars.
+* **maximise balanced performance** → ~330 chars; beyond that the gain is bought by
+  abstaining less than the evidence warrants.
+
+### This partially walks back §L.6 on gold evidence
+
+§L.6 concluded that **"live full-text retrieval is at least as good as gold annotated
+evidence."** At matched volume that is false. The oracle scores **0.747 at ~246
+characters**; live article prose at 184–199 characters scores **0.678**, and needs ~330
+characters to reach 0.736 and the full 1,535 to pass it at 0.805.
+
+**Per character, AVeriTeC's gold answers are better evidence than retrieved article
+prose** — roughly 6× denser by this measure. The §L.6 claim survives only with its
+volume stated: live retrieval matches gold-evidence quality *when given about six times
+as much text*. That is still a useful result for a deployed system, which has no gold
+annotations and does have the article, but it is a weaker claim than §L.6 made.
+
+*Caveat:* this oracle comparison is **descriptive, not paired.** `same_claim_baselines.py`
+stores only aggregates, not per-claim oracle predictions, so no McNemar is possible
+against it. Saving per-claim predictions there would make this testable.
+
+### A refinement to §L.5: majority-vote-of-3 is itself unstable
+
+The `full` condition here is identical to §L.1's `live + full text` — same claims, same
+budget, same majority-vote-over-3 protocol. §L.1 reports **0.828**; this run reports
+**0.805**. Both are 3-run majority votes, and the within-triple spread was only 0.011.
+
+So **majority voting over 3 runs reduces the temperature-0.2 instability but does not
+remove it** — two independent triples of the same condition differ by 0.023. Figures in
+§L should be read as ±0.02 even where they carry a majority vote, and §L.1's "+0.081
+over baseline" is more honestly +0.06 to +0.08. The conclusion is unchanged (`full` is
+still the only condition clearing 0.747), but the precision implied by three decimals is
+not there.
+
+Per-condition instability this run: sel600 0 unstable labels, sel250 and full 1 each,
+snippet and head250 3 each (spread 0.023 and 0.035). The short conditions are the noisy
+ones, which is consistent with thin evidence leaving the verdict underdetermined.
+
 ## Files
 
 - `diagnose.py` / `diagnosis_dev.json` — Phase A harness and results
@@ -826,6 +947,9 @@ oracle at n=55, which moved 0.764 → 0.782 between drafts).
 - `prompt_comparison_dev.json` — later three-arm run (direct / symmetric / synthesis)
 - `evidence_sufficiency.py` / `evidence_sufficiency_dev.json` — the S.1-S.3 experiment
 - `live_evidence_verdict.py` / `live_evidence_verdict_dev.json` — §L live-evidence verdicts
+- `volume_vs_quality.py` / `volume_vs_quality_dev.json` — §L.7, the volume-vs-quality
+  experiment: 5 evidence-budget conditions on identical claims and retrieval, 0 search
+  quota. Aborts without writing a file if any verdict call fails at the LLM.
 - `same_claim_baselines.py` / `same_claim_baselines_dev.json` — §L.1-L.2 oracle and
   closed-corpus baselines re-measured on the *same* claims, with paired McNemar.
   Re-run this after every live batch: the live sample grows, and §L shows a sample
