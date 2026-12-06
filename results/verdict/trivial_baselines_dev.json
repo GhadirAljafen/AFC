@@ -1,0 +1,182 @@
+{
+  "question": "Does the verdict stage beat a predictor that ignores the evidence? Closes two untested comparisons in FINDINGS.md \u00a7L.",
+  "n": 87,
+  "gold_mix": {
+    "REFUTES": 65,
+    "SUPPORTS": 17,
+    "NOT_ENOUGH_INFO": 5
+  },
+  "draws": 10000,
+  "seed": 11,
+  "source": "volume_vs_quality_dev.json",
+  "cost": "no LLM calls, no search quota \u2014 recomputation over saved predictions",
+  "system": {
+    "snippet": {
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.5432769726247987
+    },
+    "sel250": {
+      "accuracy": 0.6781609195402298,
+      "macro_f1": 0.5641103059581319
+    },
+    "head250": {
+      "accuracy": 0.6781609195402298,
+      "macro_f1": 0.5461313909589772
+    },
+    "sel600": {
+      "accuracy": 0.735632183908046,
+      "macro_f1": 0.6000045179362067
+    },
+    "full": {
+      "accuracy": 0.8045977011494253,
+      "macro_f1": 0.598013071895425
+    }
+  },
+  "deterministic_baselines": {
+    "always-SUPPORTS": {
+      "accuracy": 0.19540229885057472,
+      "macro_f1": 0.10897435897435898
+    },
+    "always-REFUTES": {
+      "accuracy": 0.7471264367816092,
+      "macro_f1": 0.28508771929824556
+    },
+    "always-NOT_ENOUGH_INFO": {
+      "accuracy": 0.05747126436781609,
+      "macro_f1": 0.036231884057971016
+    }
+  },
+  "stochastic_baselines": {
+    "uniform-random": {
+      "accuracy": {
+        "mean": 0.33391724137931034,
+        "p2.5": 0.2413793103448276,
+        "p97.5": 0.4367816091954023,
+        "max": 0.5172413793103449
+      },
+      "macro_f1": {
+        "mean": 0.26759832884577645,
+        "p2.5": 0.1850793650793651,
+        "p97.5": 0.35555555555555557,
+        "max": 0.45617933723196885
+      }
+    },
+    "stratified-random": {
+      "accuracy": {
+        "mean": 0.5993816091954023,
+        "p2.5": 0.5057471264367817,
+        "p97.5": 0.6896551724137931,
+        "max": 0.7586206896551724
+      },
+      "macro_f1": {
+        "mean": 0.33082347655843025,
+        "p2.5": 0.24981684981684982,
+        "p97.5": 0.44540092459748126,
+        "max": 0.5624819624819625
+      }
+    }
+  },
+  "accuracy_tests_vs_always_refutes": {
+    "snippet": {
+      "sys_only_right": 13,
+      "base_only_right": 20,
+      "p": 0.296206368599087,
+      "beats_baseline": false
+    },
+    "sel250": {
+      "sys_only_right": 14,
+      "base_only_right": 20,
+      "p": 0.39152830513194203,
+      "beats_baseline": false
+    },
+    "head250": {
+      "sys_only_right": 12,
+      "base_only_right": 18,
+      "p": 0.361594608053565,
+      "beats_baseline": false
+    },
+    "sel600": {
+      "sys_only_right": 14,
+      "base_only_right": 15,
+      "p": 1.0,
+      "beats_baseline": false
+    },
+    "full": {
+      "sys_only_right": 14,
+      "base_only_right": 9,
+      "p": 0.4048728942871094,
+      "beats_baseline": false
+    }
+  },
+  "macro_f1_tests_vs_random": {
+    "uniform-random": {
+      "snippet": {
+        "macro_f1": 0.5432769726247987,
+        "delta": 0.27567864377902224,
+        "p": 9.999000099990002e-05,
+        "beats_baseline": true
+      },
+      "sel250": {
+        "macro_f1": 0.5641103059581319,
+        "delta": 0.2965119771123555,
+        "p": 9.999000099990002e-05,
+        "beats_baseline": true
+      },
+      "head250": {
+        "macro_f1": 0.5461313909589772,
+        "delta": 0.2785330621132008,
+        "p": 9.999000099990002e-05,
+        "beats_baseline": true
+      },
+      "sel600": {
+        "macro_f1": 0.6000045179362067,
+        "delta": 0.33240618909043024,
+        "p": 9.999000099990002e-05,
+        "beats_baseline": true
+      },
+      "full": {
+        "macro_f1": 0.598013071895425,
+        "delta": 0.3304147430496485,
+        "p": 9.999000099990002e-05,
+        "beats_baseline": true
+      }
+    },
+    "stratified-random": {
+      "snippet": {
+        "macro_f1": 0.5432769726247987,
+        "delta": 0.21245349606636843,
+        "p": 0.00039996000399960006,
+        "beats_baseline": true
+      },
+      "sel250": {
+        "macro_f1": 0.5641103059581319,
+        "delta": 0.2332868293997017,
+        "p": 9.999000099990002e-05,
+        "beats_baseline": true
+      },
+      "head250": {
+        "macro_f1": 0.5461313909589772,
+        "delta": 0.21530791440054697,
+        "p": 0.00019998000199980003,
+        "beats_baseline": true
+      },
+      "sel600": {
+        "macro_f1": 0.6000045179362067,
+        "delta": 0.26918104137777643,
+        "p": 9.999000099990002e-05,
+        "beats_baseline": true
+      },
+      "full": {
+        "macro_f1": 0.598013071895425,
+        "delta": 0.2671895953369947,
+        "p": 9.999000099990002e-05,
+        "beats_baseline": true
+      }
+    }
+  },
+  "strongest_trivial_macro_f1": {
+    "baseline": "stratified-random",
+    "macro_f1": 0.33082347655843025
+  },
+  "conclusion": "On accuracy no evidence configuration is distinguishable from always-REFUTES. On macro-F1 every configuration is clear of every trivial baseline, degenerate and non-degenerate alike. \u00a7L.1's claim that live full text 'beats the majority-class baseline' is an untested point estimate on accuracy; the defensible version of the claim is on macro-F1."
+}

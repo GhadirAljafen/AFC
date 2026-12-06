@@ -22,6 +22,16 @@
 > majority-vote labels throughout, and §6.6 quantifies the residual variance per
 > condition. Earlier figures are left in place rather than deleted.
 >
+> **Revision 2026-12-06.** §6.5 resolves the volume-vs-quality confound it had left open:
+> the full-text gain is **volume**, not text quality (`FINDINGS.md` §L.7). §6.5's
+> gold-evidence equivalence is restated with its volume multiplier, and §6.6 records that
+> a 3-run majority vote still carries ±0.02.
+>
+> **Revision 2026-12-06 (second).** §6.5's headline is corrected: the stage is *not*
+> distinguishable from a constant predictor on accuracy (`FINDINGS.md` §L.8), and
+> macro-F1 — which §6.6 already named as the metric to prefer under class imbalance — is
+> what carries the result. The "+0.081 over the majority baseline" framing is withdrawn.
+>
 > Supporting evidence: `results/claim_detection/RESULTS.md`,
 > `results/evidence_retrieval/RESULTS.md`, `results/verdict/FINDINGS.md`.
 
@@ -661,28 +671,77 @@ majority-vote label over three scoring runs per condition:
 | majority-class baseline | **0.747** | — | — |
 | **live web + full text** | **0.828** | 0.620 | **9.2%** |
 
-**Live evidence with full text beats the majority-class baseline** by +0.081, and the
-margin is *larger* once leakage is controlled: on the 51 claims where no fact-checking
-page was retrieved it scores **0.863 against their 0.765 baseline**. Full-text
-enrichment is worth **+0.150 accuracy and +0.070 macro-F1** over snippets (paired
-McNemar 17:4, p=0.0072), cutting abstention from 24.1% to 9.2%.
+**On accuracy the stage is indistinguishable from a constant predictor; on macro-F1 it
+clears every trivial baseline.** This is the central result, and the halves must be read
+together (`FINDINGS.md` §L.8):
+
+| | always-REFUTES | stratified-random | live + full text |
+|---|---|---|---|
+| accuracy | 0.747 | 0.599 | 0.828 — **p=0.405 vs constant, n.s.** |
+| macro-F1 | 0.285 | 0.331 | **0.620 — p=0.0001** |
+
+65 of 87 claims are `Refuted`, so the cheapest possible predictor already scores 0.747
+and **no evidence configuration beats it** (p=0.30–1.00 across five budgets). On macro-F1
+every configuration is clear of every trivial baseline, degenerate and non-degenerate
+alike — the best of 10,000 stratified-random draws reached 0.562 against the system's
+0.598, so the comparison is not tautological.
+
+The stage therefore genuinely classifies (`SUPPORTS` recall 0.765, `REFUTES` 0.862) while
+that competence does not register as accuracy. **Accuracy is the wrong headline metric on
+this label distribution.** An earlier version of this section led with "+0.081 over the
+majority baseline" — an untested point estimate of 5 net claims — and that is withdrawn.
+
+**Relative comparisons on accuracy do hold**, being paired and between conditions.
+Full-text enrichment is worth **+0.150 accuracy and +0.070 macro-F1** over snippets
+(paired McNemar 17:4, p=0.0072), cutting abstention from 24.1% to 9.2%, and the margin is
+*larger* once leakage is controlled: on the 51 claims where no fact-checking page was
+retrieved it scores **0.863 against their 0.765 baseline**.
 
 **The closed corpus understates live verdict quality**, established over five
 independent samples with a stable 3–6:1 discordant ratio (23:5, **p=0.00091**). Every
 closed-corpus figure in this document is therefore a lower bound.
 
-**Live full-text retrieval reaches gold-evidence quality, and gold evidence is not a
-useful ceiling.** The oracle **ties the majority baseline exactly** (0.747 vs 0.747), so
-the benchmark's annotated answers buy nothing over always predicting `REFUTES` on
-accuracy, although they lead on macro-F1 (0.641). Live full text scores 0.828, above the
-oracle but not separably (17:10, p=0.248). The system does not need the benchmark's
-annotations to reach benchmark-level verdict quality — a stronger result than the
-retrieval-side pessimism in §6.4 anticipated.
+**Live full-text retrieval reaches gold-evidence quality — at roughly six times the
+volume.** The oracle **ties the majority baseline exactly** (0.747 vs 0.747), so the
+benchmark's annotated answers buy nothing over always predicting `REFUTES` on accuracy,
+although they lead on macro-F1 (0.641). Live full text scores 0.828, above the oracle but
+not separably (17:10, p=0.248). The system does not need the benchmark's annotations to
+reach benchmark-level verdict quality — a stronger result than the retrieval-side
+pessimism in §6.4 anticipated.
 
-**What the gain cannot yet be attributed to.** Live full text is **9.8× longer** than a
-snippet *and* differently sourced, so "more text" and "better text" are confounded.
-Truncating full text to the oracle's ~246 characters would separate them; this is
-untested and is the sharpest open question in the evaluation.
+**But per character, gold answers are the better evidence.** At the oracle's own ~246
+characters, live article prose scores only 0.678 (§L.7, below). The equivalence holds
+because live retrieval supplies ~6× more text, not because the text is better. This
+matters for a deployed system, which has the article and no gold annotations, but it is a
+weaker claim than matched-volume equivalence would be.
+
+**The gain is volume, not text quality.** Live full text is 9.8× longer than a snippet
+*and* differently sourced, so the two were confounded. Varying only the character budget
+given to passage selection, on identical claims and retrieval, separates them
+(`FINDINGS.md` §L.7, n=87, 5 budgets × 3 scoring runs):
+
+| condition | chars | accuracy | macro-F1 | abstention |
+|---|---|---|---|---|
+| snippet | 157 | 0.667 | 0.543 | 25.3% |
+| article prose, truncated | 199 | 0.678 | 0.546 | 26.4% |
+| article prose, 600-char budget | 332 | 0.736 | **0.600** | 21.8% |
+| **article prose, full** | 1,535 | **0.805** | 0.598 | **11.5%** |
+| majority baseline | — | 0.747 | — | — |
+
+**199 characters of real article prose is statistically indistinguishable from a
+157-character search snippet** (7:6, p=1.000), while volume is significant (14:3,
+p=0.0127). Claim-relevant paragraph selection also adds nothing at a tight budget (6:6,
+p=1.000). So the enrichment effect is not that article prose is better evidence than a
+search snippet — at comparable length it is not better at all — but that there is more
+of it.
+
+**The mechanism is reduced over-abstention, and it is not merely prior-matching.**
+Abstention falls 25.3% → 11.5%; on a 65/87 `REFUTES` sample that alone would raise
+accuracy mechanically, but `SUPPORTS` recall rises 0.588 → 0.765 and `REFUTES`
+0.692 → 0.862 by similar margins. The cost falls on the abstain class
+(`NOT_ENOUGH_INFO` recall 0.60 → 0.20), which is why **macro-F1 saturates near 330
+characters while accuracy does not**. Accuracy and balanced performance therefore imply
+different `MAX_SOURCE_CHARS` settings.
 
 **Two methodological findings matter more than the numbers above.**
 
@@ -732,7 +791,9 @@ batches, and nothing has measured the decision that gates it.
   not be compared against a baseline from another; that error produced the n=13
   over-claim described above.
 * **Stage 3 figures carry run-to-run variance** from an uncached temperature-0.2 verdict
-  call. All §6.5 figures use a 3-run majority vote. Measured spread at n=76: 0.000 for
+  call. All §6.5 figures use a 3-run majority vote — but the vote does not eliminate it:
+  the same condition measured under the identical protocol twice gave 0.828 and 0.805
+  (§L.1 vs §L.7), so **read §6.5 accuracies as ±0.02** despite three decimals. Measured spread at n=76: 0.000 for
   the live conditions, 0.013 for the oracle, and **0.053 for the closed corpus**, which
   re-runs temperature-0.3 query generation and so varies in retrieval as well as
   verdict. **Any single-run closed-corpus figure carries ±0.05** — larger than most

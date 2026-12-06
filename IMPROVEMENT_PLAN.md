@@ -141,13 +141,19 @@ retrieval lever and needs no new benchmark.
 `results/verdict/FINDINGS.md` §L — **final, n=87 scorable of 100 collected**, majority
 vote over 3 scoring runs:
 
-| condition | accuracy | macro-F1 | abstention |
+| condition | **macro-F1** | accuracy | abstention |
 |---|---|---|---|
-| closed corpus | 0.621 | 0.537 | — |
-| live snippets | 0.678 | 0.550 | 24.1% |
-| oracle gold evidence | 0.747 | **0.641** | — |
-| majority-class baseline | **0.747** | — | — |
-| **live + full text** | **0.828** | 0.620 | **9.2%** |
+| closed corpus | 0.537 | 0.621 | — |
+| live snippets | 0.550 | 0.678 | 24.1% |
+| **live + full text** | 0.620 | **0.828** | **9.2%** |
+| **oracle gold evidence** | **0.641** | 0.747 | — |
+| *always-REFUTES (trivial)* | *0.285* | *0.747* | — |
+| *stratified-random (trivial)* | *0.331* | *0.599* | — |
+
+**Read macro-F1, not accuracy.** On a 75%-`Refuted` sample no configuration beats a
+constant predictor on accuracy (p=0.30–1.00, §L.8); on macro-F1 every one clears every
+trivial baseline (p≤0.0004). The "+0.081 over the majority baseline" framing used
+earlier was an untested point estimate and is withdrawn.
 
 Enrichment is worth **+0.150 accuracy, +0.070 macro-F1** (paired 17:4, p=0.0072), cuts
 abstention by nearly two-thirds, and is **strongest where leakage is absent**.
@@ -202,13 +208,41 @@ report per-run accuracy, spread, unstable-label counts and a majority-vote label
 counts, closed-corpus-based ones first. One-sided results such as §S.3 (0/9, 0/13) are
 robust.
 
-### P5d — Volume or quality? *(the sharpest open question)*
-Live full text beats snippets by +0.150 and matches gold evidence, but it is **9.8×
-longer** *and* differently sourced, so the active ingredient is unidentified. Truncating
-live full text to ~246 characters — the oracle's length — separates the two: if the
-advantage survives, it is better text; if it vanishes, it is simply more text. Costs no
-search quota, reuses the existing harness, and is **the single most informative
-remaining experiment**.
+### ~~P5d — Volume or quality?~~ — **answered 2026-12-06: volume**
+`results/verdict/FINDINGS.md` §L.7, n=87, 5 budgets × 3 scoring runs, 0 search quota:
+
+| condition | chars | accuracy | macro-F1 | abstention |
+|---|---|---|---|---|
+| snippet | 157 | 0.667 | 0.543 | 25.3% |
+| sel250 | 184 | 0.678 | 0.564 | 25.3% |
+| head250 | 199 | 0.678 | 0.546 | 26.4% |
+| sel600 | 332 | 0.736 | **0.600** | 21.8% |
+| **full** | 1,535 | **0.805** | 0.598 | **11.5%** |
+| majority baseline | — | 0.747 | — | — |
+
+**199 characters of real article prose is indistinguishable from a 157-character Google
+snippet** (7:6, p=1.000). Volume is what matters (full vs sel250, 14:3, p=0.0127).
+Relevance selection adds nothing at a tight budget either (sel250 vs head250, 6:6,
+p=1.000) — `select_passages` pays off only when there is budget to choose within.
+
+Three consequences for configuration and for the write-up:
+
+* **`MAX_SOURCE_CHARS` depends on the target metric.** Accuracy had not saturated at
+  1,535 chars; **macro-F1 saturates at ~330** (0.600 at sel600 vs 0.598 at full). Beyond
+  ~330 chars the accuracy gain is bought by abstaining less than the evidence warrants —
+  `NOT_ENOUGH_INFO` recall falls 0.60 → 0.20. Optimising accuracy and optimising balanced
+  performance give different settings.
+* **The mechanism is abstention, but not merely prior-matching.** Abstention falls
+  25.3% → 11.5% on a 65/87 `REFUTES` sample, yet `SUPPORTS` recall rises 0.588 → 0.765
+  and `REFUTES` 0.692 → 0.862 by similar margins. Volume converts abstentions into
+  correct verdicts in both substantive classes.
+* **P5b's gold-evidence claim needs its volume stated.** At the oracle's own ~246
+  characters live prose scores 0.678 against the oracle's 0.747. Per character, gold
+  answers are the better evidence; live retrieval wins by supplying ~6× more text.
+
+**Open from this:** `same_claim_baselines.py` saves aggregates, not per-claim predictions,
+so the oracle comparison in §L.7 is descriptive and cannot be paired-tested. Saving them
+would fix that cheaply.
 
 ---
 
@@ -220,6 +254,9 @@ Recorded because v1's failure mode was methodological, not technical:
   pre-registered hypothesis before any code was touched.
 - **Paired comparisons.** Same claims, same evidence, one variable. Several early
   findings evaporated once volume was controlled for.
+- **Report the majority-class baseline AND test against it.** §L.8 is the cautionary
+  case: §L quoted a 0.747 majority baseline for two months without ever running a paired
+  test against it, and when finally tested the headline claim did not hold.
 - **Always report the majority-class baseline.** 71% of AVeriTeC dev is `Refuted`,
   so a constant predictor scores 0.706 — above this system's verdict accuracy on
   retrieved evidence.
