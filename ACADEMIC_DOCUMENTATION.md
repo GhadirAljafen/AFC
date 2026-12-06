@@ -27,6 +27,11 @@
 > gold-evidence equivalence is restated with its volume multiplier, and §6.6 records that
 > a 3-run majority vote still carries ±0.02.
 >
+> **Revision 2026-12-06 (second).** §6.5's headline is corrected: the stage is *not*
+> distinguishable from a constant predictor on accuracy (`FINDINGS.md` §L.8), and
+> macro-F1 — which §6.6 already named as the metric to prefer under class imbalance — is
+> what carries the result. The "+0.081 over the majority baseline" framing is withdrawn.
+>
 > Supporting evidence: `results/claim_detection/RESULTS.md`,
 > `results/evidence_retrieval/RESULTS.md`, `results/verdict/FINDINGS.md`.
 
@@ -666,11 +671,31 @@ majority-vote label over three scoring runs per condition:
 | majority-class baseline | **0.747** | — | — |
 | **live web + full text** | **0.828** | 0.620 | **9.2%** |
 
-**Live evidence with full text beats the majority-class baseline** by +0.081, and the
-margin is *larger* once leakage is controlled: on the 51 claims where no fact-checking
-page was retrieved it scores **0.863 against their 0.765 baseline**. Full-text
-enrichment is worth **+0.150 accuracy and +0.070 macro-F1** over snippets (paired
-McNemar 17:4, p=0.0072), cutting abstention from 24.1% to 9.2%.
+**On accuracy the stage is indistinguishable from a constant predictor; on macro-F1 it
+clears every trivial baseline.** This is the central result, and the halves must be read
+together (`FINDINGS.md` §L.8):
+
+| | always-REFUTES | stratified-random | live + full text |
+|---|---|---|---|
+| accuracy | 0.747 | 0.599 | 0.828 — **p=0.405 vs constant, n.s.** |
+| macro-F1 | 0.285 | 0.331 | **0.620 — p=0.0001** |
+
+65 of 87 claims are `Refuted`, so the cheapest possible predictor already scores 0.747
+and **no evidence configuration beats it** (p=0.30–1.00 across five budgets). On macro-F1
+every configuration is clear of every trivial baseline, degenerate and non-degenerate
+alike — the best of 10,000 stratified-random draws reached 0.562 against the system's
+0.598, so the comparison is not tautological.
+
+The stage therefore genuinely classifies (`SUPPORTS` recall 0.765, `REFUTES` 0.862) while
+that competence does not register as accuracy. **Accuracy is the wrong headline metric on
+this label distribution.** An earlier version of this section led with "+0.081 over the
+majority baseline" — an untested point estimate of 5 net claims — and that is withdrawn.
+
+**Relative comparisons on accuracy do hold**, being paired and between conditions.
+Full-text enrichment is worth **+0.150 accuracy and +0.070 macro-F1** over snippets
+(paired McNemar 17:4, p=0.0072), cutting abstention from 24.1% to 9.2%, and the margin is
+*larger* once leakage is controlled: on the 51 claims where no fact-checking page was
+retrieved it scores **0.863 against their 0.765 baseline**.
 
 **The closed corpus understates live verdict quality**, established over five
 independent samples with a stable 3–6:1 discordant ratio (23:5, **p=0.00091**). Every

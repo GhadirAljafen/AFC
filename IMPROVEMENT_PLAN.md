@@ -141,13 +141,19 @@ retrieval lever and needs no new benchmark.
 `results/verdict/FINDINGS.md` §L — **final, n=87 scorable of 100 collected**, majority
 vote over 3 scoring runs:
 
-| condition | accuracy | macro-F1 | abstention |
+| condition | **macro-F1** | accuracy | abstention |
 |---|---|---|---|
-| closed corpus | 0.621 | 0.537 | — |
-| live snippets | 0.678 | 0.550 | 24.1% |
-| oracle gold evidence | 0.747 | **0.641** | — |
-| majority-class baseline | **0.747** | — | — |
-| **live + full text** | **0.828** | 0.620 | **9.2%** |
+| closed corpus | 0.537 | 0.621 | — |
+| live snippets | 0.550 | 0.678 | 24.1% |
+| **live + full text** | 0.620 | **0.828** | **9.2%** |
+| **oracle gold evidence** | **0.641** | 0.747 | — |
+| *always-REFUTES (trivial)* | *0.285* | *0.747* | — |
+| *stratified-random (trivial)* | *0.331* | *0.599* | — |
+
+**Read macro-F1, not accuracy.** On a 75%-`Refuted` sample no configuration beats a
+constant predictor on accuracy (p=0.30–1.00, §L.8); on macro-F1 every one clears every
+trivial baseline (p≤0.0004). The "+0.081 over the majority baseline" framing used
+earlier was an untested point estimate and is withdrawn.
 
 Enrichment is worth **+0.150 accuracy, +0.070 macro-F1** (paired 17:4, p=0.0072), cuts
 abstention by nearly two-thirds, and is **strongest where leakage is absent**.
@@ -248,6 +254,9 @@ Recorded because v1's failure mode was methodological, not technical:
   pre-registered hypothesis before any code was touched.
 - **Paired comparisons.** Same claims, same evidence, one variable. Several early
   findings evaporated once volume was controlled for.
+- **Report the majority-class baseline AND test against it.** §L.8 is the cautionary
+  case: §L quoted a 0.747 majority baseline for two months without ever running a paired
+  test against it, and when finally tested the headline claim did not hold.
 - **Always report the majority-class baseline.** 71% of AVeriTeC dev is `Refuted`,
   so a constant predictor scores 0.706 — above this system's verdict accuracy on
   retrieved evidence.

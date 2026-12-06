@@ -599,15 +599,22 @@ collected live across five daily batches within a 100-queries/day free tier.
 
 ## L.1 The final result, on identical claims
 
-All conditions are **majority-vote labels over 3 scoring runs** (§L.5):
+All conditions are **majority-vote labels over 3 scoring runs** (§L.5).
 
-| condition | evidence chars | accuracy | macro-F1 | abstention |
+**Read macro-F1 as the primary metric here, not accuracy.** 65 of 87 claims are
+`Refuted`, so a constant predictor scores 0.747 accuracy, and §L.8 shows **no condition
+is statistically distinguishable from it on accuracy**. Accuracy cannot separate this
+system from a predictor that ignores the evidence; macro-F1 can, decisively. The table
+is ordered by macro-F1 for that reason.
+
+| condition | evidence chars | **macro-F1** | accuracy | abstention |
 |---|---|---|---|---|
-| closed corpus | — | 0.621 | 0.537 | — |
-| live web, snippets | 157 | 0.678 | 0.550 | 24.1% |
-| oracle (gold answers) | ~246 | 0.747 | **0.641** | — |
-| **majority-class baseline** | — | **0.747** | — | — |
-| **live web + full text** | 1,535 | **0.828** | 0.620 | **9.2%** |
+| closed corpus | — | 0.537 | 0.621 | — |
+| live web, snippets | 157 | 0.550 | 0.678 | 24.1% |
+| **live web + full text** | 1,535 | 0.620 | **0.828** | **9.2%** |
+| **oracle (gold answers)** | ~246 | **0.641** | 0.747 | — |
+| *always-REFUTES (trivial)* | — | *0.285* | *0.747* | — |
+| *stratified-random (trivial)* | — | *0.331* | *0.599* | — |
 
 Paired McNemar, identical claims:
 
@@ -617,15 +624,27 @@ Paired McNemar, identical claims:
 | live+fulltext vs live snippets | 4 | **17** | **0.0072** | significant |
 | live+fulltext vs oracle gold | 10 | 17 | 0.248 | n.s. |
 
-**Live evidence with full text is the only condition that beats the majority-class
-baseline** — 0.828 vs 0.747, **+0.081**.
+> **Corrected 2026-12-06.** This section previously led with *"live evidence with full
+> text is the only condition that beats the majority-class baseline — 0.828 vs 0.747,
+> +0.081."* That was **an untested point estimate**: 5 net claims out of 87, and paired
+> McNemar against always-REFUTES gives **p=0.405** (§L.8). The claim is withdrawn in that
+> form. On macro-F1 — the metric this project's own stated practice prefers under class
+> imbalance — every condition clears every trivial baseline, and that is the defensible
+> version.
 
-**The oracle ties the baseline exactly** (0.747 vs 0.747). Supplying the benchmark's
-own gold answers buys *nothing* over always predicting `REFUTES` on accuracy, though it
-leads on macro-F1 (0.641), so it distributes across classes rather than collapsing.
-Live full text is 0.081 above it, but the paired test cannot separate them (17:10,
-p=0.248). **The defensible claim is that live full-text retrieval is at least as good
-as gold annotated evidence**, not that it exceeds it.
+**What survives on accuracy** is the *relative* ordering, which is paired-tested: live
+full text beats live snippets (17:4, p=0.0072) and the closed corpus (23:5, p=0.00091).
+Those comparisons are between conditions, not against a constant, and they hold.
+
+**What does not survive** is any claim that the stage beats a trivial predictor on
+accuracy. It does not, at any evidence budget (§L.8).
+
+**On the oracle:** gold answers score 0.747 accuracy — identical to always-REFUTES — but
+**0.641 macro-F1**, the best of any condition measured, above live full text's 0.620. So
+on the primary metric the oracle is not merely matched by live retrieval, it is still
+slightly ahead, and the paired test cannot separate them (17:10, p=0.248). **The
+defensible claim is that live full-text retrieval is comparable to gold annotated
+evidence**, not that it beats it — and §L.7 adds that it needs ~6× the text to get there.
 
 ## L.2 The closed-corpus comparison, settled
 
@@ -643,17 +662,24 @@ independent samples with a ratio stable between 3:1 and 6:1, now at p<0.001.
 The *magnitude* claimed at n=13 — 0.462 vs 0.923 — remains withdrawn. At n=87 the gap
 is **0.621 vs 0.828**, about half what 13 claims suggested.
 
-**Consequence for §7.3, final form:**
+**Consequence for §7.3, final form** (revised 2026-12-06 after §L.8):
 
-* On **live evidence with full text** (0.828 vs a 0.747 baseline) the stage **does**
-  beat the majority class.
-* On **oracle gold evidence** it exactly ties (0.747).
-* On **live snippets** (0.678) and the **closed corpus** (0.621) it does **not**.
+§7.3's original conclusion was that the verdict stage scores *below* the majority-class
+baseline on accuracy while beating it on macro-F1. Measured on the closed corpus, which
+§L.2 shows is the worst of the four conditions. The full live sample resolves it, but not
+in the direction the n=13 reading claimed:
 
-§7.3's below-baseline conclusion was measured entirely on the closed corpus — the worst
-of the four conditions and the one furthest from deployment. It is a property of that
-proxy rather than of the stage. That is what the n=13 version claimed, what was
-withdrawn at n=35 for lack of power, and what the full sample supports.
+* **On accuracy, §7.3 stands — and more strongly than it knew.** No condition is
+  distinguishable from always-REFUTES (§L.8), live full text included (p=0.405). The
+  stage does not beat the prior on accuracy on *any* evidence source.
+* **On macro-F1, §7.3 also stands** — it said the stage beats the baseline there, and it
+  does, against degenerate and non-degenerate trivial predictors alike (§L.8).
+
+~~The n=13 version of this section claimed §7.3's below-baseline conclusion "does not
+survive contact with real retrieval".~~ **That retraction is withdrawn.** It was based on
+a 13-claim accuracy point estimate. §7.3 was right on both metrics; what the closed
+corpus understated was the stage's *relative* quality (§L.2), not its standing against a
+trivial predictor.
 
 ## L.3 The leakage control — the effect is the opposite of what I reported
 
@@ -774,18 +800,25 @@ oracle at n=55, which moved 0.764 → 0.782 between drafts).
 ## L.6 What this does and does not establish
 
 **Establishes:**
-* **Live web evidence with full text beats the majority-class baseline** — 0.828 vs
-  0.747 (+0.081) — and the margin is larger on the leakage-free subset (0.863 vs
-  0.765, +0.098).
-* **Live full-text retrieval is at least as good as gold annotated evidence — at ~6×
-  the volume.** 0.828 vs the oracle's 0.747, not separable (17:10, p=0.248). The system
-  does not need the benchmark's annotations to reach benchmark-level verdict quality.
-  **Qualified by §L.7:** at the oracle's own ~246 characters, live article prose scores
-  only 0.678. Per character gold answers are the better evidence; live retrieval wins by
-  supplying far more text, not better text.
-* **Gold evidence is not a useful ceiling.** The oracle ties the majority baseline
-  exactly on accuracy. AVeriTeC's ~246-character answers are too terse to support the
-  inference a verdict requires — consistent with §S.4, reached independently.
+* **The stage beats every trivial predictor on macro-F1** — 0.620 at full text, 0.600
+  at sel600, against 0.331 for the strongest non-degenerate baseline (§L.8). It does
+  **not** beat a constant predictor on accuracy at any evidence budget (p=0.30–1.00),
+  so macro-F1 is the metric that carries this result. ~~0.828 vs 0.747 (+0.081)~~ was an
+  untested accuracy point estimate and is withdrawn as a headline.
+* **Relative comparisons on accuracy do hold**, being paired and between conditions:
+  full text beats snippets (17:4, p=0.0072) and the closed corpus (23:5, p=0.00091), and
+  the margin is larger on the leakage-free subset (0.863 vs 0.765, +0.098).
+* **Live full-text retrieval is comparable to gold annotated evidence — at ~6× the
+  volume.** Not separable by paired test (17:10, p=0.248). On macro-F1 the oracle is
+  still slightly ahead (0.641 vs 0.620). **Qualified by §L.7:** at the oracle's own ~246
+  characters, live article prose scores 0.678 accuracy against the oracle's 0.747. Per
+  character gold answers are the better evidence; live retrieval wins by supplying far
+  more text, not better text.
+* **Gold evidence is not a useful accuracy ceiling** — the oracle ties always-REFUTES
+  at 0.747 — but it **is** the macro-F1 ceiling of everything measured (0.641). The two
+  readings differ because accuracy on this label mix is near-uninformative (§L.8).
+  AVeriTeC's ~246-character answers are terse, but per character they are the densest
+  evidence tested (§L.7).
 * **The closed corpus understates live verdict quality** (23:5, p=0.00091), established
   over five samples. Every closed-corpus conclusion in this project is a lower bound.
 * **Full-text enrichment is the project's largest measured improvement**: +0.150
@@ -806,6 +839,10 @@ oracle at n=55, which moved 0.764 → 0.782 between drafts).
   p=1.000).
 * Reliable per-class numbers. 17 `Supported` and 5 `Not Enough Evidence` claims;
   `NOT_ENOUGH_INFO` recall is noise.
+* **Any claim about absolute quality.** §L.8's baselines all ignore the evidence
+  entirely, so "better than chance" is the strongest standing claim. No retrieval-free
+  LLM baseline — the obvious "can the model just answer from parametric knowledge?"
+  control — has been measured.
 * Anything about Stage 4 (explanation), still unmeasured.
 
 **Caveats:**
@@ -834,7 +871,12 @@ oracle at n=55, which moved 0.764 → 0.782 between drafts).
    saves aggregates rather than per-claim predictions.
 2. **Re-check pre-2026-10-08 Stage 3 findings** with near-balanced discordant counts,
    now that `--repeat` exists. Closed-corpus-based ones first, at ±0.05.
-3. **Measure the sufficiency gate** that decides whether a second retrieval round runs.
+3. **Measure a retrieval-free LLM baseline.** §L.8 shows the stage beats predictors
+   that ignore the evidence, which is a floor. The question it cannot answer is whether
+   retrieval beats the model answering from parametric knowledge alone — a cheap,
+   zero-quota control that would turn "better than chance" into a claim about retrieval's
+   contribution.
+4. **Measure the sufficiency gate** that decides whether a second retrieval round runs.
    It fires on 41% of claims with an unexplained 31–55% spread across batches
    (`../evidence_retrieval/RESULTS.md` §11.5) and is the binding constraint on the
    retrieval loop.
@@ -939,6 +981,83 @@ Per-condition instability this run: sel600 0 unstable labels, sel250 and full 1 
 snippet and head250 3 each (spread 0.023 and 0.035). The short conditions are the noisy
 ones, which is consistent with thin evidence leaving the verdict underdetermined.
 
+## L.8 Against a trivial predictor: accuracy says nothing, macro-F1 says plenty
+
+**Date:** 2026-12-06 · n=87, same claims · no LLM calls, no search quota — recomputation
+over saved predictions · `trivial_baselines.py` / `trivial_baselines_dev.json`
+
+Every Stage 3 figure in §L was quoted against **one** baseline, the majority class, and
+that comparison was never actually tested. Two gaps followed, and this closes both.
+
+### Gap 1: the accuracy claim was never tested, and does not hold
+
+Paired McNemar of each condition against a constant `always-REFUTES` predictor:
+
+| condition | accuracy | system-only right | baseline-only right | p | |
+|---|---|---|---|---|---|
+| snippet | 0.667 | 13 | 20 | 0.296 | not distinguishable |
+| sel250 | 0.678 | 14 | 20 | 0.392 | not distinguishable |
+| head250 | 0.678 | 12 | 18 | 0.362 | not distinguishable |
+| sel600 | 0.736 | 14 | 15 | 1.000 | not distinguishable |
+| **full** | **0.805** | 14 | 9 | **0.405** | **not distinguishable** |
+
+**No evidence configuration beats a constant predictor on accuracy.** The best case is
+14 claims right that the constant misses against 9 the other way — 5 net claims out of
+87, with 23 discordant pairs. §L.1's "+0.081 over baseline" was a point estimate with
+nothing behind it.
+
+### Gap 2: the macro-F1 claim had no fair comparison — now it does, and it holds
+
+A constant predictor scores macro-F1 0.285 *structurally*: zero recall on two of three
+classes. Beating that is close to tautological, so two non-degenerate trivial baselines
+were added, each drawn 10,000 times:
+
+| baseline | accuracy | macro-F1 | macro-F1 95% interval | macro-F1 best of 10,000 |
+|---|---|---|---|---|
+| always-REFUTES | 0.747 | 0.285 | — | — |
+| always-SUPPORTS | 0.195 | 0.109 | — | — |
+| always-NOT_ENOUGH_INFO | 0.057 | 0.036 | — | — |
+| uniform-random (⅓ each) | 0.334 | 0.268 | [0.185, 0.356] | 0.456 |
+| **stratified-random** (gold prior) | 0.599 | **0.331** | [0.250, 0.445] | **0.562** |
+
+Against the strongest of them, stratified-random at 0.331:
+
+| condition | macro-F1 | delta | p |
+|---|---|---|---|
+| snippet | 0.543 | +0.212 | 0.0004 |
+| sel250 | 0.564 | +0.233 | 0.0001 |
+| head250 | 0.546 | +0.215 | 0.0002 |
+| **sel600** | **0.600** | **+0.269** | **0.0001** |
+| full | 0.598 | +0.267 | 0.0001 |
+
+**The macro-F1 result is not tautological.** The luckiest of 10,000 stratified-random
+draws reached 0.562 — still short of the system's 0.598. Every condition, including
+bare snippets, is clear of every trivial baseline.
+
+### The honest two-line summary of Stage 3
+
+> **accuracy** — indistinguishable from always-REFUTES at every evidence budget
+> **macro-F1** — clear of every trivial baseline, by +0.267 at full text
+
+Both are true, and the tension between them *is* the finding. The stage genuinely
+classifies — `SUPPORTS` recall 0.765, `REFUTES` 0.862 at full text — but on a
+75%-skewed label distribution that competence does not show up as accuracy, because
+the cheapest possible predictor already gets 75% right.
+
+**This is what `IMPROVEMENT_PLAN`'s "prefer macro-F1 under class imbalance, and report
+both" was for.** §L recorded both from the start but then wrote its headline
+conclusions around accuracy and the 0.747 figure, which is how an untested claim became
+the section's lead for two months. §L.1 and §L.2 are corrected in place.
+
+### What this does not rescue
+
+Beating a trivial baseline is a floor, not a result. `sel600` and `full` sit at
+macro-F1 ~0.60 with `NOT_ENOUGH_INFO` recall of 0.60 and 0.20 respectively — the stage
+is weakest exactly where abstention should be most informative. And the comparison here
+is against predictors that ignore the evidence entirely; **no trained or retrieval-free
+LLM baseline has been measured**, so "better than chance" is the strongest standing
+claim about absolute quality.
+
 ## Files
 
 - `diagnose.py` / `diagnosis_dev.json` — Phase A harness and results
@@ -947,6 +1066,9 @@ ones, which is consistent with thin evidence leaving the verdict underdetermined
 - `prompt_comparison_dev.json` — later three-arm run (direct / symmetric / synthesis)
 - `evidence_sufficiency.py` / `evidence_sufficiency_dev.json` — the S.1-S.3 experiment
 - `live_evidence_verdict.py` / `live_evidence_verdict_dev.json` — §L live-evidence verdicts
+- `trivial_baselines.py` / `trivial_baselines_dev.json` — §L.8, the stage against
+  constant and random predictors. Accuracy via paired McNemar, macro-F1 against 10,000
+  draws each of uniform- and stratified-random. No LLM calls, no search quota.
 - `volume_vs_quality.py` / `volume_vs_quality_dev.json` — §L.7, the volume-vs-quality
   experiment: 5 evidence-budget conditions on identical claims and retrieval, 0 search
   quota. Aborts without writing a file if any verdict call fails at the LLM.
